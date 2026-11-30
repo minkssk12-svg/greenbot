@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>그린봇 연구소</title>
+<title>그린봇 연구소 – 지구를 지속되게</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
@@ -332,14 +332,15 @@ body.roommode main{max-width:none;padding:0}
 .rmsg{background:#1d2b35;color:#ffd84a;border-radius:12px;padding:10px 14px;text-align:center;font-family:'Jua',sans-serif;font-size:19px;margin-top:12px}
 @media(max-width:700px){.rcg{grid-template-columns:1fr}}
 #top{z-index:25!important}
+.closing{margin:14px auto;padding:14px 16px;border-radius:14px;background:#ffd84a;color:#1d2b35;text-align:center;font-size:18px;line-height:1.6;max-width:640px}
+img.p2{filter:hue-rotate(250deg) saturate(1.5) contrast(1.1)}
+.rdl .rq{font-size:22px;text-align:center;margin:10px 0 6px;line-height:1.5}.rdl .rv{font-size:46px;text-align:center;margin:6px 0}.rdl input{font-size:24px;text-align:center}.rdl .mirror{display:inline-block;transform:scaleX(-1);font-size:34px;font-weight:800;letter-spacing:4px;background:#0b1430;color:#7fffb0;padding:8px 18px;border-radius:10px}
 </style>
 </head>
 <body>
 <header id="top"><div id="logo">🌱 그린봇 연구소</div><div id="partlabel"></div><div id="gauge"></div></header>
 <nav id="steps"></nav>
 <main id="main"></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="models/models.js"></script>
 <script>
 {
 'use strict';
@@ -359,7 +360,7 @@ const ROOM_POS={
 const pic=(name,src,w=52)=>()=>({name,img:`<img src="images/${src}" style="width:${w}px;height:auto" alt="">`});
 const CLOSING_MESSAGE='여러분이 만들어 갈 미래가 정말 기대돼요. 함께해서 즐거웠어요! – 선생님';
 /* ===================================== */
-const KEY='greenbot-lab-v3', SPEED=22, MIN_PER_CHAR=10;
+const KEY='greenbot-mini-v1', SPEED=22, MIN_PER_CHAR=10;
 const def=()=>({part:1,stage:0,sub:0,name:'',earth:100,stars:0,spent:0,wrong1:0,wrong2:0,done:[],
  robot:{color:'#3fbf6f',ant:0,name:'',mission:'',mat:'',energy:'',build:''},reason1:'',read:[],clues:[],inv:[],bsub:0,practice:'',help:'',items:[],equip:[],badges:[],best:0,bonus:false,
  hap:40,fair:40,env:40,hope:40,coins:50,grid:null,pledges:[],own:'',reason2:'',bossWrong2:0,trees:0,reasons:[],polPw:0,polInc:0,botPw:0,botUsed:[],rot:{},lastNext:'',year:0,ys:null,lv:{},gdone:[],built:[],upg:0,tut:0,ending:''});
@@ -472,7 +473,7 @@ const STEPS={1:['시작','① 재료 창고','② 관제실','③ 원칙 보관�
 const starsLeft=()=>S.stars-S.spent;
 function calcHope(){const a=(S.hap+S.fair+S.env)/3,m=Math.min(S.hap,S.fair,S.env);S.hope=Math.round(a*.5+m*.5);}
 function hud(){
- $('#partlabel').textContent=S.part===1?'1부 · 지구를 지속되게':'2부 · 미래를 희망차게';
+ $('#partlabel').textContent=S.part===1?'도덕 · 지구를 지속되게':'도덕 · 지구를 지속되게';
  const v=S.part===1?S.earth:S.hope,n=Math.round(v/10),cls=v<40?'lo':v<70?'mid':'hi';
  $('#gauge').innerHTML=`<span>${S.part===1?'🌍 지구':'✨ 희망'}</span><span class="bar">${Array.from({length:10},(_,i)=>`<i class="${i<n?cls:''}"></i>`).join('')}</span><b>${v}</b>`+
   (S.part===2&&S.year?`<span class="pill">📅${S.year} ${stageOf(S.hope).join(' ')}</span>`:'')+(S.part===2?`<span class="pill">😊${S.hap} ⚖️${S.fair} 🌳${S.env}</span><span class="pill">🪙${S.coins}</span>`+(S.grid&&S.grid.length===GW*GH?(()=>{const P=power();return `<span class="pill ${P.ok?'':'warn'}">⚡${P.s}/${P.d}</span>`;})():''):'')+`<span class="pill">⭐${starsLeft()}</span>`;
@@ -570,6 +571,28 @@ function buttons(html,btns){return new Promise(res=>{
  m.querySelectorAll('.row>button[data-i]').forEach(b=>b.onclick=()=>res(+b.dataset.i));
 });}
 /* 자물쇠: 보기에서 n개를 골라 넣는 방식 */
+/* 수수께끼 자물쇠: 직접 답을 써요. 두 번 틀리면 보기가 나와요 */
+const normA=t=>(t||'').toLowerCase().replace(/[^가-힣a-z0-9]/g,'');
+async function riddle(o){
+ let tries=0,hintShown=false;
+ while(true){
+  const r=await new Promise(res=>{
+   const showOpts=tries>=2&&o.opts;
+   const m=screen(`<div class="qbox rdl"><div class="q">🔐 ${o.title}${o.sub?`<small>${o.sub}</small>`:''}</div>${o.visual?`<div class="rv">${o.visual}</div>`:''}<div class="rq">${o.q}</div>
+    ${showOpts?`<div class="opts grid">${shuffle(o.opts.slice()).map(x=>`<button class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:`<input class="ta" maxlength="14" placeholder="정답을 써요" autocomplete="off" ${o.num?'inputmode="numeric"':''}>`}
+    ${hintShown?`<p class="fx">💡 ${o.hint}</p>`:''}
+    <div class="row"><button class="btn ghost small" data-h>💡 힌트</button><span style="flex:1"></span>${showOpts?'':'<button class="btn next" data-ok>확인 🔑</button>'}</div></div>`);
+   m.querySelector('[data-h]').onclick=()=>res({hint:1});
+   m.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>res({v:b.dataset.v}));
+   const inp=m.querySelector('input');if(inp){setTimeout(()=>{try{inp.focus();}catch(_){}},60);const go=()=>{if(inp.value.trim())res({v:inp.value});};m.querySelector('[data-ok]').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};}
+  });
+  if(r.hint){hintShown=true;continue;}
+  tries++;
+  if(o.ans.map(normA).includes(normA(r.v))){award(tries);await popup(`<div class="big">🔓</div><h3>철컥! 정답: ${esc(o.ans[0])}</h3>${o.good?`<p>${o.good}</p>`:''}`,['계속']);return tries;}
+  S.wrong1++;await popup(`<div class="big shake">🔒</div><p>${tries===1?'아쉬워요! 다시 생각해 봐요.':'자물쇠가 꿈쩍도 안 해요.'}${tries>=2&&o.opts?'<br><small>이제 보기 중에서 골라 볼까요?</small>':''}</p>`,['다시 도전']);
+ }
+}
+async function lockIntro(n,room){await popup(`<div class="big">🚪</div><h3>${room} 문에 자물쇠가 ${n}개 달려 있어요!</h3><p>하나씩 풀어야 문이 열려요. 막히면 💡 힌트를 눌러요.</p>`,['자물쇠 풀기']);}
 async function lock(title,items,n,check,o={}){
  let tries=0;
  while(true){
@@ -756,9 +779,11 @@ const ROOM1={id:'r1',icon:'📦',title:'재료 창고',sub:'로봇이 무엇으�
    await popup('<img src="images/drawer.png" style="width:min(300px,60vw);display:block;margin:0 auto" alt=""><h3>🔓 딸깍! 서랍이 열렸어요</h3><p>작은 열쇠로 연 서랍 안에 부품과 종이 한 장이 들어 있어요.</p>',['종이 꺼내 보기']);await say(doc('광물 성분표','📄')(),CHART_LINES,'<div class="paperv">📄<b>광물 성분표</b></div>');if(!S.read.includes('drawer'))S.read.push('drawer');await giveItem('chart');}}],
  outro:['잘했어요! 로봇은 태어나기도 전에 숲을 베고, 전기를 쓰고, 연료를 태우며 지구에 부담을 주고 있었어요.','다음 방은 마을을 지켜보는 관제실이에요. 로봇을 쓰는 동안에는 어떤 문제가 생기는지 알아봐요!']};
 ROOM1.lock=async()=>{
- const H=ROOM1.hot;
- await lock('자물쇠 ①: 로봇이 태어나는 순서대로 장소를 눌러요',['⛏️ 광산','🔌 부품 공장','🔧 조립 공장','🚢 운송 항구'],4,p=>p.join()==='0,1,2,3',{hint:()=>say(doc('포장재 수거함','📦')(),H[3].lines),hintText:'포장재 수거함 속 배송 기록을 다시 읽어 봐요.'});
- await lock('자물쇠 ②: 로봇 배터리와 회로에 들어가는 광물 3가지를 골라요',['리튬','코발트','구리','금','소금','모래'],3,p=>[...p].sort().join()==='0,1,2',{hint:()=>say(doc('광물 진열장','📓')(),H[0].lines),hintText:'광물 진열장의 광산 일지 첫 부분에 나와 있어요.'});
+ const H=ROOM1.hot;await lockIntro(3,'재료 창고');
+ await riddle({title:'자물쇠 ① 넌센스 퀴즈',visual:'🤖🍪',q:'로봇이 가장 좋아하는 과자는?',ans:['칩','감자칩','반도체칩','포테이토칩'],opts:['칩','쿠키','젤리','사탕'],
+  hint:'로봇 머릿속에 들어가는 작은 부품, ‘반도체 ○’과 이름이 같아요. 연구 태블릿 메모를 떠올려 봐요!',good:'로봇의 두뇌인 반도체 칩을 만들 때도 전기와 물이 많이 들어요.'});
+ await lock('자물쇠 ②: 로봇이 태어나는 순서대로 장소를 눌러요',['⛏️ 광산','🔌 부품 공장','🔧 조립 공장','🚢 운송 항구'],4,p=>p.join()==='0,1,2,3',{hint:()=>say(doc('포장재 수거함','📦')(),H[3].lines),hintText:'포장재 수거함 속 배송 기록을 다시 읽어 봐요.'});
+ await lock('자물쇠 ③: 로봇 배터리와 회로에 들어가는 광물 3가지를 골라요',['리튬','코발트','구리','금','소금','모래'],3,p=>[...p].sort().join()==='0,1,2',{hint:()=>say(doc('광물 진열장','📓')(),H[0].lines),hintText:'광물 진열장의 광산 일지 첫 부분에 나와 있어요.'});
 };
 const SCENES={
  elec:{title:'밤의 로봇 카페',night:true,items:[['🤖','불 켜진 주문 로봇',1],['☕','혼자 도는 커피 로봇',1],['💡','밤새 켜진 간판',1],['😴','잠든 청소 로봇',0],['🪑','의자',0],['🪴','화분',0],['🪟','창문',0],['🧁','진열장 빵',0],['🚪','잠긴 문',0]]},
@@ -786,8 +811,13 @@ const ROOM2={id:'r2',icon:'📺',title:'관제실',sub:'CCTV 화면마다 문제
   await popup(`<p>단서 카드를 얻었어요!</p><div class="clue"><span>${p.card}</span><b>${p.title}</b>${p.desc}<br><b style="font-size:26px">${k+1}번 글자: ‘${p.syl}’</b></div>`);if(!S.clues.includes(p.id))S.clues.push(p.id);if(p.id==='elec')await giveItem('power');}})),
  outro:['완벽해요! 로봇은 쓰는 동안에도 전기와 물을 많이 쓰고, 쓰레기를 만들 수 있다는 걸 알게 되었어요.','다음 방은 원칙 보관실이에요. 이 문제들을 해결하려면 로봇을 어떻게 만들고 써야 할지 알아봐요!']};
 ROOM2.lock=async()=>{
+ await lockIntro(3,'관제실');
+ await riddle({title:'자물쇠 ① 거울 암호',sub:'CCTV 화면에 글자가 거꾸로 비쳤어요!',visual:'<span class="mirror">전원 끄기</span>',q:'거울에 비친 글자를 바르게 읽으면? (띄어쓰기는 안 해도 돼요)',ans:['전원 끄기','전원끄기'],opts:['전원 끄기','기끄 원전','전기 끄기','원전 기끄'],
+  hint:'거울에 비친 것처럼 좌우가 바뀌었어요. 오른쪽 글자부터 거꾸로 읽어 봐요. 밤의 로봇 카페에 꼭 필요한 말이에요!',good:'손님 없는 밤에는 로봇의 전원을 끄는 게 전기를 아끼는 첫걸음이에요.'});
+ await riddle({title:'자물쇠 ② 넌센스 퀴즈',sub:'바닷가 CCTV 옆에 쪽지가 붙어 있어요.',visual:'🐟 ↔ ❓',q:'물고기의 반대말은?',ans:['불고기'],opts:['불고기','새고기','산고기','돌고기'],
+  hint:'‘물’의 반대는 무엇일까요? 🔥',good:'하하! 그런데 진짜 물고기들은 바다에 날아온 비닐을 먹이로 착각해서 아파해요. 포장을 줄여야 해요.'});
  const items=['지','구','킴','로','봇','사','랑','지'];
- await lock('자물쇠: 단서 카드의 글자를 1번부터 순서대로 넣어요',items,4,p=>p.map(i=>items[i]).join('')==='지구지킴',{
+ await lock('자물쇠 ③: 단서 카드의 글자를 1번부터 순서대로 넣어요',items,4,p=>p.map(i=>items[i]).join('')==='지구지킴',{
   hint:()=>buttons(`<div class="qbox center"><div class="q">📋 모은 단서 카드</div>${ST2.map((p,k)=>`<div class="clue"><span>${p.card}</span><b>${p.title}</b>${k+1}번 글자: ‘${p.syl}’</div>`).join('')}</div>`,['돌아가기']),
   hintText:'단서 카드에 적힌 번호 순서대로 넣어요.',sub:'CCTV 1번부터 4번까지 얻은 글자 카드를 떠올려 봐요.'});
 };
@@ -806,8 +836,11 @@ const ROOM3={id:'r3',icon:'📜',title:'원칙 보관실',sub:'환경 문제를 
    award(miss===0?1:miss<=2?2:3);await toast('📖 사건 네 개를 모두 해결했어요!',1200);await giveItem('cards');}}],
  outro:['이제 그린봇 연구소의 원칙이 모두 모였어요.','만드는 사람은 지구를 덜 아프게 만들고, 쓰는 사람은 지혜롭게 아껴 써야 해요.','다음은 조립실! 이 원칙을 담아 드디어 나만의 그린봇을 만들어 봐요.']};
 ROOM3.lock=async()=>{
- await binSort('🔐 자물쇠: 원칙 분류 기계','이 원칙은 누가 지켜야 할까요? 알맞은 통을 눌러요.',PR.map(p=>({t:`📜 ${p.n}`,s:p.d,b:p.who,why:['로봇을 만드는 사람이 지켜야 하는 원칙이에요.','로봇을 쓰는 사람이 지켜야 하는 원칙이에요.','만드는 사람과 쓰는 사람이 함께 지켜야 해요.'][p.who],hint:'연구소 게시판의 내용을 떠올려 봐요.'})),['🛠️ 만드는 사람','🙋 쓰는 사람','🤝 둘 다']);
- await quiz('마지막 비밀번호! 그린봇 연구소의 원칙은 결국 누가 지켜야 할까요?',['로봇을 만드는 사람과 쓰는 사람 모두','로봇을 만드는 사람만','로봇을 쓰는 사람만'],0,null,{good:'철컥! 맞아요. 만드는 사람도, 쓰는 사람도 모두 지구를 지킬 책임이 있어요.'});
+ await lockIntro(3,'원칙 보관실');
+ await riddle({title:'자물쇠 ① 숫자 넌센스',visual:'🔢',q:'세상에서 가장 쉬운 숫자는? (숫자로 써요)',num:true,ans:['190000','십구만','19만'],opts:['190000','1','0','100'],
+  hint:'“아, 이거 쉽구만~” 하고 소리 내어 읽어 봐요. ‘십구만’을 숫자로 쓰면?',good:'쉽구만(십구만)! 다음 자물쇠는 조금 더 생각해야 해요.'});
+ await binSort('🔐 자물쇠: 원칙 분류 기계','자물쇠 ②: 이 원칙은 누가 지켜야 할까요? 알맞은 통을 눌러요.',PR.map(p=>({t:`📜 ${p.n}`,s:p.d,b:p.who,why:['로봇을 만드는 사람이 지켜야 하는 원칙이에요.','로봇을 쓰는 사람이 지켜야 하는 원칙이에요.','만드는 사람과 쓰는 사람이 함께 지켜야 해요.'][p.who],hint:'연구소 게시판의 내용을 떠올려 봐요.'})),['🛠️ 만드는 사람','🙋 쓰는 사람','🤝 둘 다']);
+ await quiz('자물쇠 ③ 마지막 비밀번호! 그린봇 연구소의 원칙은 결국 누가 지켜야 할까요?',['로봇을 만드는 사람과 쓰는 사람 모두','로봇을 만드는 사람만','로봇을 쓰는 사람만'],0,null,{good:'철컥! 맞아요. 만드는 사람도, 쓰는 사람도 모두 지구를 지킬 책임이 있어요.'});
 };
 const MAT=[{icon:'♻️',n:'재활용 플라스틱 몸체',info:'버려진 플라스틱을 녹여 다시 만든 몸체예요. 새 재료를 덜 써서 지구 부담이 줄어요.'},
  {icon:'✨',n:'반짝이는 새 금속 몸체',info:'멋지고 튼튼하지만 새 광물을 많이 캐야 해요. 광산 근처 숲과 강이 힘들어져요.'},
@@ -876,7 +909,11 @@ const ROOM4={id:'r4',icon:'🔧',title:'조립실',sub:'부품을 골라 그린�
  outro:['멋진 그린봇이 완성되었어요!','이제 마지막 방, 탈출구만 남았어요. 그런데… 무언가 이상한 소리가 들려요.']};
 ROOM4.lock=async()=>{
  const R=S.robot,v=()=>`<div class="bigicon">${botImg(100)}</div>`;
- await popup('<div class="big">🎫</div><p>문에 ‘그린봇 등록 장치’가 붙어 있어요. 그린봇을 등록해야 문이 열려요!</p>',['등록하기']);
+ await lockIntro(2,'조립실');
+ await riddle({title:'자물쇠 ① 부품 암호',sub:'부품 선반 옆에 암호표가 붙어 있어요.',visual:'🔩=1 &nbsp; ⚙️=2 &nbsp; 🔋=3 &nbsp; 💡=4',q:'🔋 🔩 💡 ⚙️ 를 숫자로 바꾸면?',num:true,ans:['3142'],opts:['3142','1342','3412','2143'],
+  hint:'왼쪽부터 하나씩 암호표에서 찾아 숫자로 바꿔요. 🔋는 3이에요!',good:'철컥! 이제 마지막으로 그린봇을 등록해요.'});
+ await riddle({title:'보너스 넌센스',sub:'등록 장치가 장난을 쳐요!',visual:'👑💥',q:'왕이 넘어지면?',ans:['킹콩','킹 콩'],opts:['킹콩','왕콩','킹킹','콩콩'],hint:'왕은 영어로 ‘킹’, 넘어질 때 나는 소리는 ‘○’!'});
+ await popup('<div class="big">🎫</div><p>자물쇠 ② ‘그린봇 등록 장치’예요. 그린봇을 등록해야 문이 열려요!</p>',['등록하기']);
  if(partsReady()){R.head=await choose('🤖 그린봇의 얼굴을 골라요',HEAD_N.map((n,i)=>`${botImgWith(HEAD_C[i],R.ant||0,80)}${n}`),{keep:true,grid:true});R.color=HEAD_C[R.head];save();
   R.ant=await choose('✨ 등에 꽂을 장식을 골라요',BACC_N.map((n,i)=>`${botImgWith(R.color,i,80)}${n}`),{keep:true,grid:true});save();}
  else{R.color=COLORS[await choose('🎨 그린봇의 색을 골라요',COLORS.map(([c,n])=>`${botImgWith(c,R.ant,80)}${n}`),{keep:true,grid:true})][0];
@@ -994,7 +1031,7 @@ const HEART=[".rr.rr.","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."];
 const BOSS_LINES=['쓰레기 산 괴물: 버려… 줘… 더… 버려 줘…','괴물이 고장 난 로봇 팔을 휘두른다!','괴물 속에서 배터리가 데굴데굴 굴러 나온다.','괴물의 몸에서 비닐봉지가 펄럭인다.','괴물이 끼익끼익 낡은 소리를 낸다.'];
 const BOSS_ACTS=['자세히 살펴보니, 바퀴 하나만 고장 난 청소 로봇이 보여요. 고치면 다시 쓸 수 있을 것 같아요.','괴물 속 배터리에서 나쁜 물질이 새고 있어요. 땅에 스며들면 큰일이에요!','괴물이 작게 중얼거려요. “나도… 원래는 쓸모 있는 로봇이었어…”','괴물 몸에는 접착제로 붙어 떨어지지 않는 부품이 가득해요.'];
 function utHTML(st,mode){
- return `<div class="ut"><div class="utboss"><img class="wob ${st.hurt?'hurt':''}" src="images/boss.png" alt="쓰레기 산 괴물"><div class="utsay">${st.line}</div></div>
+ return `<div class="ut"><div class="utboss"><img class="wob ${st.hurt?'hurt':''} ${st.phase===2?'p2':''}" src="images/boss.png" alt="쓰레기 산 괴물"><div class="utsay">${st.line}</div></div>
  <div class="utbox"><canvas></canvas><div class="utinfo">${mode==='dodge'?'<b>피하기!</b> 화면을 끌거나 방향키로 ❤️를 움직여요 · ♻️는 먹으면 체력 회복':'하트가 쉬고 있어요. 아래에서 행동을 골라요.'}</div><div class="uttime"><i></i></div></div>
  <div class="uthp"><span>❤️ ${esc(S.name)}</span><span class="hpb me"><i style="width:${st.me/20*100}%"></i></span><b class="mehp">${st.me}/20</b><span style="flex:1"></span><span>👾 괴물</span><span class="hpb"><i style="width:${st.boss}%"></i></span></div>
  <div class="utmenu">${mode==='menu'?'<button class="btn" data-a="atk">⚔️ 공격 (문제 풀기)</button><button class="btn ghost" data-a="act">🔍 살펴보기</button>':'<span class="hint">괴물의 공격을 피하는 중…</span>'}</div></div>`;
@@ -1038,8 +1075,8 @@ function dodge(st,pi,ease){return new Promise(res=>{
  requestAnimationFrame(step);
 });}
 /* 쓰레기 산 괴물전: 행동으로 괴물을 줄여요 */
-function bossStage(st,html){return screen(`<div class="ut"><div class="utboss"><img class="wob ${st.hurt?'hurt':''}" src="images/boss.png" style="width:${90+st.boss*1.1}px" alt="쓰레기 산 괴물"><div class="utsay">${st.line}</div></div>
- <div class="uthp"><span>❤️ ${esc(S.name)}</span><span class="hpb me"><i style="width:${st.me/20*100}%"></i></span><b class="mehp">${st.me}/20</b><span style="flex:1"></span><span>👾 쓰레기 산</span><span class="hpb"><i style="width:${st.boss}%"></i></span></div>${html||''}</div>`);}
+function bossStage(st,html){return screen(`<div class="ut"><div class="utboss"><img class="wob ${st.hurt?'hurt':''} ${st.phase===2?'p2':''}" src="images/boss.png" style="width:${90+st.boss*1.1}px" alt="쓰레기 산 괴물"><div class="utsay">${st.line}</div></div>
+ <div class="uthp"><span>❤️ ${esc(S.name)}</span><span class="hpb me"><i style="width:${st.me/20*100}%"></i></span><b class="mehp">${st.me}/20</b><span style="flex:1"></span><span>👾 ${st.phase===2?'쓰레기 폭풍':'쓰레기 산'}</span><span class="hpb"><i style="width:${st.boss}%"></i></span></div>${html||''}</div>`);}
 const ACT_ITEMS={sort:[['🛍️','비닐봉지',0],['🥫','찌그러진 캔',0],['📦','헌 택배 상자',0],['🔋','다 쓴 배터리',1],['💥','부풀어 오른 배터리',1],['🍌','바나나 껍질',2],['🧻','젖은 휴지',2]],
  recycle:[['🥫 찌그러진 캔','🔩 새 알루미늄 판'],['🧴 깨진 플라스틱 덮개','♻️ 재활용 플라스틱 몸체'],['📦 헌 택배 상자','📦 다시 쓰는 포장 상자'],['🔋 다 쓴 배터리','⛏️ 안전하게 모아 광물 다시 꺼내기']],
  repair:[['충전해도 금방 꺼져요',0],['앞으로 가다 덜컹거리며 멈춰요',1],['얼굴 화면에 금이 갔어요',2],['팔이 덜렁덜렁 흔들려요',3]],
@@ -1080,6 +1117,22 @@ async function dodgeBattle(){
   if(st.boss<=0)break;
   st.line=BOSS_LINES[(k+1)%BOSS_LINES.length];await dodge(st,k,1);
  }
+ /* 2단계: 쓰레기 폭풍 – 지식으로 맞서요 */
+ st.line='크아아… 나를 줄이다니! 더 크게 뭉쳐 주마!';
+ await new Promise(res=>{const m=bossStage(st,`<div class="utmenu"><button class="btn" data-go>계속</button></div>`);m.querySelector('[data-go]').onclick=res;});
+ st.phase=2;st.boss=100;st.me=Math.max(st.me,S.robot.fn==='care'?24:20);
+ await popup('<img src="images/boss.png" class="p2" style="width:200px" alt=""><h3>⚡ 2단계! 「쓰레기 폭풍」으로 변신했어요!</h3><p>괴물이 날아다니는 쓰레기를 더 빠르게 던져요.<br>피하기를 버티면 <b>지식 공격</b> 차례! 문제를 한 번에 맞히면 더 큰 피해를 줘요.</p>',['맞서기 💪']);
+ const Q=BOSS1Q.slice(),PAT=[4,2,3,1,0];
+ for(let k=0;k<Q.length;k++){
+  st.line=['쓰레기 폭풍: 비닐 회오리다!','쓰레기 폭풍: 볼트 비를 받아라!','쓰레기 폭풍: 얼음 상자가 튕긴다!','쓰레기 폭풍: 배터리 폭탄!','쓰레기 폭풍: 마지막 발악이다!'][k];
+  await dodge(st,PAT[k],1.12+k*.05);
+  const q=Q[k];const tries=await quiz(`⚔️ 지식 공격 ${k+1}/${Q.length} – ${q.q}`,q.o,0,null,{bad:`💡 ${q.hint}`});
+  const dmg=tries===1?22:14;st.boss=Math.max(0,st.boss-dmg);st.hurt=1;st.line=`${q.atk} ${tries===1?'치명타! 💥':'명중!'}`;
+  const m=bossStage(st);await sleep(1200);st.hurt=0;
+  if(st.boss<=0)break;
+ }
+ if(st.boss>0){st.line='남은 힘을 모아 마무리해요!';const m=bossStage(st);await sleep(900);st.boss=0;}
+ st.line='끼이익… 힘이… 빠진다…';bossStage(st);await sleep(1100);
  if(S.utHits===0)addBadge('💖 탄막 달인');
 }
 async function bossSeq(){
@@ -1122,11 +1175,10 @@ async function shop(){
 async function p1end(){
  p1badges();
  while(true){
-  const i=await buttons(`<div class="qbox"><div class="q center">🎉 연구소 탈출 성공!</div>${card1HTML()}<p class="center">다음 시간에는 ${esc(S.robot.name)}와 함께 2050년 미래 도시로 떠나요.</p></div>`,['🔓 2부 시작하기','🛍️ 꾸미기 상점','🎮 보너스 게임','📒 연구 노트']);
-  if(i===0){const c=await codePrompt('선생님이 알려 주는 2부 코드를 입력하세요.');if(c===PART2_CODE){S.part=2;S.stage=0;S.sub=0;S.done=[];save();return true;}if(c!==null)await popup('<p>코드가 맞지 않아요. 선생님의 안내를 기다려 주세요.</p>');}
-  if(i===1)await shop();
-  if(i===2)await catchGame();
-  if(i===3)await buttons(`<div class="qbox"><div class="q">📒 연구 노트</div><p><b>로봇이 태어나는 길</b> 광산 → 부품 공장 → 조립 공장 → 운송 항구. 모든 과정에서 지구에 부담이 생겨요.</p>${ST2.map(p=>`<div class="clue"><span>${p.card}</span><b>${p.title}</b>${p.desc}</div>`).join('')}<p><b>그린봇 연구소의 원칙</b></p><ul>${PR.map(p=>`<li><b>${p.n}</b> (${['만드는 사람','쓰는 사람','둘 다'][p.who]}) – ${p.d}</li>`).join('')}</ul>${specHTML()}</div>`,['돌아가기']);
+  const i=await buttons(`<div class="qbox"><div class="q center">🎉 연구소 탈출 성공!</div>${card1HTML()}<div class="closing">🤖 ${esc(S.robot.name||'그린봇')}는 지구를 지키는 든든한 도우미예요.<br>하지만 <b>지구를 지키는 주인공은 바로 우리</b>예요. 오늘 고른 ‘${esc(S.practice||'나의 실천')}’, 꼭 해 봐요!</div></div>`,['🛍️ 꾸미기 상점','🎮 보너스 게임','📒 연구 노트']);
+  if(i===0)await shop();
+  if(i===1)await catchGame();
+  if(i===2)await buttons(`<div class="qbox"><div class="q">📒 연구 노트</div><p><b>로봇이 태어나는 길</b> 광산 → 부품 공장 → 조립 공장 → 운송 항구. 모든 과정에서 지구에 부담이 생겨요.</p>${ST2.map(p=>`<div class="clue"><span>${p.card}</span><b>${p.title}</b>${p.desc}</div>`).join('')}<p><b>그린봇 연구소의 원칙</b></p><ul>${PR.map(p=>`<li><b>${p.n}</b> (${['만드는 사람','쓰는 사람','둘 다'][p.who]}) – ${p.d}</li>`).join('')}</ul>${specHTML()}</div>`,['돌아가기']);
  }
 }
 const next=()=>{S.stage++;S.sub=0;S.done=[];save();hud();};
@@ -1138,7 +1190,7 @@ async function runPart1(){
  if(S.stage===3){await runRoom(ROOM3);next();}
  if(S.stage===4){await runRoom(ROOM4);next();}
  if(S.stage===5){if(S.bsub>=5||S.sub>=2)ROOM5.hot[0].art='';await runRoom(ROOM5);next();}
- if(S.stage===6){if(await p1end())return runPart2();}
+ if(S.stage===6){await p1end();}
 }
 /* =================== 2부 데이터 =================== */
 const PL=[
@@ -1631,13 +1683,11 @@ $('#logo').addEventListener('click',async()=>{
  const c=await codePrompt('교사 코드를 입력하세요.');if(c===null)return;
  if(c!==TEACHER_CODE){await popup('<p>코드가 맞지 않아요.</p>');return;}
  const o=document.createElement('div');o.className='overlay';
- const JUMP=[[1,1,'1부 ① 재료 창고'],[1,2,'1부 ② 관제실'],[1,3,'1부 ③ 원칙 보관실'],[1,4,'1부 ④ 조립실'],[1,5,'1부 ⑤ 탈출구 보스전'],[2,0,'2부 시작'],[2,2,'2부 희망시 건설'],[2,3,'2부 어둠의 미래'],[2,4,'2부 다짐 타임캡슐'],[2,5,'2부 엔딩·결과 카드']];
+ const JUMP=[[1,1,'① 재료 창고'],[1,2,'② 관제실'],[1,3,'③ 원칙 보관실'],[1,4,'④ 조립실'],[1,5,'⑤ 탈출구 보스전'],[1,6,'탈출 성공 화면']];
  o.innerHTML=`<div class="pop"><h3>👩‍🏫 교사 메뉴</h3><p style="font-size:16px">현재: ${S.part}부 · ${STEPS[S.part][S.stage]||''} · 별 ${S.stars}</p><div class="menu">
- <button class="btn ghost" data-a="mode">⏱️ 수업 모드: ${S.mode==='40'?'40분 (2부 3년만)':'80분 (2부 5년)'} → 바꾸기</button>
  <button class="btn ghost" data-a="timer">⏳ 미니게임 시간제한: ${S.noTimer?'끔':'켬'} → 바꾸기</button>
- <button class="btn ghost" data-a="low">🐢 저사양 모드(3D 가볍게): ${S.low?'켬':'끔'} → 바꾸기</button>
  <button class="btn" data-a="jump">🎯 특정 단계 바로 실행</button>
- <button class="btn ghost" data-a="r1">1부 처음부터 (이름 유지)</button><button class="btn ghost" data-a="r2">2부 처음부터</button><button class="btn ghost" data-a="all">모든 기록 지우기</button><button class="btn ghost" data-a="x">닫기</button></div></div>`;
+ <button class="btn ghost" data-a="r1">처음부터 (이름 유지)</button><button class="btn ghost" data-a="all">모든 기록 지우기</button><button class="btn ghost" data-a="x">닫기</button></div></div>`;
  document.body.appendChild(o);
  o.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;o.remove();if(a==='x')return;
   if(a==='mode'){S.mode=S.mode==='40'?'80':'40';save();await toast(`수업 모드: ${S.mode}분`,1000);return;}
@@ -1655,11 +1705,11 @@ $('#logo').addEventListener('click',async()=>{
 
 hud();
 let RETRY=0;
-function startGame(){(S.part===1?runPart1():runPart2()).catch(e=>{console.error("GBERR",e&&e.stack||e);
+function startGame(){runPart1().catch(e=>{console.error("GBERR",e&&e.stack||e);
  try{document.querySelectorAll('.overlay').forEach(o=>o.remove());if(typeof closeLayer==='function')closeLayer();}catch(_){}
  if(RETRY<3){RETRY++;S=load();setTimeout(startGame,300);return;}
  $('#main').innerHTML=`<div class="qbox"><p>잠깐 문제가 생겼어요. 아래 버튼을 누르면 하던 곳부터 이어서 해요.</p><button class="btn next" onclick="location.reload()">이어서 하기 ↻</button><small style="display:block;opacity:.5;margin-top:8px">${esc(e&&e.message||e)}</small></div>`;});}
-startGame();
+(async()=>{const t=Date.now();while(!partsReady()&&Date.now()-t<2500)await sleep(80);startGame();})();
 }
 </script>
 </body>

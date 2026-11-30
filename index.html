@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>그린봇 연구소 – 지구를 지속되게</title>
+<title>민석쌤의 그린봇 연구소 – 지구를 지속되게</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
 <style>
@@ -335,10 +335,32 @@ body.roommode main{max-width:none;padding:0}
 .closing{margin:14px auto;padding:14px 16px;border-radius:14px;background:#ffd84a;color:#1d2b35;text-align:center;font-size:18px;line-height:1.6;max-width:640px}
 img.p2{filter:hue-rotate(250deg) saturate(1.5) contrast(1.1)}
 .rdl .rq{font-size:22px;text-align:center;margin:10px 0 6px;line-height:1.5}.rdl .rv{font-size:46px;text-align:center;margin:6px 0}.rdl input{font-size:24px;text-align:center}.rdl .mirror{display:inline-block;transform:scaleX(-1);font-size:34px;font-weight:800;letter-spacing:4px;background:#0b1430;color:#7fffb0;padding:8px 18px;border-radius:10px}
+
+.hs:active .ol{fill:rgba(255,216,74,.3)!important;stroke:#fff!important}
+.hs.nudge .ol{stroke:#ff5ad1!important;stroke-width:7!important;stroke-dasharray:none!important;fill:rgba(255,90,209,.18)!important}
+.hs.nudge .tag rect{fill:#ffd84a!important}
+.btn.pulse{animation:pulseb 1s ease-in-out infinite;box-shadow:0 0 0 3px #ffd84a}@keyframes pulseb{50%{transform:scale(1.08)}}
+.olist{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.opiece{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#24306a;border:3px solid #4a5398;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;color:#fff;transition:background .15s}
+.opiece:hover{background:#2d3a7a}.opiece.sel{border-color:#ffd84a;background:#3a4590}.opiece.drag{position:relative;z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.55);transition:none;cursor:grabbing}
+.opiece.ok{border-color:#5fd36a}.opiece.no{border-color:#e86a5a}.opiece .grip{opacity:.7;font-size:20px}.opiece .pnum{min-width:26px;height:26px;border-radius:50%;background:#ffd84a;color:#1d2b35;display:grid;place-items:center;font-weight:800;font-size:15px}
+svg.circ{width:min(100%,440px);display:block;margin:6px auto;background:#0b1430;border-radius:14px;border:3px solid #4a5398}
+.circ .cnode{cursor:pointer}.circ .cnode circle{fill:#24306a;stroke:#8ea0ff;stroke-width:3}.circ .cnode:hover circle{fill:#33408a}.circ .cnode.on circle{fill:#3a5a2a;stroke:#ffd84a;stroke-width:4}
+.circ .cl{font-size:14px;fill:#dfe6ff}.circ line{stroke:#ffd84a;stroke-width:7;stroke-linecap:round}.circ line.good{stroke:#5fd36a}.circ line.bad{stroke:#e86a5a}
+.race .rhud{display:flex;gap:14px;justify-content:center;align-items:center;font-size:18px;margin-bottom:6px;flex-wrap:wrap}
+.race .ebar{display:inline-block;width:110px;height:12px;border-radius:8px;background:#222a4a;border:2px solid #4a5398;vertical-align:middle;overflow:hidden}.race .ebar i{display:block;height:100%;background:#5fd36a}
+.rwrap{position:relative;width:min(92vw,330px,calc((100vh - 260px) * .75));margin:0 auto}.rwrap canvas{width:100%;display:block;border-radius:12px;border:3px solid #1d2b35;touch-action:none}
+.rcd{position:absolute;inset:0;display:none;place-items:center;pointer-events:none}.rcd.on{display:grid}.rcd b{font-size:64px;color:#ffd84a;text-shadow:0 4px 0 #1d2b35,0 0 20px #000}
+.rcd.big3{position:relative;inset:auto;min-height:80px}
+.rctl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.rbtn{font-size:30px;min-width:96px;min-height:64px;touch-action:none;user-select:none}.rtip{font-size:13px;opacity:.75;text-align:center}
+.guide .gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}.guide .gcols>div{background:#24306a;border:2px solid #4a5398;border-radius:12px;padding:10px 12px}.guide h4{margin:0 0 6px}.guide p{margin:0;font-size:15px;line-height:1.55}
+.mybot img{width:26px!important;vertical-align:middle}
+.cert .pledge{background:#eaffef;border:2px solid #3fbf6f;border-radius:10px;padding:8px 10px;line-height:1.6}
+.credit{font-size:24px;font-weight:800;color:#ffd84a;text-align:center;margin:0 0 8px;letter-spacing:1px;text-shadow:0 2px 0 #1d2b35}.credit b{color:#fff}.credit2{font-size:14px;opacity:.8;text-align:center;margin-top:6px}
 </style>
 </head>
 <body>
-<header id="top"><div id="logo">🌱 그린봇 연구소</div><div id="partlabel"></div><div id="gauge"></div></header>
+<header id="top"><div id="logo">🌱 민석쌤의 그린봇 연구소</div><div id="partlabel"></div><div id="gauge"></div></header>
 <nav id="steps"></nav>
 <main id="main"></main>
 <script>
@@ -355,7 +377,7 @@ const ROOM_POS={
  r1:{mine:{x:30,y:72,w:320,h:100,ty:186,name:'광물 진열장'},chip:{x:78,y:272,w:74,h:44,ty:258,name:'연구 태블릿'},assy:{x:392,y:286,w:80,h:34,ty:268,name:'조립 설명서'},ship:{x:355,y:185,w:185,h:95,ty:172,name:'포장재 수거함'},dig:{x:150,y:232,w:155,h:75,ty:224,name:'광석 표본'},drawer:{x:170,y:314,w:160,h:34,ty:333,name:'책상 서랍'},__door:{x:585,y:72,w:200,h:228,ty:312}},
  r2:{elec:{x:225,y:80,w:228,h:108,ty:198,name:'📺 로봇 카페'},trash:{x:463,y:80,w:110,h:108,ty:174,name:'📺 로봇 더미'},dc:{x:10,y:70,w:148,h:170,ty:252,name:'📺 데이터센터'},pack:{x:513,y:188,w:72,h:52,ty:256,name:'📺 바닷가'},__door:{x:600,y:72,w:188,h:228,ty:312}},
  r3:{board:{x:195,y:55,w:258,h:150,ty:44,name:'연구소 게시판'},mem:{x:338,y:205,w:212,h:92,ty:312,name:'원칙 카드 서랍'},apply:{x:205,y:248,w:125,h:52,ty:236,name:'사건 기록부'},__door:{x:585,y:72,w:200,h:228,ty:312}},
- r4:{parts:{x:15,y:50,w:248,h:160,ty:224,name:'부품 선반'},drive:{x:445,y:252,w:300,h:98,ty:242,name:'시험 주행 트랙'},__door:{x:600,y:72,w:190,h:180,ty:62}},
+ r4:{parts:{x:15,y:50,w:248,h:160,ty:224,name:'부품 선반'},wall:{x:282,y:68,w:186,h:96,ty:58,name:'공구 벽'},cab:{x:500,y:165,w:86,h:84,ty:150,name:'부품 서랍장'},drive:{x:445,y:252,w:300,h:98,ty:242,name:'시험 주행 트랙'},__door:{x:600,y:72,w:190,h:180,ty:62}},
  r5:{boss:{x:240,y:52,w:320,h:280,ty:322,name:'쓰레기 산 괴물'},__door:{x:255,y:45,w:290,h:232,ty:290}}};
 const pic=(name,src,w=52)=>()=>({name,img:`<img src="images/${src}" style="width:${w}px;height:auto" alt="">`});
 const CLOSING_MESSAGE='여러분이 만들어 갈 미래가 정말 기대돼요. 함께해서 즐거웠어요! – 선생님';
@@ -439,7 +461,105 @@ botImgWith=function(color,ant,size,equip,parts){
  const R=parts===false?{}:(parts||S.robot);const L=botLook(R,head,ant==null?0:Math.min(3,ant),equip||S.equip);
  return `<img src="${botCanvasURL(L)}" style="width:${Math.round(size*1.25)}px" alt="">`;};
 const botImg=size=>botImgWith(S.robot.color,S.robot.ant,size);
-if(location.hash==='#dev')window.__gb=()=>({S,botImgWith,HEAD_C,partsReady});
+
+/* ===== 1부 개선: 공통 도우미 ===== */
+function curBotURL(){if(!partsReady())return '';const R=S.robot;let h=R.head;if(h==null){const ci=HEAD_C.indexOf(R.color);h=ci>=0?ci:0;}return botCanvasURL(botLook(R,h,Math.min(3,R.ant||0),S.equip));}
+function botImageObj(){const u=curBotURL(),im=new Image();if(u)im.src=u;return im;}
+function countdown(el,n=3){return new Promise(async res=>{for(let k=n;k>0;k--){el.innerHTML=`<b>${k}</b>`;el.classList.add('on');await sleep(650);}el.innerHTML='<b>시작!</b>';await sleep(450);el.classList.remove('on');el.innerHTML='';res();});}
+/* 조립 설명서: 조각 순서 맞추기 (끌어서 옮기기 + 두 조각 눌러 바꾸기) */
+function orderPuzzle(title,sub,pieces){return new Promise(res=>{
+ let ord=shuffle(pieces.map((_,i)=>i));while(ord.every((v,i)=>v===i))ord=shuffle(ord);let sel=-1,tries=0,mark=false;
+ const m=screen(`<div class="qbox"><div class="q">${title}<small>${sub}</small></div><div class="olist"></div><div class="row"><span class="hint ohint">☰를 잡고 위아래로 끌거나, 두 조각을 차례로 눌러 자리를 바꿔요.</span><span style="flex:1"></span><button class="btn next" data-ok>순서 확인 ✔</button></div></div>`);
+ const L=m.querySelector('.olist'),Hn=m.querySelector('.ohint');
+ const draw=()=>{L.innerHTML=ord.map((p,k)=>`<div class="opiece ${sel===k?'sel':''} ${mark?(p===k?'ok':'no'):''}" data-k="${k}"><span class="grip">☰</span><span class="pnum">${k+1}</span><span class="ptx">${pieces[p]}</span></div>`).join('');bind();};
+ const bind=()=>L.querySelectorAll('.opiece').forEach(el=>{let sy=0,moved=false,down=false,k0=0,mids=[];
+  el.onpointerdown=e=>{sy=e.clientY;moved=false;down=true;k0=+el.dataset.k;mids=[...L.children].map(c=>{const r=c.getBoundingClientRect();return r.top+r.height/2;});try{el.setPointerCapture(e.pointerId);}catch(_){}};
+  el.onpointermove=e=>{if(!down)return;const dy=e.clientY-sy;if(!moved&&Math.abs(dy)>8){moved=true;el.classList.add('drag');}if(moved)el.style.transform=`translateY(${dy}px)`;};
+  el.onpointerup=el.onpointercancel=e=>{if(!down)return;down=false;mark=false;
+   if(moved){let t=0;mids.forEach((y,i)=>{if(i!==k0&&y<e.clientY)t++;});const v=ord.splice(k0,1)[0];ord.splice(t,0,v);sel=-1;draw();return;}
+   const k=+el.dataset.k;if(sel<0)sel=k;else if(sel===k)sel=-1;else{[ord[sel],ord[k]]=[ord[k],ord[sel]];sel=-1;}draw();};});
+ m.querySelector('[data-ok]').onclick=async()=>{tries++;const n=ord.filter((p,k)=>p===k).length;
+  if(n===pieces.length){mark=true;sel=-1;draw();await toast('📘 설명서 복원 완료!',900);res(tries);return;}
+  S.wrong1++;mark=true;sel=-1;draw();Hn.innerHTML=`<b>${n} / ${pieces.length}</b>개가 제자리예요. 초록색은 맞고, 빨간색 조각을 옮겨 봐요.${tries>=2?'<br>💡 안쪽 부품(배터리·회로)을 다 넣어야 덮개를 닫을 수 있어요.':''}`;};
+ draw();
+});}
+/* 회로 연결 퍼즐: 전기가 흐르는 순서대로 눌러 전선 잇기 */
+function circuitGame(){return new Promise(res=>{
+ const N=[['☀️','태양광 판'],['🔋','배터리'],['🧠','반도체 칩'],['⚙️','모터']],POS=shuffle([[70,62],[250,62],[70,180],[250,180]]);
+ let seq=[],tries=0,hl=0,lock=false;
+ const m=screen(`<div class="qbox"><div class="q">🔐 자물쇠 ① 회로 연결<small>자물쇠 회로가 끊어졌어요! 전기가 흐르는 순서대로 부품을 눌러 전선을 이어요.</small></div><svg class="circ" viewBox="0 0 320 250"><g class="wires"></g><g class="nodes">${N.map((n,i)=>`<g class="cnode" data-i="${i}" transform="translate(${POS[i][0]},${POS[i][1]})"><circle r="34"/><text y="12" text-anchor="middle" font-size="34">${n[0]}</text><text class="cl" y="56" text-anchor="middle">${n[1]}</text></g>`).join('')}</g></svg>
+ <p class="center chint" style="min-height:24px"></p><div class="row"><button class="btn ghost small" data-h>💡 힌트</button><span style="flex:1"></span><button class="btn ghost small" data-r>↺ 다시 잇기</button></div></div>`);
+ const Wg=m.querySelector('.wires'),Ch=m.querySelector('.chint');
+ const drawW=(cls='')=>{Wg.innerHTML=seq.slice(1).map((n,k)=>{const a=POS[seq[k]],b=POS[n];return `<line class="${cls}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;}).join('');m.querySelectorAll('.cnode').forEach(g=>g.classList.toggle('on',seq.includes(+g.dataset.i)));};
+ const HINTS=['연구 태블릿에 저장된 <b>회로도</b>를 떠올려 봐요. (📒 단서 수첩)','전기는 햇빛에서 시작해서, 모아 둔 뒤, 명령을 거쳐, 움직임으로 끝나요.','☀️ 태양광 판 → 🔋 배터리 → 🧠 칩 → ⚙️ 모터'];
+ m.querySelector('[data-h]').onclick=()=>{Ch.innerHTML='💡 '+HINTS[Math.min(hl,2)];hl++;};
+ m.querySelector('[data-r]').onclick=()=>{if(lock)return;seq=[];drawW();};
+ m.querySelectorAll('.cnode').forEach(g=>g.onclick=async()=>{if(lock)return;const i=+g.dataset.i;if(seq.includes(i))return;seq.push(i);drawW();
+  if(seq.length<4)return;lock=true;tries++;
+  if(seq.join()==='0,1,2,3'){drawW('good');await toast('⚡ 전기가 흘러요! 반도체 칩에 불이 들어왔어요.',1300);res(tries);return;}
+  S.wrong1++;drawW('bad');await toast('💥 찌릿! 전기가 흐르지 않아요.',1100);seq=[];drawW();lock=false;if(tries>=2&&hl<2){Ch.innerHTML='💡 '+HINTS[Math.min(tries-1,2)];hl=Math.max(hl,tries);}});
+});}
+/* ===== 시험 주행: 탑뷰 레이싱 (35초) ===== */
+function race(EV){return new Promise(resolve=>{
+ const R=S.robot,stt=botStats(R),DUR=35,W=300,H=400,EVT=[8,17,26];
+ let cv,x,m,bot=botImageObj(),px=W/2,py=H-70,t=0,last=performance.now(),got=0,energy=100,hits=0,stun=0,inv=0,O=[],spawnA=0,road=0,paused=true,done=false,keys={},hold=0,evi=0,fixes=0,shake=0,cd=null;
+ const drain=Math.max(1.4,3.4-0.42*stt.eff),stunT=Math.max(.35,1.1-.13*stt.dur-.06*stt.fix),magnet=8+7*stt.eco,hitE=Math.max(4,12-2*stt.dur);
+ const kd=e=>{if(['ArrowLeft','ArrowRight','a','d'].includes(e.key)){keys[e.key]=1;e.preventDefault();}},ku=e=>{keys[e.key]=0;};
+ window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
+ const mount=()=>{
+  m=screen(`<div class="qbox race"><div class="rhud"><span>⏱ <b class="rt">${Math.ceil(DUR-t)}</b>초</span><span>♻️ 자원 <b class="rr">${got}</b></span><span class="rel">⚡ <i class="ebar"><i style="width:${energy}%"></i></i></span></div>
+  <div class="rwrap"><canvas class="rc"></canvas><div class="rcd"></div></div>
+  <div class="rctl"><button class="btn rbtn" data-d="-1" aria-label="왼쪽">◀</button><span class="rtip">◀ ▶ 버튼 · 방향키 · 화면 끌기</span><button class="btn rbtn" data-d="1" aria-label="오른쪽">▶</button></div></div>`);
+  cv=m.querySelector('canvas');const d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;x=cv.getContext('2d');x.scale(d,d);cd=m.querySelector('.rcd');
+  m.querySelectorAll('.rbtn').forEach(b=>{const dv=+b.dataset.d;b.onpointerdown=e=>{hold=dv;try{b.setPointerCapture(e.pointerId);}catch(_){}e.preventDefault();};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>{if(hold===dv)hold=0;};});
+  let dr=null;cv.style.touchAction='none';
+  cv.onpointerdown=e=>{dr={cx:e.clientX,px};try{cv.setPointerCapture(e.pointerId);}catch(_){}};
+  cv.onpointermove=e=>{if(!dr)return;px=Math.max(34,Math.min(W-34,dr.px+(e.clientX-dr.cx)*W/cv.clientWidth));};
+  cv.onpointerup=cv.onpointercancel=()=>{dr=null;};
+ };
+ const runEv=async e=>{
+  if(e.ok.includes(R[e.k]))await popup(`<div class="big">${e.icon}</div><h3>${e.t}</h3><p class="up">✔ ${e.yes}</p>`,['계속 달리기']);
+  else{await popup(`<div class="big shake">${e.icon}</div><h3>${e.t}</h3><p class="down">✖ ${e.no}</p><p>부품을 바꾸고 이어서 달려요.</p>`,['부품 바꾸기']);
+   R[e.k]=e.list()[await cardPick(`🔧 ${e.title}`,e.list(),{sub:'카드를 눌러 설명을 꼼꼼히 읽어 봐요.'})].n;save();fixes++;bot=botImageObj();
+   await popup(`<div class="big">🔧</div><p>부품을 바꿨어요! 같은 상황이 와도 이제 괜찮아요.</p>`,['다시 출발']);}
+  mount();await countdown(cd,2);last=performance.now();paused=false;};
+ const finish=()=>{done=true;window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);resolve({got,hits,fixes});};
+ const spawn=()=>{const r=Math.random(),lane=40+Math.random()*(W-80);
+  if(r<.5){const k=Math.random();O.push({x:lane,y:-24,k:k<.4?'rock':k<.75?'bar':'oil'});}
+  else if(r<.82)O.push({x:lane,y:-24,k:'res'});else O.push({x:lane,y:-24,k:'en'});};
+ const EM={rock:'🪨',bar:'🚧',oil:'🛢️',res:'♻️',en:'⚡'};
+ const draw=()=>{x.save();if(shake>0)x.translate((Math.random()-.5)*6,0);
+  x.fillStyle='#4f9a4f';x.fillRect(0,0,W,H);x.fillStyle='#4a4f5c';x.fillRect(24,0,W-48,H);x.fillStyle='#ffd84a';
+  for(let y=(road%40)-40;y<H;y+=40){x.fillRect(W/3-2,y,4,22);x.fillRect(2*W/3-2,y,4,22);}
+  x.fillStyle='#fff';x.fillRect(22,0,3,H);x.fillRect(W-25,0,3,H);
+  x.textAlign='center';x.textBaseline='middle';x.font='30px serif';O.forEach(o=>{if(o.k==='oil'){x.fillStyle='rgba(20,20,30,.55)';x.beginPath();x.ellipse(o.x,o.y,24,12,0,0,7);x.fill();}x.fillText(EM[o.k],o.x,o.y);});
+  const blink=inv>0&&Math.floor(inv*10)%2===0;if(!blink){if(bot.complete&&bot.naturalWidth)x.drawImage(bot,px-35,py-36,70,72);else{x.font='44px serif';x.fillText('🤖',px,py);}}
+  if(stun>0){x.font='18px serif';x.fillText('💫',px+22,py-30);}
+  if(energy<=0){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.font='bold 18px sans-serif';x.fillText('⚡ 에너지 부족! 천천히 달려요',W/2,40);}
+  x.restore();};
+ const step=now=>{if(done)return;if(cv&&!document.body.contains(cv)&&!paused){finish();return;}
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!paused&&cv){t+=dt;inv=Math.max(0,inv-dt);stun=Math.max(0,stun-dt);shake=Math.max(0,shake-dt);
+   const dir=hold||((keys.ArrowLeft||keys.a)?-1:0)+((keys.ArrowRight||keys.d)?1:0);px=Math.max(34,Math.min(W-34,px+dir*(stun>0?120:230)*dt));
+   energy=Math.max(0,energy-drain*dt);const v=(150+t*2.2)*(energy>0?1:.55)*(stun>0?.55:1);road+=v*dt;
+   spawnA+=dt;if(spawnA>Math.max(.42,.62-t*.004)&&t<DUR-1.2){spawnA=0;spawn();}
+   O.forEach(o=>{o.y+=v*dt;if(o.k==='res'){const dd=Math.hypot(o.x-px,o.y-py);if(dd<magnet+40){o.x+=(px-o.x)*dt*4;o.y+=(py-o.y)*dt*2;}}});
+   O=O.filter(o=>{if(o.y>H+30)return false;const dd=Math.hypot(o.x-px,o.y-py);
+    if(o.k==='res'&&dd<30){got++;return false;}
+    if(o.k==='en'&&dd<30){energy=Math.min(100,energy+30);return false;}
+    if((o.k==='rock'||o.k==='bar')&&dd<28&&inv<=0){hits++;stun=stunT;inv=stunT+.5;energy=Math.max(0,energy-hitE);shake=.25;return false;}
+    if(o.k==='oil'&&dd<26&&inv<=0){stun=Math.max(stun,.45);inv=.5;return true;}
+    return true;});
+   const rt=m.querySelector('.rt'),rr=m.querySelector('.rr'),eb=m.querySelector('.ebar i');if(rt)rt.textContent=Math.max(0,Math.ceil(DUR-t));if(rr)rr.textContent=got;if(eb){eb.style.width=energy+'%';eb.style.background=energy<25?'#e86a5a':'#5fd36a';}
+   if(evi<EVT.length&&t>=EVT[evi]){paused=true;const e=EV[evi++];O=O.filter(o=>o.y<py-80);runEv(e);}
+   if(t>=DUR){draw();finish();return;}}
+  if(cv)draw();requestAnimationFrame(step);};
+ mount();
+ countdown(cd,3).then(()=>{last=performance.now();paused=false;});
+ requestAnimationFrame(step);
+});}
+
+if(location.hash==='#dev')window.__gb=()=>({S,botImgWith,HEAD_C,partsReady,dodge,race,save});
 const DOCW=()=>({name:'초록 박사 (무전기)',img:'<img src="images/doc.png" style="width:52px;height:auto" alt="">'});
 const BOTW=()=>({name:S.robot.name||'그린봇',img:botImg(48)});
 const person=(name,hair,shirt,skin)=>()=>({name,img:spr(PERSON,{h:hair,s:skin||'#f3c9a0',k:'#1d2b35',r:'#d0584a',c:shirt,p:'#3b4a6b'},42)});
@@ -692,24 +812,69 @@ async function bossBattle(name,map,pal,qs,o){
 }
 /* 시험 주행 */
 async function testDrive(){
- const R=S.robot;let tries=0;
+ const R=S.robot;
  const EV=[{k:'energy',icon:'⚡',t:'정전 발생!',ok:['태양광 충전 + 자동 절전','필요할 때만 켜는 작은 배터리'],yes:'태양광과 절전 기능 덕분에 정전에도 끄떡없어요!',no:'쉬는 동안에도 전기를 계속 써서 배터리가 바닥났어요!',list:()=>ENE,title:'에너지 방식을 다시 골라요'},
   {k:'build',icon:'🛞',t:'바퀴가 덜컹, 고장!',ok:['나사로 조립하기'],yes:'나사를 풀어서 고장 난 바퀴만 갈아 끼웠어요!',no:'접착제로 꽉 붙어 있어서 바퀴만 바꿀 수가 없어요. 로봇을 통째로 버려야 해요!',list:()=>BLD,title:'조립 방식을 다시 골라요'},
   {k:'mat',icon:'🔍',t:'재료 검사관 등장!',ok:['재활용 플라스틱 몸체','대나무 + 다시 쓴 금속'],yes:'다시 쓴 재료로 만들어서 검사 합격!',no:'새 광물을 잔뜩 캐서 만든 몸체라서 검사 불합격!',list:()=>MAT,title:'몸체 재료를 다시 골라요'}];
- outer:while(true){
-  tries++;
-  const m=screen(`<div class="qbox"><div class="q">🏁 시험 주행 <small>그린봇이 트랙을 달려요. 중간에 돌발 상황이 터져요!</small></div><div class="track">${EV.map((e,i)=>`<span class="flag" style="left:${22+i*27}%">${e.icon}</span>`).join('')}<span class="flag" style="left:92%">🏁</span><span class="car">${botImg(60)}</span></div></div>`);
-  const car=m.querySelector('.car');
-  for(let i=0;i<EV.length;i++){
-   const e=EV[i];await sleep(150);car.style.left=(18+i*27)+'%';await sleep(850);
-   if(e.ok.includes(R[e.k])){await popup(`<div class="big">${e.icon}</div><h3>${e.t}</h3><p class="up">✔ ${e.yes}</p>`,['계속 달리기']);}
-   else{await popup(`<div class="big shake">${e.icon}</div><h3>${e.t}</h3><p class="down">✖ ${e.no}</p><p>부품을 바꿔서 다시 도전해요.</p>`,['부품 바꾸기']);
-    R[e.k]=e.list()[await cardPick(`🔧 ${e.title}`,e.list(),{sub:'카드를 눌러 설명을 꼼꼼히 읽어 봐요.'})].n;save();continue outer;}
-  }
-  car.style.left='88%';await sleep(850);award(tries);change('earth',18);
-  await popup(`<div class="big">🏁</div><p>시험 주행 통과! 지구를 생각한 부품 덕분에 모든 돌발 상황을 이겨 냈어요.</p><p class="up">🌍 지구 게이지 +18</p>`,['계속']);return;
- }
+ const t=botStats(R);
+ await popup(`<div class="bigicon">${botImg(90)}</div><h3>🏁 시험 주행 – 35초 레이스</h3><p>◀ ▶ 버튼, 방향키, 화면 끌기로 ${esc(R.name||'그린봇')}를 움직여요.<br>🪨🚧 피하기 · 🛢️ 미끄러워요 · ♻️ 자원 모으기 · ⚡ 에너지 충전</p><p style="font-size:15px">내 부품 능력치가 적용돼요: ⚡효율 ${t.eff} → 에너지가 천천히 닳아요 · 🛡️튼튼함 ${t.dur} → 부딪혀도 덜 느려져요 · 🌍환경 ${t.eco} → ♻️를 끌어당겨요<br>달리는 중에 돌발 상황이 3번 생겨요!</p>`,['출발 준비 🚦']);
+ const r=await race(EV);
+ award(1+r.fixes);change('earth',18);if(r.got>=12)addBadge('🏎️ 친환경 레이서');
+ await popup(`<div class="big">🏁</div><h3>완주!</h3><p>♻️ 재활용 자원 <b>${r.got}</b>개 · 부딪힘 ${r.hits}번${r.fixes?` · 부품 교체 ${r.fixes}번`:''}</p><p>지구를 생각한 부품 덕분에 돌발 상황을 모두 이겨 냈어요.</p><p class="up">🌍 지구 게이지 +18</p>`,['계속']);
 }
+/* ===== 보스전 탄막: 기본·조준형(1단계) + 원형·직선 범위 공격(2단계) ===== */
+const PATS2=[
+ /*0 기본 탄막*/()=>{let a=0;return(dt,t,B,e,W,H,G)=>{a+=dt;if(a>.32/e){a=0;B.push({x:10+Math.random()*(W-20),y:-10,vx:(Math.random()-.5)*24,vy:(55+Math.random()*30)*e,r:8,e:'🛍️'});}};},
+ /*1 조준형*/()=>{let a=0;return(dt,t,B,e,W,H,G)=>{a+=dt;if(a>.75/e){a=0;const s=Math.floor(Math.random()*3),sx=s===0?Math.random()*W:s===1?-8:W+8,sy=s===0?-8:10+Math.random()*(H*.5);const g=Math.atan2(G.hy-sy,G.hx-sx),sp=100*e;B.push({x:sx,y:sy,vx:Math.cos(g)*sp,vy:Math.sin(g)*sp,r:7,e:'🔩'});}};},
+ /*2 탄막+조준*/()=>{let a=0,b=0;return(dt,t,B,e,W,H,G)=>{a+=dt;b+=dt;if(a>.5/e){a=0;B.push({x:10+Math.random()*(W-20),y:-10,vx:0,vy:(55+Math.random()*25)*e,r:8,e:['🛍️','📦','🔋'][Math.floor(Math.random()*3)]});}
+   if(b>1.05/e){b=0;const sx=Math.random()<.5?-8:W+8,sy=10+Math.random()*(H*.6),g=Math.atan2(G.hy-sy,G.hx-sx);B.push({x:sx,y:sy,vx:Math.cos(g)*95*e,vy:Math.sin(g)*95*e,r:7,e:'🔩'});}};},
+ /*3 원형 범위 + 약한 탄막*/()=>{let a=.6,b=0;return(dt,t,B,e,W,H,G)=>{a+=dt;b+=dt;if(a>1.45/e&&G.Z.length<2){a=0;const r=36;G.Z.push({k:'c',x:Math.max(r,Math.min(W-r,G.hx)),y:Math.max(r,Math.min(H-r,G.hy)),r,warn:G.warn,act:.35});}
+   if(b>.8/e){b=0;B.push({x:10+Math.random()*(W-20),y:-10,vx:0,vy:60*e,r:8,e:'🛍️'});}};},
+ /*4 직선 범위 + 조준*/()=>{let a=.6,b=0,s=0;return(dt,t,B,e,W,H,G)=>{a+=dt;b+=dt;if(a>1.55/e&&G.Z.length<2){a=0;s=1-s;const w=28;G.Z.push(s?{k:'h',y:Math.max(w/2,Math.min(H-w/2,G.hy)),w,warn:G.warn,act:.35}:{k:'v',x:Math.max(w/2,Math.min(W-w/2,G.hx)),w,warn:G.warn,act:.35});}
+   if(b>1.2/e){b=0;const sx=Math.random()*W,sy=-8,g=Math.atan2(G.hy-sy,G.hx-sx);B.push({x:sx,y:sy,vx:Math.cos(g)*90*e,vy:Math.sin(g)*90*e,r:7,e:'🔩'});}};},
+ /*5 마지막: 원형+직선 번갈아 + 튕기는 상자*/()=>{let a=.5,n=0,s=0;return(dt,t,B,e,W,H,G)=>{a+=dt;while(n<2){n++;const g=Math.random()*Math.PI*2;B.push({x:30+Math.random()*(W-60),y:15,vx:Math.cos(g)*60*e,vy:Math.abs(Math.sin(g))*60*e+15,r:9,e:'🧊',bounce:1});}
+   if(a>1.35/e&&G.Z.length<2){a=0;s=(s+1)%3;const w=28,r=36;G.Z.push(s===0?{k:'c',x:Math.max(r,Math.min(W-r,G.hx)),y:Math.max(r,Math.min(H-r,G.hy)),r,warn:G.warn,act:.35}:s===1?{k:'h',y:Math.max(w/2,Math.min(H-w/2,G.hy)),w,warn:G.warn,act:.35}:{k:'v',x:Math.max(w/2,Math.min(W-w/2,G.hx)),w,warn:G.warn,act:.35});}};}];
+let BOTSPR=null;
+function dodge(st,pi,ease,o={}){return new Promise(res=>{
+ let easy=!!S.bossEasy,E=ease*(easy?.72:1),dmg=Math.max(1,(st.phase===2?3:2)-(easy?1:0));const maxHP=st.max||20;
+ const m=screen(utHTML(st,'dodge')),cv=m.querySelector('canvas'),W=300,H=170,d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;const x=cv.getContext('2d');x.scale(d,d);
+ const info=m.querySelector('.utinfo');if(info)info.innerHTML='<b>피하기!</b> 방향키 또는 화면을 끌어서 로봇을 움직여요 · 로봇 가운데 ❤️만 맞지 않으면 돼요 · 🟥 붉은 구역은 곧 터져요!';
+ if(!BOTSPR||BOTSPR._u!==curBotURL()){BOTSPR=botImageObj();BOTSPR._u=curBotURL();}
+ let spawn=PATS2[pi%PATS2.length](),dur=o.dur||7.5,hx=W/2,hy=H/2,inv=0,t=-(o.cd?2.1:.9),B=[],Z=[],last=performance.now(),keys={},drag=null,hits=0,stop=false;
+ const G={hx,hy,Z,warn:easy?1.5:1.25};
+ const bar=m.querySelector('.uttime i'),hpI=m.querySelector('.hpb.me i'),hpT=m.querySelector('.mehp'),boxEl=m.querySelector('.utbox');
+ const area=m;area.style.touchAction='none';
+ area.onpointerdown=e=>{if(e.target.closest('button'))return;drag={px:e.clientX,py:e.clientY,hx,hy};try{area.setPointerCapture(e.pointerId);}catch(_){} };
+ area.onpointermove=e=>{if(!drag)return;const s=W/cv.clientWidth;hx=Math.max(8,Math.min(W-8,drag.hx+(e.clientX-drag.px)*s));hy=Math.max(8,Math.min(H-8,drag.hy+(e.clientY-drag.py)*s));};
+ area.onpointerup=area.onpointercancel=()=>{drag=null;};
+ const kd=e=>{if(e.key.startsWith('Arrow')){keys[e.key]=1;e.preventDefault();}},ku=e=>{keys[e.key]=0;};window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
+ const end=()=>{stop=true;window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);res({me:st.me,hits});};
+ const hurt=()=>{st.me=Math.max(0,st.me-dmg);hits++;inv=1;boxEl.classList.remove('shake');void boxEl.offsetWidth;boxEl.classList.add('shake');if((S.utHits=(S.utHits||0)+1)<=8)change('earth',-1);};
+ const step=now=>{if(stop)return;if(!document.body.contains(cv)){end();return;}const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!st.paused){t+=dt;inv=Math.max(0,inv-dt);
+   const v=125*dt;if(keys.ArrowLeft)hx-=v;if(keys.ArrowRight)hx+=v;if(keys.ArrowUp)hy-=v;if(keys.ArrowDown)hy+=v;hx=Math.max(8,Math.min(W-8,hx));hy=Math.max(8,Math.min(H-8,hy));G.hx=hx;G.hy=hy;
+   if(t>0&&t<dur-.8)spawn(dt,t,B,E,W,H,G);
+   B.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.bounce){if(b.x<b.r||b.x>W-b.r)b.vx*=-1;if(b.y<b.r||b.y>H-b.r)b.vy*=-1;}});
+   B=B.filter(b=>{if(!b.bounce&&(b.x<-20||b.x>W+20||b.y>H+20||b.y<-30))return false;const hit=Math.hypot(b.x-hx,b.y-hy)<b.r+4;
+    if(hit&&inv<=0)hurt();return true;});
+   for(let i=Z.length-1;i>=0;i--){const z=Z[i];if(z.warn>0){z.warn-=dt;continue;}z.act-=dt;
+    const inside=z.k==='c'?Math.hypot(z.x-hx,z.y-hy)<z.r:z.k==='h'?Math.abs(z.y-hy)<z.w/2:Math.abs(z.x-hx)<z.w/2;if(inside&&inv<=0)hurt();if(z.act<=0)Z.splice(i,1);}
+   hpI.style.width=(st.me/maxHP*100)+'%';hpT.textContent=st.me+'/'+maxHP;bar.style.width=Math.max(0,Math.min(100,100-t/dur*100))+'%';
+   if(st.me<=0){st.paused=true;popup(`<div class="big">💔</div><h3>앗, 로봇이 지쳤어요!</h3><p>체력을 채우고 이 공격부터 다시 피해요.${easy?'':'<br>어렵다면 <b>쉽게</b>를 눌러요. 공격이 느려지고 덜 아파요.'}</p>`,easy?['다시 도전']:['다시 도전','🐢 쉽게 해서 다시 도전']).then(c=>{if(c===1){S.bossEasy=true;save();easy=true;E=ease*.72;dmg=Math.max(1,dmg-1);G.warn=1.5;toast('🐢 쉬운 모드로 바꿨어요',1000);}st.me=maxHP;t=-.9;B=[];Z.length=0;hx=W/2;hy=H/2;inv=1;st.paused=false;last=performance.now();});}
+   if(t>=dur){end();return;}}
+  x.fillStyle='#000';x.fillRect(0,0,W,H);
+  Z.forEach(z=>{const warn=z.warn>0,a=warn?(.18+.18*Math.abs(Math.sin(t*12))):.75;x.fillStyle=warn?`rgba(255,40,40,${a})`:'rgba(255,120,40,.85)';x.strokeStyle='#ff3b3b';x.lineWidth=2;
+   if(z.k==='c'){x.beginPath();x.arc(z.x,z.y,z.r,0,7);x.fill();x.stroke();}else if(z.k==='h'){x.fillRect(4,z.y-z.w/2,W-8,z.w);x.strokeRect(4,z.y-z.w/2,W-8,z.w);}else{x.fillRect(z.x-z.w/2,4,z.w,H-8);x.strokeRect(z.x-z.w/2,4,z.w,H-8);}
+   if(warn){x.fillStyle='#fff';x.font='bold 12px sans-serif';x.textAlign='center';x.fillText('⚠',z.k==='v'?z.x:z.k==='h'?W/2:z.x,z.k==='h'?z.y+4:z.k==='v'?H/2:z.y+4);}});
+  x.strokeStyle='#fff';x.lineWidth=3;x.strokeRect(2,2,W-4,H-4);
+  x.textAlign='center';x.textBaseline='middle';B.forEach(b=>{x.font=`${b.r*2}px serif`;x.fillText(b.e,b.x,b.y);});
+  const blink=inv>0&&Math.floor(inv*10)%2===0;
+  if(!blink){if(BOTSPR&&BOTSPR.complete&&BOTSPR.naturalWidth){x.globalAlpha=.9;x.drawImage(BOTSPR,hx-14,hy-15,28,29);x.globalAlpha=1;}drawHeart(x,hx,hy+2,false);}
+  if(t<0){x.fillStyle='rgba(0,0,0,.45)';x.fillRect(0,0,W,H);x.fillStyle='#ffd84a';x.font='bold 34px sans-serif';x.fillText(o.cd?(t<-1.4?'3':t<-.7?'2':'1'):'준비!',W/2,H/2);}
+  requestAnimationFrame(step);};
+ requestAnimationFrame(step);
+});}
+
 /* 보너스: 분리수거 캐치 */
 function catchGame(){return new Promise(async res=>{
  const IT=[['🤖','바퀴 빠진 청소 로봇',0],['🔩','헐거워진 나사',0],['🦾','삐걱거리는 로봇 팔',0],['🧴','깨진 플라스틱 덮개',1],['🥫','찌그러진 알루미늄 판',1],['📦','다 쓴 포장 상자',1],['🔋','다 쓴 배터리',2],['💥','부풀어 오른 배터리',2],['🧪','새어 나온 배터리 액',2]];
@@ -770,8 +935,12 @@ const ROOM1={id:'r1',icon:'📦',title:'재료 창고',sub:'로봇이 무엇으�
  intro:['첫 번째 방은 재료 창고예요.','로봇이 무엇으로, 어떻게 만들어지는지 기록이 남아 있을 거예요.','물건을 눌러 조사하고, 찾은 물건은 🎒 가방에 모아요. 가방 속 물건이 다른 방의 열쇠가 되기도 해요!'],
  hot:[
  {id:'mine',icon:'📓',name:'광산 일지',d:-8,lines:['광산 일지 – 3월 2일','로봇의 배터리와 회로에는 리튬, 코발트, 구리 같은 광물이 들어간다.','광물을 캐려고 산을 깎고 땅을 깊이 파자, 그곳에 살던 숲과 동물들이 사라졌다.','광물을 씻고 고를 때 쓴 많은 물이 강으로 흘러가 강물이 더러워졌다.']},
- {id:'chip',icon:'🖼️',name:'부품 공장 사진',d:-7,lines:['태블릿에 부품 공장 사진과 메모가 저장되어 있어요.','“손톱만 한 반도체 칩 하나를 만드는 데에도 깨끗한 물과 전기가 아주 많이 필요하다.”','“공장 전기를 석탄이나 석유를 태워 만들면 온실가스가 나온다.”','“온실가스는 지구를 두꺼운 담요처럼 감싸서 지구를 점점 뜨겁게 만든다.”']},
- {id:'assy',icon:'📘',name:'조립 설명서',d:-5,lines:['그린봇 조립 설명서','1. 로봇의 몸은 플라스틱과 금속 덮개로 감싼다.','2. 빨리 만들고 싶다면 부품을 접착제로 꽉 붙인다.','⚠️ 주의: 접착제로 붙이면 나중에 부품을 따로 떼어 낼 수 없어서, 재활용하기가 아주 어렵다.']},
+ {id:'chip',icon:'🖼️',name:'부품 공장 사진',d:-7,lines:['태블릿에 부품 공장 사진과 메모가 저장되어 있어요.','“손톱만 한 반도체 칩 하나를 만드는 데에도 깨끗한 물과 전기가 아주 많이 필요하다.”','“공장 전기를 석탄이나 석유를 태워 만들면 온실가스가 나온다.”','“온실가스는 지구를 두꺼운 담요처럼 감싸서 지구를 점점 뜨겁게 만든다.”','📐 그린봇 회로도: 햇빛을 모아 ☀️ → 🔋 배터리에 저장하고 → 🧠 칩이 명령을 내리면 → ⚙️ 모터가 움직인다.']},
+ {id:'assy',icon:'📘',name:'조립 설명서',type:'game',lines:['그린봇 조립 설명서 (복원 완료)','재료 준비 → 뼈대 세우기 → 배터리 넣기 → 회로 연결 → 덮개를 나사로 닫기 → 점검','⚠️ 주의: 빨리 만들려고 접착제로 꽉 붙이면 나중에 부품을 따로 떼어 낼 수 없어서, 고치거나 재활용하기가 아주 어렵다. 나사로 조이자!'],run:async()=>{
+   const t=await orderPuzzle('📘 찢어진 조립 설명서','설명서 조각이 뒤죽박죽 섞였어요. 올바른 조립 순서로 복원해요.',['📦 <b>재료 준비</b> – 재활용 플라스틱과 금속 덮개를 모아요','🦴 <b>뼈대 세우기</b> – 로봇 몸의 뼈대를 세워요','🔋 <b>배터리 넣기</b> – 몸통 안에 배터리를 넣어요','🧠 <b>회로 연결</b> – 넣어 둔 배터리와 칩을 전선으로 이어요','🔩 <b>덮개 닫기</b> – 안쪽 부품을 다 넣었으면 덮개를 나사로 조여요','✅ <b>점검</b> – 전원을 켜고 잘 움직이는지 확인해요']);
+   award(t);if(!S.read.includes('assy'))S.read.push('assy');
+   await say(doc('조립 설명서','📘')(),['설명서 맨 아래에 빨간 주의 문구가 있어요.','⚠️ 접착제로 꽉 붙이면 부품을 떼어 낼 수 없어서 고치거나 재활용하기 어려워요. 나사로 조여요!'],'<div class="paperv">📘<b>조립 설명서</b></div>');
+   change('earth',-5);await toast('🌍 이 과정에서 지구가 힘들어해요 <span class="down">-5</span>',1200);}},
  {id:'ship',icon:'📦',name:'수출 상자',type:'game',d:-5,run:async()=>{await boxGame();await say(doc('배송 기록','📋')(),ROOM1.hot[3].lines,'<div class="paperv">📋<b>배송 기록</b></div>');if(!S.read.includes('ship'))S.read.push('ship');change('earth',-5);await giveItem('ship');},lines:['수거함 속 택배 상자에 배송 기록이 붙어 있어요.','“광산 → 부품 공장 → 조립 공장을 거쳐 완성된 로봇. 운송 항구에서 출발.”','“배와 비행기, 트럭을 갈아타며 먼 나라까지 이동. 멀리 갈수록 연료를 많이 태워 온실가스가 더 나온다.”','“로봇이 다치지 않게 상자, 스티로폼, 비닐로 꽁꽁 포장함. 포장 쓰레기가 산더미처럼 생긴다.”']},
  {id:'dig',icon:'⛏️',name:'광물 채굴기',type:'game',run:async()=>{await mineGame();await giveItem('key');}},
  {id:'drawer',icon:'🗄️',name:'책상 서랍',type:'game',lines:CHART_LINES,run:async()=>{
@@ -780,8 +949,7 @@ const ROOM1={id:'r1',icon:'📦',title:'재료 창고',sub:'로봇이 무엇으�
  outro:['잘했어요! 로봇은 태어나기도 전에 숲을 베고, 전기를 쓰고, 연료를 태우며 지구에 부담을 주고 있었어요.','다음 방은 마을을 지켜보는 관제실이에요. 로봇을 쓰는 동안에는 어떤 문제가 생기는지 알아봐요!']};
 ROOM1.lock=async()=>{
  const H=ROOM1.hot;await lockIntro(3,'재료 창고');
- await riddle({title:'자물쇠 ① 넌센스 퀴즈',visual:'🤖🍪',q:'로봇이 가장 좋아하는 과자는?',ans:['칩','감자칩','반도체칩','포테이토칩'],opts:['칩','쿠키','젤리','사탕'],
-  hint:'로봇 머릿속에 들어가는 작은 부품, ‘반도체 ○’과 이름이 같아요. 연구 태블릿 메모를 떠올려 봐요!',good:'로봇의 두뇌인 반도체 칩을 만들 때도 전기와 물이 많이 들어요.'});
+ award(await circuitGame());
  await lock('자물쇠 ②: 로봇이 태어나는 순서대로 장소를 눌러요',['⛏️ 광산','🔌 부품 공장','🔧 조립 공장','🚢 운송 항구'],4,p=>p.join()==='0,1,2,3',{hint:()=>say(doc('포장재 수거함','📦')(),H[3].lines),hintText:'포장재 수거함 속 배송 기록을 다시 읽어 봐요.'});
  await lock('자물쇠 ③: 로봇 배터리와 회로에 들어가는 광물 3가지를 골라요',['리튬','코발트','구리','금','소금','모래'],3,p=>[...p].sort().join()==='0,1,2',{hint:()=>say(doc('광물 진열장','📓')(),H[0].lines),hintText:'광물 진열장의 광산 일지 첫 부분에 나와 있어요.'});
 };
@@ -905,14 +1073,15 @@ const ANT_N=['반짝 전구','새싹 잎','태양광 판'];
 const ROOM4={id:'r4',icon:'🔧',title:'조립실',sub:'부품을 골라 그린봇을 조립하고, 시험 주행을 통과해야 문이 열려요.',
  intro:['네 번째 방은 조립실이에요! 드디어 그린봇을 만들 차례예요.','부품 선반에서 부품을 끌어다 로봇에 조립하고, 시험 주행 트랙에서 테스트해 보세요.','시험 주행 중에는 돌발 상황이 생겨요. 부품 설명을 꼼꼼히 읽고 골라야 통과할 수 있어요!'],
  hot:[{id:'parts',icon:'🧰',name:'부품 선반',type:'game',run:()=>assembleGame()},
+  {id:'wall',icon:'🔧',name:'공구 벽',lines:['공구 벽에 낡은 번호표가 붙어 있어요.','“부품 번호표 (앞면) – 🔩 나사: 1번 · ⚙️ 톱니바퀴: 2번”','뒷면은 찢어져서 어딘가로 사라졌어요.']},
+  {id:'cab',icon:'🗄️',name:'부품 서랍장',lines:['부품 서랍장 손잡이에 찢어진 종이가 끼어 있어요.','“부품 번호표 (뒷면) – 🔋 배터리: 3번 · 💡 전구: 4번”','공구 벽의 앞면과 합치면 번호표가 완성돼요!']},
   {id:'drive',icon:'🏁',name:'시험 주행 트랙',type:'game',run:async()=>{if(!S.robot.build){await popup('<p>먼저 부품 선반에서 부품을 골라 주세요!</p>');throw 'skip';}await testDrive();}}],
  outro:['멋진 그린봇이 완성되었어요!','이제 마지막 방, 탈출구만 남았어요. 그런데… 무언가 이상한 소리가 들려요.']};
 ROOM4.lock=async()=>{
  const R=S.robot,v=()=>`<div class="bigicon">${botImg(100)}</div>`;
  await lockIntro(2,'조립실');
- await riddle({title:'자물쇠 ① 부품 암호',sub:'부품 선반 옆에 암호표가 붙어 있어요.',visual:'🔩=1 &nbsp; ⚙️=2 &nbsp; 🔋=3 &nbsp; 💡=4',q:'🔋 🔩 💡 ⚙️ 를 숫자로 바꾸면?',num:true,ans:['3142'],opts:['3142','1342','3412','2143'],
-  hint:'왼쪽부터 하나씩 암호표에서 찾아 숫자로 바꿔요. 🔋는 3이에요!',good:'철컥! 이제 마지막으로 그린봇을 등록해요.'});
- await riddle({title:'보너스 넌센스',sub:'등록 장치가 장난을 쳐요!',visual:'👑💥',q:'왕이 넘어지면?',ans:['킹콩','킹 콩'],opts:['킹콩','왕콩','킹킹','콩콩'],hint:'왕은 영어로 ‘킹’, 넘어질 때 나는 소리는 ‘○’!'});
+ await riddle({title:'자물쇠 ① 부품 번호 자물쇠',sub:'등록 장치에 부품 그림이 순서대로 새겨져 있어요.',visual:'🔋 🔩 💡 ⚙️',q:'부품마다 번호가 있대요. 번호를 차례로 넣으면? (숫자 4개)',num:true,ans:['3142'],opts:['3142','1342','3412','2143'],
+  hint:'방 안 어딘가에 부품 번호표가 있어요. 🔧 공구 벽과 🗄️ 부품 서랍장을 살펴보고, 앞면과 뒷면을 합쳐 봐요. (📒 단서 수첩에서도 다시 볼 수 있어요)',good:'철컥! 이제 그린봇을 등록해요.'});
  await popup('<div class="big">🎫</div><p>자물쇠 ② ‘그린봇 등록 장치’예요. 그린봇을 등록해야 문이 열려요!</p>',['등록하기']);
  if(partsReady()){R.head=await choose('🤖 그린봇의 얼굴을 골라요',HEAD_N.map((n,i)=>`${botImgWith(HEAD_C[i],R.ant||0,80)}${n}`),{keep:true,grid:true});R.color=HEAD_C[R.head];save();
   R.ant=await choose('✨ 등에 꽂을 장식을 골라요',BACC_N.map((n,i)=>`${botImgWith(R.color,i,80)}${n}`),{keep:true,grid:true});save();}
@@ -954,11 +1123,11 @@ function drawRoom(R,open){
  ROOM=R;const all=R.hot.every(h=>S.done.includes(h.id)),n=R.hot.filter(h=>S.done.includes(h.id)).length;
  const IMG=open&&R.id==='r5'&&ROOM_IMG.r5o?ROOM_IMG.r5o:ROOM_IMG[R.id],P=IMG?(ROOM_POS[R.id]||{}):{},VH=IMG?350:450;
  const goal=open?'문이 열렸어요!':all?'🚪 문을 눌러 자물쇠를 풀어요':`물건을 눌러 살펴봐요 (${n} / ${R.hot.length})`;
- const hs=R.hot.map(h0=>{const h=Object.assign({},h0,P[h0.id]||{}),d=S.done.includes(h.id),ty=h.ty!=null?h.ty:h.y+h.h+(h.tagDy||20);
+ const hs=R.hot.filter(h0=>!(h0.hideDone&&S.done.includes(h0.id))).map(h0=>{const h=Object.assign({},h0,P[h0.id]||{}),d=S.done.includes(h.id),ty=h.ty!=null?h.ty:h.y+h.h+(h.tagDy||20);
   const art=IMG?(h.id==='boss'&&h0.art?`<image class="wob2" href="images/boss.png" x="${h.x+10}" y="${h.y+10}" width="${h.w-20}" height="${(h.w-20)*0.852}"/>`:''):h.art;
-  return `<g class="hs ${d?'done':'todo'}" data-id="${h.id}" tabindex="0" role="button" aria-label="${esc(h.name)}">${art}<rect class="ol" x="${h.x-6}" y="${h.y-6}" width="${h.w+12}" height="${h.h+12}" rx="8"/>${tagSvg(h.x+h.w/2,ty,h.name,d)}</g>`;}).join('');
+  return `<g class="hs ${d?'done':'todo'} ${NUDGE===h.id?'nudge':''}" data-id="${h.id}" tabindex="0" role="button" aria-label="${esc(h.name)}">${art}<rect class="ol" x="${h.x-6}" y="${h.y-6}" width="${h.w+12}" height="${h.h+12}" rx="8"/>${tagSvg(h.x+h.w/2,ty,h.name,d)}</g>`;}).join('');
  const D=Object.assign({},R.door,P.__door||{}),dty=D.ty!=null?D.ty:D.y+D.h+20;
- const door=`<g class="hs ${all?'todo':''}" data-id="__door" tabindex="0" role="button" aria-label="문">${IMG?(open&&R.id!=='r5'?`<rect x="${D.x}" y="${D.y}" width="${D.w}" height="${D.h}" fill="#fff3b0" opacity=".55"/>`+em(D.x+D.w/2,D.y+D.h/2,44,'✨'):''):doorArt(D,open)}<rect class="ol" x="${D.x-6}" y="${D.y-6}" width="${D.w+12}" height="${D.h+12}" rx="8"/>${tagSvg(D.x+D.w/2,dty,open?'열린 문':all?'문 자물쇠':'잠긴 문',false)}</g>`;
+ const door=`<g class="hs ${all?'todo':''} ${NUDGE==='__door'?'nudge':''}" data-id="__door" tabindex="0" role="button" aria-label="문">${IMG?(open&&R.id!=='r5'?`<rect x="${D.x}" y="${D.y}" width="${D.w}" height="${D.h}" fill="#fff3b0" opacity=".55"/>`+em(D.x+D.w/2,D.y+D.h/2,44,'✨'):''):doorArt(D,open)}<rect class="ol" x="${D.x-6}" y="${D.y-6}" width="${D.w+12}" height="${D.h+12}" rx="8"/>${tagSvg(D.x+D.w/2,dty,open?'열린 문':all?'문 자물쇠':'잠긴 문',false)}</g>`;
  const m=$('#main');m.classList.add('wide');if(IMG){document.body.classList.add('roommode');setBg(IMG);}
  m.innerHTML=`<div class="rv scr ${IMG?'img':''}"><div class="stage" id="stage">${IMG?`<div class="bgblur" style="background-image:url('${IMG}')"></div>`:''}<svg class="scene ${location.hash==='#areas'?'areas':''}" viewBox="0 0 800 ${VH}" preserveAspectRatio="xMidYMid meet">${IMG?`<image href="${IMG}" width="800" height="350" preserveAspectRatio="xMidYMid slice"/>`:R.bg}${door}${hs}</svg><div class="rname">${R.icon} ${R.title}</div></div>
  <div class="rbar"><span class="gl"><b>목표</b> ${IMG?`<span class="rmn">${R.icon} ${R.title}</span>`:''}${goal}</span><span style="flex:1"></span><button class="btn small ghost" data-k="__hint">💡 힌트</button><button class="btn small ghost" data-k="__bag">🎒 가방 ${S.inv.length}</button><button class="btn small ghost" data-k="__note">📒 단서 수첩 ${S.read.length}</button></div></div>`;
@@ -967,7 +1136,8 @@ function drawRoom(R,open){
  m.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(BUSY||!R._res)return;const r=R._res;R._res=null;r(b.dataset.k);});
 }
 const waitClick=R=>new Promise(res=>{R._res=res;});
-const ALLDOCS=()=>[ROOM1,ROOM3].flatMap(R=>R.hot.filter(h=>h.lines));
+const HINTLV={};let NUDGE=null;
+const ALLDOCS=()=>[ROOM1,ROOM3,ROOM4].flatMap(R=>R.hot.filter(h=>h.lines));
 async function notebook(){
  const docs=ALLDOCS().filter(h=>S.read.includes(h.id)),cl=ST2.filter(p=>S.clues.includes(p.id));
  if(!docs.length&&!cl.length){await say(DOCW(),['아직 수첩이 비어 있어요. 방 안의 물건을 눌러 기록을 읽어 보세요!']);return;}
@@ -980,17 +1150,27 @@ async function runRoom(R){
  drawRoom(R);
  if(S.sub===0){if(R.id==='r5')await popup('<img src="images/scene_boss.jpg" style="width:100%;border:4px solid #1d2b35" alt=""><h3>앗, 출구 앞에 무언가 있어요!</h3>',['다가가 보기']);await say(DOCW(),R.intro);S.sub=1;save();}
  if(S.sub===1){
+  if(R.id==='r5'&&S.bsub>=5&&!S.done.includes('boss')){S.done.push('boss');save();}
   while(true){
-   drawRoom(R);const id=await waitClick(R);
-   if(id==='__hint'){await say(DOCW(),R.hint);continue;}
+   const allDone=()=>R.hot.every(h=>S.done.includes(h.id));
+   if(R.autoExit&&allDone())break;
+   drawRoom(R);
+   const idle=setTimeout(()=>{const b=document.querySelector('[data-k="__hint"]');if(b&&R._res){b.classList.add('pulse');toast('💡 막혔나요? 힌트 버튼을 눌러 보세요',2000);}},60000);
+   const id=await waitClick(R);clearTimeout(idle);
+   if(id==='__hint'){const lv=HINTLV[R.id]=(HINTLV[R.id]||0)+1,hs=R.hint||[];
+    if(lv<=hs.length)await say(DOCW(),[`💡 힌트 ${lv}/${hs.length+1}: ${hs[lv-1]}`]);
+    else{const nx=R.hot.find(h=>!S.done.includes(h.id));NUDGE=nx?nx.id:'__door';await say(DOCW(),[nx?`💡 마지막 힌트: 반짝이는 ‘${(ROOM_POS[R.id]&&ROOM_POS[R.id][nx.id]&&ROOM_POS[R.id][nx.id].name)||nx.name}’을(를) 눌러 보세요!`:'💡 마지막 힌트: 물건을 다 살펴봤어요. 반짝이는 문을 눌러 자물쇠를 풀어요!']);}
+    continue;}
+   if(id===NUDGE)NUDGE=null;
    if(id==='__note'){await notebook();continue;}
    if(id==='__bag'){await bag();continue;}
-   if(id==='__door'){if(R.hot.every(h=>S.done.includes(h.id)))break;await say(DOCW(),['아직 살펴보지 않은 물건이 있어요. 이름표에 ✔가 없는 물건을 눌러 보세요!']);continue;}
+   if(id==='__door'){if(allDone())break;await say(DOCW(),['아직 살펴보지 않은 물건이 있어요. 이름표에 ✔가 없는 물건을 눌러 보세요!']);continue;}
    const h=R.hot.find(x=>x.id===id),first=!S.done.includes(h.id);
-   if(h.type==='game'){if(!first){await toast('👍 이미 해결했어요');continue;}try{await h.run();}catch(e){closeLayer();if(e==='skip')continue;throw e;}closeLayer();}
+   if(!h)continue;
+   if(h.type==='game'){if(!first){if(allDone())break;await toast('👍 이미 해결했어요');continue;}try{await h.run();}catch(e){closeLayer();if(e==='skip')continue;throw e;}closeLayer();}
    else{await say(doc(h.name,h.icon)(),h.lines,`<div class="paperv">${h.icon}<b>${h.name}</b></div>`);if(!S.read.includes(h.id))S.read.push(h.id);
     if(first&&h.d){change('earth',h.d);drawRoom(R);await toast(`🌍 이 과정에서 지구가 힘들어해요 <span class="down">${h.d}</span>`,1400);}}
-   if(first){S.done.push(h.id);save();}
+   if(first){S.done.push(h.id);save();HINTLV[R.id]=0;}
   }
   S.sub=2;save();
  }
@@ -1000,6 +1180,7 @@ async function runRoom(R){
  closeLayer();ROOM=null;
 }
 /* 방마다 그림과 물건 위치 */
+
 Object.assign(ROOM1,{door:{x:660,y:130,w:110,h:200},hint:['물건을 모두 눌러 기록을 읽고, 광석 표본으로 채굴 게임도 해 보세요.','자물쇠는 “로봇이 만들어지는 순서”와 “로봇에 들어가는 광물”을 물어봐요. 📒 단서 수첩에서 다시 읽을 수 있어요.'],
  bg:bgRoom('#f6d7a7','#c98d55',planks('#b07a45')+windowArt(30,40)+rc(40,250,230,18,'#a0673a')+rc(55,268,14,62,'#8a5530')+rc(240,268,14,62,'#8a5530')+rc(470,60,170,180,'#c9a26b')+`<path d="M470 120H640M470 180H640" stroke="${K}" stroke-width="3"/>`+em(610,95,30,'🪴')+em(600,155,28,'📦')+em(500,215,28,'🧪')+em(600,215,28,'🔦')+em(210,235,26,'☕'))});
 const R1G={drawer:{x:60,y:262,w:150,h:40,art:rc(60,268,150,30,'#8a5530')+em(135,283,20,'🗄️')},mine:{x:95,y:195,w:100,h:55,art:em(145,222,54,'📓')},chip:{x:300,y:50,w:140,h:110,art:rc(300,50,140,110,'#fff8e1')+rc(312,62,116,72,'#9fd3f5')+em(370,100,52,'🏭')+`<text x="370" y="148" font-size="14" text-anchor="middle">부품 공장</text>`},
@@ -1024,7 +1205,7 @@ const ROOM5={id:'r5',icon:'🚪',title:'탈출구',door:{x:620,y:110,w:140,h:220
  intro:['마지막 방, 탈출구에 도착했어요!','그런데 출구 앞을 무언가 가로막고 있어요. 버려진 로봇들이 뭉쳐서 생긴 「쓰레기 산 괴물」이에요!','괴물을 눌러서 대결을 시작하세요. 지금까지 모은 지식과 그린봇의 기능을 모두 써야 해요!'],
  hint:['쓰레기 산 괴물을 눌러 대결을 시작해요.','대결에서는 분리하기, 다시 살리기, 고치기, 전기 끊기를 해요. 🎒 가방 속 전력 사용 기록이 마지막 단계에서 도움이 돼요.'],
  bg:bgRoom('#fbe7b0','#c9a26b',planks('#b08a55')+`<path d="M600 0L800 0L800 330L760 330L760 110L620 110L620 330L600 330Z" fill="#f2d48a"/>`+Array.from({length:7},(_,i)=>`<circle cx="${60+i*90}" cy="30" r="10" fill="#ffd84a" stroke="${K}" stroke-width="2"/>`).join('')),
- hot:[{id:'boss',name:'쓰레기 산 괴물',type:'game',x:270,y:110,w:260,h:240,tagDy:14,art:bossImg(250)+em(300,360,26,'🗑️')+em(510,355,26,'🔋'),run:()=>bossSeq()}],
+ autoExit:true,hot:[{id:'boss',hideDone:true,name:'쓰레기 산 괴물',type:'game',x:270,y:110,w:260,h:240,tagDy:14,art:bossImg(250)+em(300,360,26,'🗑️')+em(510,355,26,'🔋'),run:()=>bossSeq()}],
  lock:async()=>{},outro:['해냈어요! 출구가 활짝 열렸어요.','연구소 탈출 성공이에요. 수고 많았어요, 연구원님!']};
 /* =================== 언더테일식 보스전 (탄막 피하기) =================== */
 const HEART=[".rr.rr.","rrrrrrr","rrrrrrr",".rrrrr.","..rrr..","...r..."];
@@ -1033,7 +1214,7 @@ const BOSS_ACTS=['자세히 살펴보니, 바퀴 하나만 고장 난 청소 로
 function utHTML(st,mode){
  return `<div class="ut"><div class="utboss"><img class="wob ${st.hurt?'hurt':''} ${st.phase===2?'p2':''}" src="images/boss.png" alt="쓰레기 산 괴물"><div class="utsay">${st.line}</div></div>
  <div class="utbox"><canvas></canvas><div class="utinfo">${mode==='dodge'?'<b>피하기!</b> 화면을 끌거나 방향키로 ❤️를 움직여요 · ♻️는 먹으면 체력 회복':'하트가 쉬고 있어요. 아래에서 행동을 골라요.'}</div><div class="uttime"><i></i></div></div>
- <div class="uthp"><span>❤️ ${esc(S.name)}</span><span class="hpb me"><i style="width:${st.me/20*100}%"></i></span><b class="mehp">${st.me}/20</b><span style="flex:1"></span><span>👾 괴물</span><span class="hpb"><i style="width:${st.boss}%"></i></span></div>
+ <div class="uthp"><span class="mybot">${botImg(22)}</span><span>${esc(S.name)}</span><span class="hpb me"><i style="width:${st.me/(st.max||20)*100}%"></i></span><b class="mehp">${st.me}/${st.max||20}</b><span style="flex:1"></span><span>👾 괴물</span><span class="hpb"><i style="width:${st.boss}%"></i></span></div>
  <div class="utmenu">${mode==='menu'?'<button class="btn" data-a="atk">⚔️ 공격 (문제 풀기)</button><button class="btn ghost" data-a="act">🔍 살펴보기</button>':'<span class="hint">괴물의 공격을 피하는 중…</span>'}</div></div>`;
 }
 function drawHeart(x,cx,cy,blink){if(blink)return;x.fillStyle='#ff3b3b';HEART.forEach((r,j)=>[...r].forEach((c,i)=>{if(c==='r')x.fillRect(cx-7+i*2,cy-6+j*2,2,2);}));}
@@ -1046,37 +1227,9 @@ const PATS=[
  ()=>{let a=0,b=0,h=0;return(dt,t,B,e,W,H)=>{a+=dt;b+=dt;h+=dt;if(a>.45/e){a=0;B.push({x:10+Math.random()*(W-20),y:-10,vx:0,vy:(55+Math.random()*25)*e,r:8,e:['🛍️','📦','🔋'][Math.floor(Math.random()*3)]});}
   if(b>1/e){b=0;const s=Math.random()<.5;B.push({x:s?-10:W+10,y:20+Math.random()*(H-40),vx:(s?85:-85)*e,vy:0,r:8,e:'🧴'});}
   if(h>1.6){h=0;B.push({x:20+Math.random()*(W-40),y:-10,vx:0,vy:45,r:9,e:'♻️',heal:1});}};}];
-function dodge(st,pi,ease){return new Promise(res=>{
- const m=screen(utHTML(st,'dodge')),cv=m.querySelector('canvas'),W=300,H=170,d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;const x=cv.getContext('2d');x.scale(d,d);
- const spawn=PATS[pi%PATS.length](),dur=7;let hx=W/2,hy=H/2,inv=0,t=0,B=[],last=performance.now(),keys={},drag=null,hits=0,stop=false;
- const bar=m.querySelector('.uttime i'),hpI=m.querySelector('.hpb.me i'),hpT=m.querySelector('.mehp'),boxEl=m.querySelector('.utbox');
- const area=m;area.style.touchAction='none';
- area.onpointerdown=e=>{drag={px:e.clientX,py:e.clientY,hx,hy};try{area.setPointerCapture(e.pointerId);}catch(_){} };
- area.onpointermove=e=>{if(!drag)return;const s=W/cv.clientWidth;hx=Math.max(8,Math.min(W-8,drag.hx+(e.clientX-drag.px)*s));hy=Math.max(8,Math.min(H-8,drag.hy+(e.clientY-drag.py)*s));};
- area.onpointerup=area.onpointercancel=()=>{drag=null;};
- const kd=e=>{if(e.key.startsWith('Arrow')){keys[e.key]=1;e.preventDefault();}},ku=e=>{keys[e.key]=0;};window.addEventListener('keydown',kd);window.addEventListener('keyup',ku);
- const end=()=>{stop=true;window.removeEventListener('keydown',kd);window.removeEventListener('keyup',ku);res({me:st.me,hits});};
- const step=now=>{if(stop)return;if(!document.body.contains(cv)){end();return;}const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(!st.paused){t+=dt;inv=Math.max(0,inv-dt);
-   const v=120*dt;if(keys.ArrowLeft)hx-=v;if(keys.ArrowRight)hx+=v;if(keys.ArrowUp)hy-=v;if(keys.ArrowDown)hy+=v;hx=Math.max(8,Math.min(W-8,hx));hy=Math.max(8,Math.min(H-8,hy));
-   if(t<dur-.6)spawn(dt,t,B,ease,W,H);
-   B.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.bounce){if(b.x<b.r||b.x>W-b.r)b.vx*=-1;if(b.y<b.r||b.y>H-b.r)b.vy*=-1;}});
-   B=B.filter(b=>{if(!b.bounce&&(b.x<-20||b.x>W+20||b.y>H+20))return false;const hit=Math.hypot(b.x-hx,b.y-hy)<b.r+4;
-    if(hit&&b.heal){st.me=Math.min(20,st.me+3);return false;}
-    if(hit&&inv<=0){st.me=Math.max(0,st.me-2);hits++;inv=1;boxEl.classList.remove('shake');void boxEl.offsetWidth;boxEl.classList.add('shake');if((S.utHits=(S.utHits||0)+1)<=8)change('earth',-1);}
-    return true;});
-   hpI.style.width=(st.me/20*100)+'%';hpT.textContent=st.me+'/20';bar.style.width=Math.max(0,100-t/dur*100)+'%';
-   if(st.me<=0){st.paused=true;popup('<div class="big">💔</div><p>앗, 하트가 지쳤어요!<br>체력을 다시 채우고 한 번 더 피해 봐요.</p>',['다시 도전']).then(()=>{st.me=20;t=0;B=[];hx=W/2;hy=H/2;inv=1;st.paused=false;last=performance.now();});}
-   if(t>=dur){end();return;}}
-  x.fillStyle='#000';x.fillRect(0,0,W,H);x.strokeStyle='#fff';x.lineWidth=3;x.strokeRect(2,2,W-4,H-4);
-  x.textAlign='center';x.textBaseline='middle';B.forEach(b=>{x.font=`${b.r*2}px serif`;x.fillText(b.e,b.x,b.y);});
-  drawHeart(x,hx,hy,inv>0&&Math.floor(inv*10)%2===0);
-  requestAnimationFrame(step);};
- requestAnimationFrame(step);
-});}
 /* 쓰레기 산 괴물전: 행동으로 괴물을 줄여요 */
 function bossStage(st,html){return screen(`<div class="ut"><div class="utboss"><img class="wob ${st.hurt?'hurt':''} ${st.phase===2?'p2':''}" src="images/boss.png" style="width:${90+st.boss*1.1}px" alt="쓰레기 산 괴물"><div class="utsay">${st.line}</div></div>
- <div class="uthp"><span>❤️ ${esc(S.name)}</span><span class="hpb me"><i style="width:${st.me/20*100}%"></i></span><b class="mehp">${st.me}/20</b><span style="flex:1"></span><span>👾 ${st.phase===2?'쓰레기 폭풍':'쓰레기 산'}</span><span class="hpb"><i style="width:${st.boss}%"></i></span></div>${html||''}</div>`);}
+ <div class="uthp"><span class="mybot">${botImg(22)}</span><span>${esc(S.name)}</span><span class="hpb me"><i style="width:${st.me/(st.max||20)*100}%"></i></span><b class="mehp">${st.me}/${st.max||20}</b><span style="flex:1"></span><span>👾 ${st.phase===2?'쓰레기 폭풍':'쓰레기 산'}</span><span class="hpb"><i style="width:${st.boss}%"></i></span></div>${html||''}</div>`);}
 const ACT_ITEMS={sort:[['🛍️','비닐봉지',0],['🥫','찌그러진 캔',0],['📦','헌 택배 상자',0],['🔋','다 쓴 배터리',1],['💥','부풀어 오른 배터리',1],['🍌','바나나 껍질',2],['🧻','젖은 휴지',2]],
  recycle:[['🥫 찌그러진 캔','🔩 새 알루미늄 판'],['🧴 깨진 플라스틱 덮개','♻️ 재활용 플라스틱 몸체'],['📦 헌 택배 상자','📦 다시 쓰는 포장 상자'],['🔋 다 쓴 배터리','⛏️ 안전하게 모아 광물 다시 꺼내기']],
  repair:[['충전해도 금방 꺼져요',0],['앞으로 가다 덜컹거리며 멈춰요',1],['얼굴 화면에 금이 갔어요',2],['팔이 덜렁덜렁 흔들려요',3]],
@@ -1105,34 +1258,36 @@ async function bossAction(kind){
  award(miss===0?1:miss<=2?2:3);
 }
 async function dodgeBattle(){
- const st={boss:100,me:S.robot.fn==='care'?24:20,line:BOSS_LINES[0]};S.utHits=0;
- await popup('<img src="images/boss.png" style="width:180px" alt=""><h3>쓰레기 산 괴물과의 대결!</h3><p>괴물은 버려진 쓰레기와 로봇이 뭉친 거예요. 문제를 맞히는 대신 <b>직접 행동해서</b> 괴물을 줄여요.<br>♻️ 분리하기 → 🔁 다시 살리기 → 🔧 고치기 → 💡 전기 끊기<br>괴물 차례에는 ❤️를 움직여 쓰레기를 피해요!</p>'+(S.robot.fn?`<p class="fx">🤖 ${esc(S.robot.name)}의 특수 기능 「${FN.find(f=>f.id===S.robot.fn).n}」이 대결을 도와줘요!</p>`:''),['대결 시작!']);
- const acts=[['sort','♻️ 분리하기'],['recycle','🔁 다시 살리기'],['repair','🔧 고치기'],['save','💡 전기 끊기']];
+ const maxHP=S.robot.fn==='care'?24:20;const st={boss:100,me:maxHP,max:maxHP,line:BOSS_LINES[0],phase:1};S.utHits=0;
+ await buttons(`<div class="qbox guide"><div class="q center">⚔️ 쓰레기 산 괴물과의 대결 안내</div><div class="gcols">
+  <div><h4>🎮 조작법</h4><p>⌨️ 방향키 ← ↑ ↓ →<br>📱 검은 상자 아무 곳이나 끌기<br>내 그린봇이 손가락을 따라 움직여요.</p></div>
+  <div><h4>🛡️ 피하는 법</h4><p>로봇 가운데 ❤️에 닿을 때만 다쳐요.<br>날아오는 쓰레기와 🔩 조준 공격을 피해요.<br><b style="color:#ff6b6b">🟥 붉은 구역</b>은 1초 뒤 터져요. 밖으로 피해요!</p></div>
+  <div><h4>🏆 이기는 법</h4><p><b>1단계</b> 분리·재활용·수리·절전 행동 4번<br><b>2단계</b> 피하기를 버티고 지식 공격 4번<br>괴물 체력 0이면 승리!</p></div></div>
+  <p class="center" style="font-size:15px">체력이 다 떨어져도 그 공격부터 바로 다시 도전할 수 있고, <b>🐢 쉽게</b>를 고를 수 있어요.</p></div>`,['⚔️ 대결 시작']);
+ {const m=bossStage(st,'<div class="rcd big3"></div>');await countdown(m.querySelector('.rcd'),3);}
+ const acts=[['sort','♻️ 분리하기'],['recycle','🔁 다시 살리기'],['repair','🔧 고치기'],['save','💡 전기 끊기']],P1=[0,1,2];
  for(let k=0;k<acts.length;k++){
   st.line=`내 차례! ${acts[k][1]}로 괴물을 줄여요.`;
   await new Promise(res=>{const m=bossStage(st,`<div class="utmenu"><button class="btn" data-go>${acts[k][1]} 시작</button></div>`);m.querySelector('[data-go]').onclick=res;});
   await bossAction(acts[k][0]);
   st.boss=Math.max(0,st.boss-25);st.hurt=1;st.line=['🛍️ 쓰레기가 제자리를 찾아 괴물이 작아졌어요!','🔁 버려진 부품이 다시 태어나 괴물이 줄었어요!','🔧 고친 로봇들이 괴물에서 빠져나왔어요!','💡 낭비 전기가 끊겨 괴물이 힘을 잃었어요!'][k];
-  const m=bossStage(st);await sleep(1300);st.hurt=0;
-  if(st.boss<=0)break;
-  st.line=BOSS_LINES[(k+1)%BOSS_LINES.length];await dodge(st,k,1);
+  bossStage(st);await sleep(1100);st.hurt=0;
+  if(k<P1.length){st.line=['괴물: 비닐 폭탄을 받아라!','괴물: 너를 노려서 나사를 쏜다!','괴물: 쓰레기와 나사를 한꺼번에!'][k];await dodge(st,P1[k],1,{cd:k===0});st.me=Math.min(maxHP,st.me+4);}
  }
- /* 2단계: 쓰레기 폭풍 – 지식으로 맞서요 */
  st.line='크아아… 나를 줄이다니! 더 크게 뭉쳐 주마!';
  await new Promise(res=>{const m=bossStage(st,`<div class="utmenu"><button class="btn" data-go>계속</button></div>`);m.querySelector('[data-go]').onclick=res;});
- st.phase=2;st.boss=100;st.me=Math.max(st.me,S.robot.fn==='care'?24:20);
- await popup('<img src="images/boss.png" class="p2" style="width:200px" alt=""><h3>⚡ 2단계! 「쓰레기 폭풍」으로 변신했어요!</h3><p>괴물이 날아다니는 쓰레기를 더 빠르게 던져요.<br>피하기를 버티면 <b>지식 공격</b> 차례! 문제를 한 번에 맞히면 더 큰 피해를 줘요.</p>',['맞서기 💪']);
- const Q=BOSS1Q.slice(),PAT=[4,2,3,1,0];
+ st.phase=2;st.boss=100;st.me=maxHP;
+ await popup('<img src="images/boss.png" class="p2" style="width:190px" alt=""><h3>⚡ 2단계 「쓰레기 폭풍」!</h3><p>이제 <b style="color:#ff6b6b">🟥 붉은 원</b>과 <b style="color:#ff6b6b">🟥 붉은 줄</b> 범위 공격이 와요.<br>붉게 깜빡이는 곳에서 1초 안에 빠져나가요!<br>버티면 지식 공격 차례 – 한 번에 맞히면 치명타!</p>',['맞서기 💪']);
+ const Q=[BOSS1Q[0],BOSS1Q[2],BOSS1Q[3],BOSS1Q[4]],P2=[3,4,3,5];
  for(let k=0;k<Q.length;k++){
-  st.line=['쓰레기 폭풍: 비닐 회오리다!','쓰레기 폭풍: 볼트 비를 받아라!','쓰레기 폭풍: 얼음 상자가 튕긴다!','쓰레기 폭풍: 배터리 폭탄!','쓰레기 폭풍: 마지막 발악이다!'][k];
-  await dodge(st,PAT[k],1.12+k*.05);
+  st.line=['쓰레기 폭풍: 쓰레기 폭발이다!','쓰레기 폭풍: 줄 공격을 받아라!','쓰레기 폭풍: 연속 폭발!','쓰레기 폭풍: 마지막 발악이다!'][k];
+  await dodge(st,P2[k],1.05+k*.05,{cd:k===0,dur:8});
   const q=Q[k];const tries=await quiz(`⚔️ 지식 공격 ${k+1}/${Q.length} – ${q.q}`,q.o,0,null,{bad:`💡 ${q.hint}`});
-  const dmg=tries===1?22:14;st.boss=Math.max(0,st.boss-dmg);st.hurt=1;st.line=`${q.atk} ${tries===1?'치명타! 💥':'명중!'}`;
-  const m=bossStage(st);await sleep(1200);st.hurt=0;
+  const dmg=tries===1?27:18;st.boss=Math.max(0,st.boss-dmg);st.hurt=1;st.line=`${q.atk} ${tries===1?'치명타! 💥':'명중!'}`;st.me=Math.min(maxHP,st.me+3);
+  bossStage(st);await sleep(1100);st.hurt=0;
   if(st.boss<=0)break;
  }
- if(st.boss>0){st.line='남은 힘을 모아 마무리해요!';const m=bossStage(st);await sleep(900);st.boss=0;}
- st.line='끼이익… 힘이… 빠진다…';bossStage(st);await sleep(1100);
+ st.boss=0;st.line='끼이익… 힘이… 빠진다…';bossStage(st);await sleep(1000);
  if(S.utHits===0)addBadge('💖 탄막 달인');
 }
 async function bossSeq(){
@@ -1147,11 +1302,11 @@ async function bossSeq(){
  const m=screen(`<div class="ut"><div class="utboss" style="min-height:190px"><img id="foe" class="wob" src="images/boss.png" style="width:180px" alt=""><div class="utsay">💚 필살기 「함께 지키기」!<br>“나는 ${esc(S.practice)}을(를) 실천하고, ${esc(S.robot.name)}는 ${esc(S.help)}!”</div></div></div>`);
  await sleep(1300);const f=m.querySelector('#foe');f.outerHTML=`<div class="reborn">${botImgWith('#3fbf6f',0,70,[])}${botImgWith('#4a90d9',1,70,[])}${botImgWith('#f2a541',2,70,[])}</div>`;change('earth',5);await sleep(900);
  await popup('<div class="big">✨</div><h3>쓰레기 산 괴물이 다시 쓰는 로봇들로 변했어요!</h3><p>버려진 로봇도 고쳐 쓰면 다시 친구가 될 수 있어요.</p>',['계속']);
- ROOM5.hot[0].art='';
+ ROOM5.hot[0].art='';S.bsub=5;save();
 }
 async function p1intro(){
  drawRoom(ROOM1);
- if(!S.name){await popup('<img src="images/poster1.jpg" style="width:100%;max-height:70vh;object-fit:contain" alt="1부 지구를 지속되게">',['🔦 탈출 시작!']);
+ if(!S.name){await popup('<div class="credit">🌱 <b>민석쌤의</b> 그린봇 연구소</div><img src="images/poster1.jpg" style="width:100%;max-height:62vh;object-fit:contain" alt="지구를 지속되게"><div class="credit2">5학년 도덕 · 지구를 지속되게 &nbsp;|&nbsp; 만든 사람: 민석쌤</div>',['🔦 탈출 시작!']);
   await say(DOCW(),['치직… 들리나요? 저는 그린봇 연구소의 초록 박사예요!','오늘은 신입 연구원이 첫 출근하는 날인데, 갑자기 정전이 나서 연구소 문이 모두 잠겨 버렸어요.','방 안의 물건을 눌러 기록을 읽으면 자물쇠 비밀번호를 알아낼 수 있어요.','다섯 개의 방을 통과해서 탈출하고, 지구를 지킬 그린봇을 완성해 주세요!','먼저, 연구원 이름을 알려 줄래요?']);
   S.name=await writeBox('연구원 이름을 써 주세요.',1,'예) 김민지',{single:true,max:8});closeLayer();save();
  }
@@ -1160,7 +1315,7 @@ async function p1intro(){
 function p1badges(){if(S.wrong1<=3)addBadge('📖 꼼꼼 독서왕');if(S.earth>=80)addBadge('🌍 지구 수호자');if(S.stars>=55)addBadge('🗝️ 탈출 마스터');if(S.trees&&S.trees<=3)addBadge('🌳 숲 지킴이');}
 const rank=()=>S.stars>=55?'🏆 수석 연구원':S.stars>=40?'🥈 선임 연구원':'🌱 신입 연구원';
 const badgeHTML=()=>S.badges.length?`<div class="badges">${S.badges.map(b=>`<span class="badge">${b}</span>`).join('')}</div>`:'';
-const card1HTML=()=>`<div class="cert"><div class="ct">🔬 그린봇 연구원 카드</div><div class="cr">${botImg(100)}<div><p><b>연구원</b> ${esc(S.name)} · ${rank()}</p><p><b>그린봇</b> ${esc(S.robot.name)} · ${esc(S.robot.mission)}</p><p><b>🌍 지구 게이지</b> ${S.earth} · <b>⭐ 모은 별</b> ${S.stars}</p></div></div>${badgeHTML()}<p><b>나는</b> ${esc(S.practice)}을(를) 실천하고,<br><b>${esc(S.robot.name)}</b>는 ${esc(S.help)}.</p></div>`;
+const card1HTML=()=>`<div class="cert"><div class="ct">🏅 그린봇 연구원 인증</div><div class="cr">${botImg(100)}<div><p><b>연구원</b> ${esc(S.name)} · ${rank()}</p><p><b>그린봇</b> ${esc(S.robot.name)} · ${esc(S.robot.mission)}</p><p><b>🌍 지구 게이지</b> ${S.earth} · <b>⭐ 모은 별</b> ${S.stars}</p></div></div>${badgeHTML()}<p class="pledge">🌱 <b>나의 환경 보호 실천 다짐</b><br>나는 <b>${esc(S.practice||'안 쓰는 전기 끄기')}</b>을(를) 꼭 실천할게요.${S.help?`<br>${esc(S.robot.name||'그린봇')}는 ${esc(S.help)}.`:''}</p></div>`;
 const SHOP_ITEMS=[{id:'scarf',n:'초록 망토',cost:10},{id:'glasses',n:'빛나는 에너지 코어',cost:15},{id:'wings',n:'하늘 날개',cost:20},{id:'crown',n:'초록 제트팩',cost:30}];
 async function shop(){
  while(true){
@@ -1182,6 +1337,27 @@ async function p1end(){
  }
 }
 const next=()=>{S.stage++;S.sub=0;S.done=[];save();hud();};
+/* 수업용(25~30분): 대사 줄이기 + 단계별 힌트 */
+Object.assign(ROOM1,{intro:['첫 번째 방은 재료 창고예요. 로봇이 무엇으로, 어떻게 만들어지는지 살펴봐요.','반짝이는 물건을 눌러 단서를 모으고, 문의 자물쇠를 풀어요!'],
+ hint:['반짝이는 물건을 모두 눌러 봐요. 광석 표본은 직접 캐고, 조립 설명서는 순서를 맞춰 복원해요.','자물쇠 단서는 📒 단서 수첩에 모여요. 연구 태블릿(회로도), 포장재 수거함(배송 기록), 광물 진열장(광물)이 열쇠예요.'],
+ outro:['로봇 하나를 만드는 데에도 광물, 전기, 물이 아주 많이 들어요. 다음은 관제실로!']});
+Object.assign(ROOM2,{intro:['두 번째 방은 관제실이에요. CCTV 네 개를 눌러 로봇 때문에 생긴 문제를 찾아요.','문제를 찾으면 비밀번호 글자 카드를 얻어요!'],
+ hint:['CCTV 화면 네 개를 모두 눌러 문제를 찾고, 주민 이야기 속 핵심 문장을 골라요.','마지막 자물쇠는 글자 카드 1번부터 4번까지의 글자예요. 📒 단서 수첩에서 카드를 다시 볼 수 있어요.'],
+ outro:['로봇은 쓰는 동안에도 전기와 물을 쓰고 쓰레기를 만들 수 있어요. 다음은 원칙 보관실!']});
+Object.assign(ROOM3,{intro:['세 번째 방은 원칙 보관실이에요. 환경 문제를 해결할 원칙 카드를 되찾아요.'],
+ hint:['게시판을 읽고 → 원칙 카드 서랍에서 짝 맞추기 → 사건 기록부 순서로 해요.','게시판에 ‘만드는 사람’과 ‘쓰는 사람’이 지킬 원칙이 나뉘어 있어요. 자물쇠는 이걸 물어봐요.'],
+ outro:['만드는 사람은 지구를 덜 아프게 만들고, 쓰는 사람은 아껴 써야 해요. 이제 그린봇을 만들어요!']});
+Object.assign(ROOM4,{intro:['네 번째 방은 조립실이에요! 부품을 골라 나만의 그린봇을 만들고, 시험 주행 레이스에 도전해요.'],
+ hint:['부품 선반에서 네 가지 부품을 달고, 시험 주행 트랙에서 레이스를 해요. 공구 벽과 부품 서랍장도 살펴봐요.','문 자물쇠는 부품 번호예요. 공구 벽(앞면)과 부품 서랍장(뒷면)의 번호표를 합쳐 봐요.'],
+ outro:['멋진 그린봇이 완성됐어요! 마지막 방, 탈출구로 가요.']});
+Object.assign(ROOM5,{intro:['출구 앞을 「쓰레기 산 괴물」이 막고 있어요! 버려진 쓰레기와 로봇이 뭉친 괴물이에요.','괴물을 눌러 대결을 시작해요.'],
+ hint:['쓰레기 산 괴물을 눌러 대결을 시작해요.','대결 전 안내 화면을 잘 읽어요. 붉은 구역이 나타나면 1초 안에 밖으로 피해요!'],
+ outro:['해냈어요! 출구가 활짝 열렸어요. 탈출 성공!']});
+const ANSWERS=[['① 재료 창고','회로: ☀️ → 🔋 → 🧠 → ⚙️ / 순서: 광산 → 부품 공장 → 조립 공장 → 운송 항구 / 광물: 리튬·코발트·구리 / 설명서: 재료 → 뼈대 → 배터리 → 회로 → 덮개(나사) → 점검'],
+ ['② 관제실','거울 암호: 전원 끄기 / 넌센스: 불고기 / 글자 카드: 지구지킴'],
+ ['③ 원칙 보관실','숫자: 190000 / 분류: 절전·고쳐 쓰기 = 만드는 사람, 꼭 필요할 때만 = 쓰는 사람, 다시 쓰는 포장 = 둘 다 / 마지막: 둘 다'],
+ ['④ 조립실','부품 번호: 3142 / 시험 주행 통과 부품: 재활용 또는 대나무 몸체, 태양광 또는 작은 배터리, 나사 조립'],
+ ['⑤ 탈출구','지식 공격 정답은 모두 “지구를 아끼는 쪽” 보기. 어려우면 체력이 0일 때 🐢 쉽게 선택']];
 async function runPart1(){
  [ROOM1,ROOM2,ROOM3,ROOM4,ROOM5].forEach(R=>{const P=ROOM_POS[R.id];if(ROOM_IMG[R.id]&&P)R.hot.forEach(h=>{if(P[h.id]&&P[h.id].name)h.name=P[h.id].name;});});
  if(S.stage===0){ROOM=ROOM1;await p1intro();ROOM=null;next();}
@@ -1687,10 +1863,20 @@ $('#logo').addEventListener('click',async()=>{
  o.innerHTML=`<div class="pop"><h3>👩‍🏫 교사 메뉴</h3><p style="font-size:16px">현재: ${S.part}부 · ${STEPS[S.part][S.stage]||''} · 별 ${S.stars}</p><div class="menu">
  <button class="btn ghost" data-a="timer">⏳ 미니게임 시간제한: ${S.noTimer?'끔':'켬'} → 바꾸기</button>
  <button class="btn" data-a="jump">🎯 특정 단계 바로 실행</button>
+ <button class="btn ghost" data-a="ans">🔑 정답표 보기</button>
+ <button class="btn ghost" data-a="solve">✅ 지금 방 물건 모두 해결 처리 (자물쇠는 학생이)</button>
+ <button class="btn ghost" data-a="easy">🐢 보스전 쉬운 모드: ${S.bossEasy?'켬':'끔'} → 바꾸기</button>
  <button class="btn ghost" data-a="r1">처음부터 (이름 유지)</button><button class="btn ghost" data-a="all">모든 기록 지우기</button><button class="btn ghost" data-a="x">닫기</button></div></div>`;
  document.body.appendChild(o);
  o.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;o.remove();if(a==='x')return;
   if(a==='mode'){S.mode=S.mode==='40'?'80':'40';save();await toast(`수업 모드: ${S.mode}분`,1000);return;}
+  if(a==='ans'){await popup(`<h3>🔑 정답표 (교사용)</h3><div style="text-align:left;font-size:15px">${ANSWERS.map(([r,t])=>`<p><b>${r}</b><br>${t}</p>`).join('')}</div>`,['닫기']);return;}
+  if(a==='easy'){S.bossEasy=!S.bossEasy;save();await toast(`보스전 쉬운 모드 ${S.bossEasy?'켬':'끔'}`,1000);return;}
+  if(a==='solve'){const RM=[null,ROOM1,ROOM2,ROOM3,ROOM4,ROOM5][S.stage];if(!RM||S.stage===5){await popup('<p>방 1~4에서만 쓸 수 있어요.</p>');return;}
+   const it={1:['ship','key','chart'],2:['power'],3:['cards']}[S.stage]||[];it.forEach(k=>{if(!S.inv.includes(k))S.inv.push(k);});
+   if(S.stage===2)S.clues=ST2.map(p=>p.id);
+   if(S.stage===4){const R=S.robot;if(!R.mat)Object.assign(R,{mat:MAT[0].n,energy:ENE[0].n,build:BLD[0].n,fn:'fix',mission:FN[0].ab});}
+   RM.hot.forEach(h=>{if(!S.done.includes(h.id))S.done.push(h.id);if(h.lines&&!S.read.includes(h.id))S.read.push(h.id);});if(S.sub<1)S.sub=1;save();hush();location.reload();return;}
   if(a==='timer'){S.noTimer=!S.noTimer;save();await toast(`미니게임 시간제한 ${S.noTimer?'끔':'켬'}`,1000);return;}
   if(a==='low'){S.low=!S.low;save();hush();location.reload();return;}
   if(a==='jump'){const j=await new Promise(res=>{const p=document.createElement('div');p.className='overlay';p.innerHTML=`<div class="pop"><h3>🎯 어디로 갈까요?</h3><div class="menu">${JUMP.map((x,k)=>`<button class="btn ghost" data-j="${k}">${x[2]}</button>`).join('')}<button class="btn ghost" data-j="-1">닫기</button></div></div>`;document.body.appendChild(p);p.querySelectorAll('[data-j]').forEach(x=>x.onclick=()=>{p.remove();res(+x.dataset.j);});});

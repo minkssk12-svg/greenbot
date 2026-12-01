@@ -388,6 +388,46 @@ svg.circ{width:min(100%,440px);display:block;margin:6px auto;background:#0b1430;
 .ut .utbox{max-width:min(620px,calc((100vh - 460px) * 300 / 170));min-width:240px}
 .ut .utboss img{width:clamp(70px,12vh,120px)}.ut .ctlbar{margin-top:6px}.ut .uthp{margin:4px 0}
 @media(max-height:700px){.ut .utboss img{width:60px}.ut .utsay{font-size:14px}}
+body.racing{overflow:hidden}body.racing #top{display:none}
+#racefs{position:fixed;inset:0;z-index:18;background:#0b1020;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none}
+#racefs .race3{position:relative;width:100vw;height:100vh;height:100dvh;display:flex;align-items:center;justify-content:center}
+#racefs .rwrap{position:relative;width:min(100vw,calc(100dvh*16/9));max-width:none;margin:0}#racefs .rwrap canvas{width:100%;height:auto;aspect-ratio:16/9;border:none;border-radius:0;display:block}
+#racefs .rhud{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(10,14,36,.72);border-radius:14px;padding:6px 14px;color:#fff;white-space:nowrap;max-width:96vw;overflow:hidden}
+#racefs .ctlbar{position:absolute;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));padding:0 18px;z-index:3;pointer-events:none;margin:0}
+#racefs .ctlbar>*{pointer-events:auto}#racefs .joy .jbase{opacity:.85;background:rgba(10,14,36,.35)}#racefs .tbtn{opacity:.92}#racefs .kbhint{background:rgba(10,14,36,.7);border-radius:10px;padding:6px 10px;color:#fff}
+#racefs .rcd{z-index:4}
+.garage .gg{display:grid;grid-template-columns:minmax(0,230px) 1fr;gap:14px;margin-top:6px}
+.garage .gbot{display:grid;justify-items:center;align-content:start;gap:6px;background:rgba(10,14,36,.7);border-radius:14px;padding:10px}.garage .gbot img{max-width:100%;height:auto}.garage .gbot b{font-size:20px}
+.garage .gopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin:8px 0}
+.gopt{background:#252b5c;border:3px solid #4a5398;border-radius:12px;color:#fff;padding:6px;display:grid;justify-items:center;gap:2px;font:inherit;font-size:13px;cursor:pointer;min-height:96px}.gopt.on{border-color:var(--gold);background:#4a3f10}.gopt img{width:64px!important}
+.garage .gparts{max-height:42vh;overflow:auto;margin:8px 0}.gcat{margin:4px 0 8px}.gcat>b{display:block;margin-bottom:4px}
+.gpart{display:inline-grid;margin:3px;background:#252b5c;border:2px solid #4a5398;border-radius:10px;color:#fff;padding:6px 8px;font:inherit;font-size:14px;cursor:pointer;text-align:left}.gpart small{font-size:11.5px;color:#b9f5c8}.gpart.on{border-color:var(--gold);background:#4a3f10}
+.garage .gnote{font-size:13px;opacity:.8;margin:4px 0}
+.garage .gfoot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr) auto;gap:12px;align-items:center;margin-top:10px;background:rgba(10,14,36,.75);border:2px solid #4a5398;border-radius:14px;padding:10px}
+.garage .gfoot .bstats{font-size:13px}.garage .gfx p{margin:2px 0;font-size:13.5px;line-height:1.4}.garage .gctl{opacity:.75;font-size:12.5px!important}
+.garage .gstart{display:grid;gap:8px;justify-items:stretch}.garage .gstart .btn.next{min-height:58px;font-size:22px}
+@media(max-width:820px){.garage .gg,.garage .gfoot{grid-template-columns:1fr}}
+.pboxes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}.pbox2{background:#252b5c;border:3px solid #4a5398;border-radius:14px;color:#fff;padding:12px;display:grid;justify-items:center;gap:6px;font:inherit;cursor:pointer}.pbox2:hover{border-color:var(--gold)}
+.pbvis{display:block;width:calc(var(--w)*16px);height:calc(var(--h)*16px);background:repeating-linear-gradient(90deg,#c8955a 0 15px,#b07d45 15px 16px),#c8955a;border:3px solid #6b4a24;box-shadow:inset 0 0 0 2px #e3b77c}.pbox2 small{font-size:12.5px;opacity:.85}
+.pk2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+.pgrid{display:grid;gap:3px;background:#8a5a2b;border:6px solid #6b4a24;border-radius:6px;padding:6px;aspect-ratio:1;max-width:min(100%,58vh);touch-action:none}
+.pc{aspect-ratio:1;border:2px dashed rgba(255,255,255,.35);background:#c8955a;border-radius:4px;font-size:clamp(16px,3.4vw,30px);display:grid;place-items:center;cursor:pointer;padding:0;color:#000;position:relative}.pc.pbot{background:#2a2f5a;border:2px solid #2a2f5a;overflow:visible}.pc.phint{outline:3px solid #ffd84a}
+.pbotimg{position:absolute;left:0;top:0;width:calc(200% + 3px);height:calc(200% + 3px);display:grid;place-items:center;z-index:2;pointer-events:none}.pbotimg img{width:90%!important;height:auto}
+.pmats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pmat{display:grid;justify-items:center;gap:2px;background:#252b5c;border:3px solid #4a5398;border-radius:12px;color:#fff;padding:8px;font:inherit;cursor:pointer;touch-action:none}.pmat span{font-size:28px}.pmat.on{border-color:var(--gold);background:#4a3f10}.pmat small{font-size:11.5px;opacity:.9}.pmat:disabled{opacity:.4}
+.pgauge{margin:10px 0;display:grid;gap:6px}.pgauge>div{display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:8px;font-size:14px}.gb{display:block;height:14px;background:#222a4a;border:2px solid #4a5398;border-radius:8px;overflow:hidden}.gb i{display:block;height:100%}
+.ptest{height:200px;display:grid;place-items:center}.ptbox{font-size:90px}.ptbox.drop{animation:pdrop 1.1s ease-in}.ptbox.shake2{animation:pshake .25s linear infinite}.ptbox.open{animation:in .4s}
+@keyframes pdrop{0%{transform:translateY(-140px)}70%{transform:translateY(0)}80%{transform:translateY(-18px)}100%{transform:translateY(0)}}@keyframes pshake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-8px) rotate(-4deg)}75%{transform:translateX(8px) rotate(4deg)}}
+@media(max-width:760px){.pk2{grid-template-columns:1fr}.pboxes{grid-template-columns:1fr}}
+#arcx{position:fixed;left:10px;bottom:10px;z-index:19;opacity:.85}
+.arc .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:10px 0;max-height:60vh;overflow:auto;padding:2px}
+.acard{display:grid;justify-items:center;gap:3px;background:#252b5c;border:3px solid #4a5398;border-radius:14px;color:#fff;padding:10px 8px;font:inherit;cursor:pointer;text-align:center}.acard:hover{border-color:var(--gold)}.acard .ae{font-size:36px}.acard small{font-size:12px;opacity:.85}.acard .ast{color:#ffd84a;opacity:1}.acard.lock{opacity:.45;cursor:not-allowed}
+.chs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.chb{display:grid;gap:4px;background:#252b5c;border:3px solid #4a5398;border-radius:14px;color:#fff;padding:16px;font:inherit;cursor:pointer}.chb b{font-size:20px}.chb:hover{border-color:var(--gold)}
+@media(max-width:700px){.chs{grid-template-columns:1fr}}
+.titlefs{position:fixed;inset:0;z-index:60;background:#05070f;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.titlefs .tbg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(18px) brightness(.55)}
+.titlefs .tmain{position:relative;width:100%;height:100%;object-fit:contain}
+.titlefs .tcap{position:absolute;left:0;right:0;bottom:0;padding:18px 16px max(22px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:6px;background:linear-gradient(transparent,rgba(5,7,15,.88) 45%)}
+.titlefs .credit{font-size:clamp(22px,3.4vw,38px);margin:0}.titlefs .tgo{font-size:clamp(20px,2.6vw,30px);padding:14px 34px;margin-top:6px;animation:pulseb 1.4s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -417,9 +457,9 @@ const KEY='greenbot-mini-v1', SPEED=22, MIN_PER_CHAR=10;
 const def=()=>({part:1,stage:0,sub:0,name:'',earth:100,stars:0,spent:0,wrong1:0,wrong2:0,done:[],
  robot:{color:'#3fbf6f',ant:0,name:'',mission:'',mat:'',energy:'',build:''},reason1:'',read:[],clues:[],inv:[],bsub:0,practice:'',help:'',items:[],equip:[],badges:[],best:0,bonus:false,
  hap:40,fair:40,env:40,hope:40,coins:50,grid:null,pledges:[],own:'',reason2:'',bossWrong2:0,trees:0,reasons:[],polPw:0,polInc:0,botPw:0,botUsed:[],rot:{},lastNext:'',year:0,ys:null,lv:{},gdone:[],built:[],upg:0,tut:0,ending:''});
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){const d=def();return Object.assign(d,s,{robot:Object.assign(d.robot,s.robot||{})});}}catch(e){}return def();};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){const d=def();const o=Object.assign(d,s,{robot:Object.assign(d.robot,s.robot||{})});if(o.raced==null&&(o.stage>5||(o.stage===5&&(o.sub>=1||o.bsub>0))))o.raced=true;if(o.bossEasy&&!o.bossDiff)o.bossDiff='easy';return o;}}catch(e){}return def();};
 let S=load();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const save=()=>{if(typeof ARCADE!=='undefined'&&ARCADE)return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -474,23 +514,25 @@ function botLook(R,head,acc,equip){R=R||{};const m=R.mat||'',e=R.energy||'',b=R.
   arms:'arms'+({fix:0,sort:1,care:2,save:3}[R.fn]??2),legs:'legs'+(b.includes('나사')?3:b.includes('접착제')?2:0),
   en:e.includes('태양광')?'en_solar':e.includes('큰 배터리')?'x_canister':e.includes('작은 배터리')?'en_battery':'',equip:equip||[],empty:!R.mat};}
 function botCanvasURL(L){const key=JSON.stringify(L)+'|'+PREADY;if(BOTCACHE[key])return BOTCACHE[key];
- const c=document.createElement('canvas');c.width=240;c.height=260;const x=c.getContext('2d');
+ const CW=240,CH=260,PAD=8,c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');
  const ok=k=>PSTAT[k]===1&&PIMG[k].naturalWidth>0,asp=(k,def)=>ok(k)?PIMG[k].naturalHeight/PIMG[k].naturalWidth:def;
- const ph=(cx,top,w,h,col)=>{x.fillStyle=col;x.strokeStyle='#1d2b35';x.lineWidth=4;x.beginPath();x.roundRect?x.roundRect(cx-w/2,top,w,h,10):x.rect(cx-w/2,top,w,h);x.fill();x.stroke();};
- const d=(k,cx,top,w,def=1,col='#dfe6ee')=>{const h=w*asp(k,def);if(ok(k))x.drawImage(PIMG[k],cx-w/2,top,w,h);else if(k)ph(cx,top,w,h,col);return h;};
- const eq=L.equip;
- /* 몸체를 기준으로 머리·팔·다리의 연결점을 계산해요 */
- const bw=112,bh=bw*asp(L.body,.82),bt=118,bb=bt+bh,lw=44,lh=lw*asp(L.legs+'L',1.1),aw=46,hw=122,hh=hw*asp(L.head,.85),ht=bt-hh*.88;
- if(eq.includes('wings'))d('x_wings',120,bt-60,196,.9);
- if(eq.includes('crown'))d('x_jetpack',120,bt-14,146,.8);
- if(L.en){const so=L.en==='en_solar';d(L.en,so?56:182,so?bt-36:bt-22,so?80:44,so?.75:1.4,'#7ad');}
- d(L.acc,194,Math.max(2,ht+4),L.acc==='acc_lamp'?32:L.acc==='acc_sprout'?54:50,1);
- if(eq.includes('scarf'))d('x_cape',120,bt-4,118,1);
- const lt=bb-lh*.28;d(L.legs+'L',120-bw*.22,lt,lw,1.1);d(L.legs+'R',120+bw*.22,lt,lw,1.1);
- x.globalAlpha=L.empty?.55:1;d(L.body,120,bt,bw,.82);x.globalAlpha=1;
- const at=bt+bh*.04;d(L.arms+'L',120-bw/2-aw*.18,at,aw,1.3);d(L.arms+'R',120+bw/2+aw*.18,at,aw,1.3);
- d(L.head,120,ht,hw,.85,'#f4f6f8');
- if(eq.includes('glasses'))d('x_core',120,bt+bh*.3,38,1);
+ /* 1) 모든 부품의 자리를 먼저 계산하고 2) 전체 범위를 구한 뒤 3) 여백을 두고 비율을 유지한 채 가운데에 맞춰 그려요 */
+ const ops=[];const put=(k,cx,top,w,def=1,col='#dfe6ee',alpha=1)=>{if(!k)return 0;const h=w*asp(k,def);ops.push({k,x:cx-w/2,y:top,w,h,col,alpha});return h;};
+ const eq=L.equip,bw=112,bh=bw*asp(L.body,.82),bt=118,bb=bt+bh,lw=44,lh=lw*asp(L.legs+'L',1.1),aw=46,hw=122,hh=hw*asp(L.head,.85),ht=bt-hh*.88;
+ if(eq.includes('wings'))put('x_wings',120,bt-60,196,.9);
+ if(eq.includes('crown'))put('x_jetpack',120,bt-14,146,.8);
+ if(L.en){const so=L.en==='en_solar';put(L.en,so?56:182,so?bt-36:bt-22,so?80:44,so?.75:1.4,'#7ad');}
+ put(L.acc,194,ht+4,L.acc==='acc_lamp'?32:L.acc==='acc_sprout'?54:50,1);
+ if(eq.includes('scarf'))put('x_cape',120,bt-4,118,1);
+ const lt=bb-lh*.28;put(L.legs+'L',120-bw*.22,lt,lw,1.1);put(L.legs+'R',120+bw*.22,lt,lw,1.1);
+ put(L.body,120,bt,bw,.82,'#dfe6ee',L.empty?.55:1);
+ const at=bt+bh*.04;put(L.arms+'L',120-bw/2-aw*.18,at,aw,1.3);put(L.arms+'R',120+bw/2+aw*.18,at,aw,1.3);
+ put(L.head,120,ht,hw,.85,'#f4f6f8');
+ if(eq.includes('glasses'))put('x_core',120,bt+bh*.3,38,1);
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ops.forEach(o=>{x0=Math.min(x0,o.x);y0=Math.min(y0,o.y);x1=Math.max(x1,o.x+o.w);y1=Math.max(y1,o.y+o.h);});
+ const sc=Math.min((CW-PAD*2)/(x1-x0),(CH-PAD*2)/(y1-y0),1.15),ox=(CW-(x1-x0)*sc)/2-x0*sc,oy=(CH-(y1-y0)*sc)/2-y0*sc;
+ ops.forEach(o=>{const X=ox+o.x*sc,Y=oy+o.y*sc,W=o.w*sc,H=o.h*sc;x.globalAlpha=o.alpha;
+  if(ok(o.k))x.drawImage(PIMG[o.k],X,Y,W,H);else{x.fillStyle=o.col;x.strokeStyle='#1d2b35';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(X,Y,W,H,8):x.rect(X,Y,W,H);x.fill();x.stroke();}x.globalAlpha=1;});
  return BOTCACHE[key]=c.toDataURL();}
 const _botPix=botImgWith;
 botImgWith=function(color,ant,size,equip,parts,headIdx){
@@ -503,6 +545,7 @@ const botImg=size=>botImgWith(S.robot.color,S.robot.ant,size);
 
 /* ===== 1부 개선: 공통 도우미 ===== */
 function curBotURL(){if(!partsAny())return '';const R=S.robot;let h=R.head;if(h==null){const ci=HEAD_C.indexOf(R.color);h=ci>=0?ci:0;}return botCanvasURL(botLook(R,h,Math.min(3,R.ant||0),S.equip));}
+function botImgObjFor(R){const im=new Image();if(partsAny()){let h=R.head;if(h==null){const ci=HEAD_C.indexOf(R.color);h=ci>=0?ci:0;}im.src=botCanvasURL(botLook(R,h,Math.min(3,R.ant||0),R.equip||S.equip));}return im;}
 function botImageObj(){const u=curBotURL(),im=new Image();if(u)im.src=u;return im;}
 function countdown(el,n=3){return new Promise(async res=>{for(let k=n;k>0;k--){el.innerHTML=`<b>${k}</b>`;el.classList.add('on');await sleep(650);}el.innerHTML='<b>시작!</b>';await sleep(450);el.classList.remove('on');el.innerHTML='';res();});}
 /* 조립 설명서: 조각 순서 맞추기 (끌어서 옮기기 + 두 조각 눌러 바꾸기) */
@@ -582,25 +625,50 @@ const RBKEY='greenbot-mini-race-best';const rBest=()=>{try{return JSON.parse(loc
 /* 픽셀아트 느낌 스프라이트: 작은 캔버스에 그린 뒤 크게 키워요 */
 const PXC={};function pxEmo(e){if(PXC[e])return PXC[e];const c=document.createElement('canvas');c.width=c.height=22;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';x.font='18px serif';x.fillText(e,11,12);return PXC[e]=c;}
 function drawPx(x,e,cx,cy,sz){const p=x.imageSmoothingEnabled;x.imageSmoothingEnabled=false;x.drawImage(pxEmo(e),cx-sz/2,cy-sz/2,sz,sz);x.imageSmoothingEnabled=p;}
-async function racePrep(R){const A=raceAbil(R),sk=SKILLS[A.skill],t=botStats(R),best=rBest();let diff=S.raceDiff||'easy',joy=useJoy();
- while(true){const r=await new Promise(res=>{const m=screen(`<div class="qbox prep"><div class="q center">🏁 나만의 그린봇 출전 준비!</div>
-  <div class="prepg"><div class="prepbot">${botImg(120)}<b>${esc(R.name||'그린봇')}</b>${statHTML(R)}</div>
-  <div class="prepinfo"><h4>🔧 부품 능력 (게임 속 가상 능력이에요)</h4><p>몸체 · ${PART_FX[R.mat]||'-'}</p><p>에너지 · ${PART_FX[R.energy]||'-'}</p><p>조립 · ${PART_FX[R.build]||'-'}</p>
-   <h4>✨ 특수 스킬: ${sk.e} ${sk.n}</h4><p>${sk.d} · 충전 ${Math.round(sk.cd*RDIFF[diff].cd)}초 · <b>X 키</b> 또는 <b>${sk.e} 버튼</b></p>
-   <h4>🎮 조작</h4><p>⌨️ ←→ / A D 이동 · ↑ / W / 스페이스 점프 · X 스킬 · ESC 일시정지<br>📱 왼쪽 조이스틱 이동 · 오른쪽 ⤒ 점프 · ${sk.e} 스킬</p>
-   <p class="legend">🟨 노란 줄무늬 낮은 장애물 = <b>점프</b> · 🟥 빨간 테두리 높은 장애물 = <b>옆으로 피하기</b></p></div></div>
-  <div class="diffs">${['easy','normal','hard'].map(k=>`<button class="btn ${k===diff?'':'ghost'}" data-df="${k}">${RDIFF[k].n} · ${RDIFF[k].dur}초${best[k]?`<small>최고 ${best[k]}점</small>`:''}</button>`).join('')}</div>
-  <div class="row"><button class="btn ghost small" data-joy>🕹️ 화면 조이스틱: ${joy?'켬':'끔'}</button><span style="flex:1"></span><button class="btn next" data-go>🚦 출발!</button></div>
-  <p class="center" style="font-size:13px;opacity:.75">어떤 난이도로 완주해도 다음 단계로 갈 수 있어요. 능력치는 게임 속 점수이고 실제 재료의 과학적 성능이 아니에요.</p></div>`);
-  m.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>res({df:b.dataset.df}));m.querySelector('[data-joy]').onclick=()=>res({joy:1});m.querySelector('[data-go]').onclick=()=>res({go:1});});
-  if(r.df){diff=r.df;continue;}if(r.joy){joy=!joy;setJoy(joy);continue;}S.raceDiff=diff;save();return diff;}}
+/* ===== GREENBOT GARAGE: 출전 준비실 (외형은 선택 활동 · 아케이드에서는 기능 부품도 바꿀 수 있어요) ===== */
+async function racePrep(R,o={}){const best=rBest();let diff=o.diff||S.raceDiff||'easy',joy=useJoy(),tab='look';
+ const arc=!!o.arcade,eqOwn=o.owned||S.items||[];R.equip=R.equip||(arc?[]:null);
+ while(true){const A=raceAbil(R),sk=SKILLS[A.skill],eqNow=arc?R.equip:S.equip,head=R.head!=null?R.head:Math.max(0,HEAD_C.indexOf(R.color)),acc=Math.min(3,R.ant||0);
+  const big=botImgWith(HEAD_C[head],acc,150,eqNow,R,head);
+  const tabs=[['look','🙂 얼굴'],['acc','✨ 장식'],...(eqOwn.length?[['gear','🎒 장비']]:[]),...(arc?[['parts','🔧 부품']]:[])];
+  let body='';
+  if(tab==='look')body=HEAD_N.map((n,i)=>`<button class="gopt ${i===head?'on':''}" data-head="${i}">${botImgWith(HEAD_C[i],acc,56,eqNow,R,i)}<span>${n}</span></button>`).join('');
+  if(tab==='acc')body=BACC_N.map((n,i)=>`<button class="gopt ${i===acc?'on':''}" data-acc="${i}">${botImgWith(HEAD_C[head],i,56,eqNow,R,head)}<span>${n}</span></button>`).join('');
+  if(tab==='gear')body=SHOP_ITEMS.filter(it=>eqOwn.includes(it.id)).map(it=>`<button class="gopt ${eqNow.includes(it.id)?'on':''}" data-eq="${it.id}">${botImgWith(HEAD_C[head],acc,56,[it.id],R,head)}<span>${it.n}</span></button>`).join('');
+  if(tab==='parts')body=CATS.map(c=>`<div class="gcat"><b>${c.n}</b>${c.list.map(it=>{const key=c.k==='fn'?it.id:it.n;return `<button class="gpart ${R[c.k]===key?'on':''}" data-pk="${c.k}" data-pv="${esc(key)}">${it.icon} ${it.n}<small>${PART_FX[key]||''}</small></button>`;}).join('')}</div>`).join('');
+  const r=await new Promise(res=>{const m=screen(`<div class="qbox garage"><div class="q center">🏁 GREENBOT GARAGE — 그린봇 출전 준비실</div>
+   <div class="gg"><div class="gbot">${big}<b>${esc(R.name||'그린봇')}</b><button class="btn ghost small" data-name>✏️ 이름 바꾸기</button></div>
+   <div class="gside"><div class="atabs">${tabs.map(([k,n])=>`<button class="${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div><div class="${tab==='parts'?'gparts':'gopts'}">${body}</div>
+    <p class="gnote">${arc?'아케이드 전용 로봇이에요. 여기서 바꿔도 본편 그린봇은 그대로예요.':'외형은 꾸미기예요. 바꾸지 않고 바로 출발해도 돼요. 외형은 능력에 영향을 주지 않아요.'}</p>
+    <div class="diffs">${(o.diffs||['easy','normal','hard']).map(k=>`<button class="btn ${k===diff?'':'ghost'}" data-df="${k}">${RDIFF[k].n}${RDIFF[k].dur?' · '+RDIFF[k].dur+'초':''}${best[k]?`<small>최고 ${best[k]}점</small>`:''}</button>`).join('')}</div></div></div>
+   <div class="gfoot">${statHTML(R)}<div class="gfx"><p>몸체 · ${PART_FX[R.mat]||'-'}</p><p>에너지 · ${PART_FX[R.energy]||'-'}</p><p>조립 · ${PART_FX[R.build]||'-'}</p><p>✨ 스킬 ${sk.e} <b>${sk.n}</b> – ${sk.d} (충전 ${Math.round(sk.cd*RDIFF[diff].cd)}초)</p><p class="gctl">⌨️ ←→/AD 이동 · ↑/W/스페이스 점프 · X 스킬 · ESC 일시정지 &nbsp;📱 조이스틱 · ⤒ · ${sk.e}</p><p class="gctl">게임 속 가상 능력이에요. 실제 재료의 과학적 성능이 아니에요.</p></div>
+    <div class="gstart"><button class="btn ghost small" data-joy>🕹️ 조이스틱 ${joy?'켬':'끔'}</button><button class="btn next" data-go>🚦 출발!</button>${o.back?'<button class="btn ghost small" data-back>🔙 나가기</button>':''}</div></div></div>`);
+   m.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>res({tab:b.dataset.tab}));
+   m.querySelectorAll('[data-head]').forEach(b=>b.onclick=()=>res({head:+b.dataset.head}));
+   m.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>res({acc:+b.dataset.acc}));
+   m.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>res({eq:b.dataset.eq}));
+   m.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>res({pk:b.dataset.pk,pv:b.dataset.pv}));
+   m.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>res({df:b.dataset.df}));
+   m.querySelector('[data-name]').onclick=()=>res({name:1});m.querySelector('[data-joy]').onclick=()=>res({joy:1});m.querySelector('[data-go]').onclick=()=>res({go:1});
+   const bk=m.querySelector('[data-back]');if(bk)bk.onclick=()=>res({back:1});});
+  if(r.tab){tab=r.tab;continue;}
+  if(r.head!=null){R.head=r.head;R.color=HEAD_C[r.head];if(!arc)save();continue;}
+  if(r.acc!=null){R.ant=r.acc;if(!arc)save();continue;}
+  if(r.eq){if(arc)R.equip=R.equip.includes(r.eq)?R.equip.filter(e=>e!==r.eq):R.equip.concat([r.eq]);else{S.equip=S.equip.includes(r.eq)?S.equip.filter(e=>e!==r.eq):S.equip.concat([r.eq]);save();}continue;}
+  if(r.pk&&arc){R[r.pk]=r.pv;if(r.pk==='fn')R.mission=(FN.find(f=>f.id===r.pv)||{}).ab;continue;}
+  if(r.name){const n=await codePromptName(R.name);if(n){R.name=n;if(!arc)save();}continue;}
+  if(r.df){diff=r.df;continue;}if(r.joy){joy=!joy;setJoy(joy);continue;}
+  if(r.back)return null;
+  if(!arc){S.raceDiff=diff;save();}return diff;}}
+function codePromptName(cur){return new Promise(res=>{const o=document.createElement('div');o.className='overlay';o.innerHTML=`<div class="pop"><h3>✏️ 그린봇 이름</h3><input class="ta" maxlength="8" value="${esc(cur||'')}" style="font-size:22px;text-align:center"><div class="row" style="justify-content:center"><button class="btn" data-ok>확인</button><button class="btn ghost" data-no>취소</button></div></div>`;document.body.appendChild(o);
+ const inp=o.querySelector('input');setTimeout(()=>{try{inp.focus();}catch(_){}},50);const done=v=>{o.remove();res(v);};o.querySelector('[data-ok]').onclick=()=>done(inp.value.trim().slice(0,8));o.querySelector('[data-no]').onclick=()=>done(null);inp.onkeydown=e=>{if(e.key==='Enter')done(inp.value.trim().slice(0,8));};});}
 async function testDrive(){
  const R=S.robot;
  const EV=[{k:'energy',icon:'⚡',t:'정전 발생!',ok:['태양광 충전 + 자동 절전','필요할 때만 켜는 작은 배터리'],yes:'태양광·절전 덕분에 정전에도 끄떡없어요!',no:'쉬는 동안에도 전기를 계속 써서 배터리가 바닥났어요!',list:()=>ENE,title:'에너지 방식을 다시 골라요'},
   {k:'build',icon:'🛞',t:'바퀴가 덜컹, 고장!',ok:['나사로 조립하기'],yes:'나사를 풀어 고장 난 바퀴만 갈아 끼웠어요!',no:'접착제로 꽉 붙어 바퀴만 바꿀 수 없어요. 통째로 버려야 해요!',list:()=>BLD,title:'조립 방식을 다시 골라요'},
   {k:'mat',icon:'🔍',t:'재료 검사관 등장!',ok:['재활용 플라스틱 몸체','대나무 + 다시 쓴 금속'],yes:'다시 쓴 재료로 만들어서 검사 합격!',no:'새 광물을 잔뜩 캐서 만든 몸체라 검사 불합격!',list:()=>MAT,title:'몸체 재료를 다시 골라요'}];
  let fixesAll=0;
- while(true){const diff=await racePrep(R);const r=await raceGame({EV,diff});fixesAll+=r.fixes;
+ while(true){const diff=S.raceEasy?'easy':await racePrep(R);const r=await raceGame({EV,diff});fixesAll+=r.fixes;
   if(r.quit)continue;
   const best=rBest(),nb=!best[diff]||r.score>best[diff];if(nb)rSetBest(diff,r.score);
   if(diff==='hard')addBadge('🏆 어려움 레이스 완주');if(r.got>=15)addBadge('🏎️ 친환경 레이서');
@@ -614,53 +682,69 @@ async function endlessRace(){
   const nb=r.score>bb;if(nb)rSetBest('endless',r.score);
   const c2=await popup(`<div class="big">${nb?'🏆':'🏁'}</div><h3>${nb?'새 최고 기록!':'레이스 끝!'}</h3><p>⏱ ${r.t.toFixed(1)}초 · ⭐ ${r.score}점 · ♻️ ${r.got}개 · 최고 콤보 ${r.combo}<br>최고 기록 ${Math.max(bb,r.score)}점</p>`,['↺ 다시 달리기','🚪 나가기']);if(c2!==0)return;}}
 function raceGame(o){return new Promise(resolve=>{
- const R=S.robot,D=RDIFF[o.diff]||RDIFF.easy,DUR=D.dur,W=320,H=400,HZ=150,BASE=H-46,LANES=[-.62,0,.62];
+ const R=o.robot||S.robot,D=RDIFF[o.diff]||RDIFF.easy,DUR=D.dur,W=640,H=360,HZ=128,BASE=H-34,LANES=[-.62,0,.62];let fs=null;
  const EVT=o.EV?[.24,.52,.78].map(f=>f*DUR):[];
  let A=raceAbil(R),sk=SKILLS[A.skill],cdMax=sk.cd*D.cd;
- let cv,x,m,cdEl,bot=botImageObj(),px=0,pv=0,z=0,vz=0,squash=0,t=0,last=performance.now(),got=0,score=0,combo=0,maxCombo=0,comboT=0,energy=100,hits=0,stun=0,inv=0,O=[],rowA=0,phase=0,paused=true,done=false,evi=0,fixes=0,shake=0,flash=0,tilt=0,bgX=0,fin=null,finT=0,P=[],cdT=0,glueT=0,prevFree=1,sunT=0,sunNext=12,bonusT=0,bonusNext=20,banner=null,resetJoy=()=>{};
- const E={boost:0,mag:0,shield:0,save:0,scan:0};
+ let cv,x,m,cdEl,bot=o.robot?botImgObjFor(R):botImageObj(),px=0,pv=0,z=0,vz=0,squash=0,t=0,last=performance.now(),got=0,score=0,combo=0,maxCombo=0,comboT=0,energy=100,hits=0,stun=0,inv=0,O=[],rowA=0,phase=0,paused=true,done=false,evi=0,fixes=0,shake=0,flash=0,tilt=0,bgX=0,fin=null,finT=0,P=[],cdT=0,glueT=0,prevFree=1,sunT=0,sunNext=12,bonusT=0,bonusNext=20,banner=null,resetJoy=()=>{};
+ const E={boost:0,mag:0,shield:0,save:0,scan:0};let MS=null;
  if(location.hash==='#dev')window.__RG={get z(){return z;},get hits(){return hits;},get got(){return got;},get t(){return t;},get E(){return E;},get energy(){return energy;},get cdT(){return cdT;},get px(){return px;},clear:()=>{O=[];rowA=-999;},add:o=>O.push(o),setPx:v=>{px=v;pv=0;},get A(){return A;}};
- const kOf=d=>{const s=1/(1+7*d);return(s-1/8)/(7/8);},yOf=d=>HZ+(BASE-HZ)*kOf(d),hwOf=d=>14+136*kOf(d),xOf=(X,d)=>W/2+X*hwOf(d);
+ const kOf=d=>{const s=1/(1+7*d);return(s-1/8)/(7/8);},yOf=d=>HZ+(BASE-HZ)*kOf(d),hwOf=d=>16+236*kOf(d),xOf=(X,d)=>W/2+X*hwOf(d);
  const say=(txt,sec=1.6,col='#ffd84a')=>{banner={txt,t:sec,col};};
  const setP=v=>{if(done)return;paused=v;last=performance.now();if(v)inClear();};
  const vis=()=>{if(document.hidden&&!paused&&!evBusy)setP(true);};document.addEventListener('visibilitychange',vis);
  gameInput(true);
  const mount=()=>{const jy=useJoy();
-  m=screen(`<div class="qbox race3"><div class="rhud"><span>⏱ <b class="rt">${DUR?Math.ceil(DUR-t):Math.floor(t)}</b>초</span><span>⭐ <b class="rs">${score}</b></span><span>♻️ <b class="rr">${got}</b></span><span class="rel">⚡<i class="ebar"><i style="width:${energy}%"></i></i></span><span class="efx"></span><span class="rdiff">${D.n}</span></div>
+  if(!fs){fs=document.createElement('div');fs.id='racefs';document.body.appendChild(fs);document.body.classList.add('racing');}fs.style.display='';
+  fs.innerHTML=(`<div class="race3"><div class="rhud"><span>⏱ <b class="rt">${DUR?Math.ceil(DUR-t):Math.floor(t)}</b>초</span><span>⭐ <b class="rs">${score}</b></span><span>♻️ <b class="rr">${got}</b></span><span class="rel">⚡<i class="ebar"><i style="width:${energy}%"></i></i></span><span class="efx"></span><span class="rdiff">${D.n}</span></div>
   <div class="rwrap"><canvas class="rc"></canvas><div class="rcd"></div></div>
-  <div class="ctlbar">${jy?'<div class="joy"></div>':'<div class="kbhint">⌨️ ←→/AD 이동 · ↑/W/스페이스 점프 · X 스킬 · ESC</div>'}<div class="tbtns"><button class="tbtn tjump" aria-label="점프">⤒<small>점프</small></button><button class="tbtn tskill" aria-label="스킬"><span>${sk.e}</span><i class="cdr"></i><small>${sk.n}</small></button><button class="tbtn tpause" aria-label="일시정지">⏸</button>${o.endless?'<button class="tbtn texit" aria-label="나가기">🚪</button>':''}</div></div></div>`);
+  <div class="ctlbar">${jy?'<div class="joy"></div>':'<div class="kbhint">⌨️ ←→/AD 이동 · ↑/W/스페이스 점프 · X 스킬 · ESC</div>'}<div class="tbtns"><button class="tbtn tjump" aria-label="점프">⤒<small>점프</small></button><button class="tbtn tskill" aria-label="스킬"><span>${sk.e}</span><i class="cdr"></i><small>${sk.n}</small></button><button class="tbtn tpause" aria-label="일시정지">⏸</button>${o.endless||o.arcade?'<button class="tbtn texit" aria-label="나가기">🚪</button>':''}${document.fullscreenEnabled?'<button class="tbtn tfs" aria-label="전체 화면">⛶</button>':''}</div></div></div>`);m=fs;
   cv=m.querySelector('canvas');const dd=LOWQ?1:Math.min(1.5,window.devicePixelRatio||1);cv.width=W*dd;cv.height=H*dd;x=cv.getContext('2d');x.scale(dd,dd);cdEl=m.querySelector('.rcd');
   resetJoy=joystick(m.querySelector('.joy'),'x');
-  tbtn(m.querySelector('.tjump'),()=>{IN.jumpQ=true;});tbtn(m.querySelector('.tskill'),()=>{IN.skillQ=true;});tbtn(m.querySelector('.tpause'),()=>{if(!cdEl.classList.contains('on')&&!evBusy)setP(!paused);});tbtn(m.querySelector('.texit'),()=>finish(true));
+  tbtn(m.querySelector('.tjump'),()=>{IN.jumpQ=true;});tbtn(m.querySelector('.tskill'),()=>{IN.skillQ=true;});tbtn(m.querySelector('.tpause'),()=>{if(!cdEl.classList.contains('on')&&!evBusy)setP(!paused);});tbtn(m.querySelector('.texit'),()=>finish(true));tbtn(m.querySelector('.tfs'),()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}catch(e){}});
   let dr=null;cv.style.touchAction='none';
   cv.onpointerdown=e=>{if(paused&&!evBusy&&!cdEl.classList.contains('on')){setP(false);return;}dr={id:e.pointerId,cx:e.clientX,px};try{cv.setPointerCapture(e.pointerId);}catch(_){}};
   cv.onpointermove=e=>{if(!dr||e.pointerId!==dr.id)return;px=Math.max(-.85,Math.min(.85,dr.px+(e.clientX-dr.cx)/cv.clientWidth*2.4));pv=0;};
   cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=()=>{dr=null;};};
  let evBusy=false;
+ const startMission=(k,need,icon,ev)=>{MS={k,need,got:0,t:12,icon,ev};say(`🎯 12초 안에 ${icon} ${need}개를 모아요!`,2.2,'#7dd3ff');};
+ const swapPart=async e=>{R[e.k]=e.list()[await cardPick(`🔧 ${e.title}`,e.list(),{sub:'카드를 눌러 설명을 꼼꼼히 읽어 봐요.'})].n;if(!o.arcade)save();fixes++;bot=botImgObjFor(R);
+  A=raceAbil(R);sk=SKILLS[A.skill];cdMax=sk.cd*D.cd;say(`🔧 부품 교체! ${PART_FX[R[e.k]]||''}`,2.4,'#7dffb0');};
  const runEv=async e=>{
   if(e.ok.includes(R[e.k])){say(`${e.icon} ${e.t} ${e.yes}`,2.6,'#7dffb0');score+=30;return;}
   evBusy=true;setP(true);SFX.bad();
-  await popup(`<div class="big shake">${e.icon}</div><h3>${e.t}</h3><p class="down">✖ ${e.no}</p><p>부품을 바꾸고 이어서 달려요. (시간·점수·아이템은 그대로예요)</p>`,['부품 바꾸기']);
-  R[e.k]=e.list()[await cardPick(`🔧 ${e.title}`,e.list(),{sub:'카드를 눌러 설명을 꼼꼼히 읽어 봐요.'})].n;save();fixes++;bot=botImageObj();
-  A=raceAbil(R);sk=SKILLS[A.skill];cdMax=sk.cd*D.cd;
-  await popup(`<div class="big">🔧</div><p>부품을 바꿨어요! 능력도 새로 바뀌었어요.<br>${PART_FX[R[e.k]]||''}</p>`,['다시 출발']);
+  const op=[];
+  if(e.k==='energy'){if(A.skill==='save'&&cdT<=0)op.push(['💡 절전 스킬로 버티기',async()=>{cdT=cdMax;E.save=6;energy=Math.min(100,energy+15);say('💡 절전 모드로 정전을 버텼어요!',2.2,'#7dffb0');}]);
+   op.push(['🔋 배터리 2개 모으기 미션',async()=>startMission('bat',2,'🔋',e)]);}
+  if(e.k==='build'){if(A.skill==='fix'&&cdT<=0)op.push(['🔧 렌치 스킬로 바퀴 고치기',async()=>{cdT=cdMax;say('🔧 렌치로 바퀴를 고쳤어요! 고칠 수 있게 만들면 오래 써요.',2.4,'#7dffb0');}]);
+   op.push(['🧰 수리 키트 1개 찾기 미션',async()=>startMission('kit',1,'🧰',e)]);}
+  if(e.k==='mat'){op.push(['♻️ 재활용 자원 5개 회수 미션',async()=>startMission('res',5,'♻️',e)]);
+   op.push(['📝 재사용·수리 계획 보여 주기',async()=>{const c=await popup('<div class="big">📝</div><h3>검사관에게 보여 줄 계획은?</h3>',['고장 나면 부품만 바꿔서 오래 쓸게요','새 모델이 나오면 바로 바꿀게요','쓰다가 망가지면 버릴게요']);
+    if(c===0){say('🔍 좋은 계획이에요! 검사 통과!',2.2,'#7dffb0');score+=20;}else{await popup('<p>🔍 검사관: “새 물건을 자주 만들면 광물을 또 캐야 해요. 오래 쓰는 계획이 필요해요!”</p>',['다시 생각해 볼게요']);say('🔍 다음엔 오래 쓰는 계획을 세워 봐요',2,'#ffd84a');}}]);}
+  op.push([`🔧 ${e.title.replace(' 다시 골라요','')} 바꾸기`,()=>swapPart(e)]);
+  const c=await popup(`<div class="big shake">${e.icon}</div><h3>${e.t}</h3><p class="down">✖ ${e.no}</p><p>어떻게 해결할까요? (시간·점수·아이템은 그대로예요)</p>`,op.map(x=>x[0]));
+  if(fs)fs.style.display='none';await op[c][1]();
   mount();await countdown(cdEl,2);evBusy=false;setP(false);};
- const cleanup=()=>{done=true;document.removeEventListener('visibilitychange',vis);gameInput(false);resetJoy();};
+ const cleanup=()=>{done=true;document.removeEventListener('visibilitychange',vis);gameInput(false);resetJoy();if(fs){fs.remove();fs=null;}document.body.classList.remove('racing');try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}};
  const finish=quit=>{if(done)return;cleanup();resolve({got,hits,fixes,score:Math.round(score),combo:maxCombo,t,quit:!!quit});};
  /* 한 줄(row)씩 만들어요: 세 차선이 동시에 높은 장애물로 막히지 않게, 바로 앞 줄의 빈 차선에서 갈 수 있는 곳을 남겨요 */
- const spawnRow=()=>{const r=Math.random(),dens=D.dens;
+ const SPW={easy:[30,35,20,10,5],normal:[40,25,15,10,10],hard:[45,20,10,10,15],endless:[40,25,15,10,10]}[o.diff]||[40,25,15,10,10];
+ const wpick=()=>{let r=Math.random()*SPW.reduce((a,b)=>a+b,0);for(let i=0;i<SPW.length;i++){if((r-=SPW[i])<0)return i;}return 0;};
+ /* 가중치로 한 줄(row)을 만들어요. 높은 장애물은 세 차선을 동시에 막지 않고, 바로 앞 줄의 빈 차선 옆에 빈 차선을 남겨요 */
+ const spawnRow=()=>{
+  if(MS&&Math.random()<.55){O.push({X:LANES[Math.floor(Math.random()*3)],d:1,k:MS.k});return;}
   if(bonusT>0){O.push({X:LANES[Math.floor(Math.random()*3)],d:1,k:'res'});return;}
-  if(r<.5*dens){const free=Math.max(0,Math.min(2,prevFree+Math.floor(Math.random()*3)-1));const blocked=[0,1,2].filter(i=>i!==free).filter(()=>Math.random()<.7);
+  const kind=wpick();
+  if(kind===0){const free=Math.max(0,Math.min(2,prevFree+Math.floor(Math.random()*3)-1));const blocked=[0,1,2].filter(i=>i!==free).filter(()=>Math.random()<.7);
    if(!blocked.length)blocked.push(free===0?1:0);
    blocked.forEach(i=>{const lowP=Math.random()<.5;O.push({X:LANES[i],d:1,k:lowP?(Math.random()<.6?'hurdle':Math.random()<.5?'parts':'oil'):(Math.random()<.5?'rock':'crate')});});
    if(Math.random()<.5)O.push({X:LANES[free],d:1,k:'res'});prevFree=free;return;}
-  if(r<.5*dens+D.item){const it=['bat','boost','shield','mag','kit','chg','bat'][Math.floor(Math.random()*7)];O.push({X:LANES[Math.floor(Math.random()*3)],d:1,k:it});return;}
-  if(r<.8){const L=LANES[Math.floor(Math.random()*3)];for(let k=0;k<4;k++)O.push({X:L,d:1+k*.07,k:'res'});return;}
-  if(r<.9){O.push({X:LANES[Math.floor(Math.random()*3)],d:1,k:Math.random()<.5?'jpad':'bpad'});return;}
-  if(Math.random()<D.mov*3){O.push({X:LANES[1],d:1,k:'mov',vx:(Math.random()<.5?-1:1)*.32});}else O.push({X:LANES[Math.floor(Math.random()*3)],d:1,k:'res'});};
+  if(kind===1){const it=['bat','boost','shield','mag','kit','chg','bat','res'][Math.floor(Math.random()*8)];O.push({X:LANES[Math.floor(Math.random()*3)],d:1,k:it});return;}
+  if(kind===2){const L=LANES[Math.floor(Math.random()*3)];for(let k=0;k<5;k++)O.push({X:L,d:1+k*.07,k:'res'});return;}
+  if(kind===3){O.push({X:LANES[Math.floor(Math.random()*3)],d:1,k:Math.random()<.5?'jpad':'bpad'});return;}
+  O.push({X:LANES[1],d:1,k:'mov',vx:(Math.random()<.5?-1:1)*.32});prevFree=Math.random()<.5?0:2;};
  const LOW={hurdle:1,parts:1,oil:1},HIGH={rock:1,crate:1,mov:1},ITEM={res:'♻️',bat:'🔋',boost:'🚀',shield:'🛡️',mag:'🧲',kit:'🧰',chg:'⚡'};
  const ITN={bat:'배터리 +30',boost:'부스터!',shield:'보호막!',mag:'자석!',kit:'수리 키트!',chg:'스킬 충전!'};
- const pick=o=>{const bx=W/2+px*hwOf(0);SFX.item();
+ const pick=o=>{const bx=W/2+px*hwOf(0);SFX.item();if(MS&&o.k===MS.k)MS.got++;
   if(o.k==='res'){comboT=1.6;combo++;maxCombo=Math.max(maxCombo,combo);got++;const pts=Math.round(10*A.resMul*(1+Math.min(combo,20)*.1));score+=pts;P.push({e:`+${pts}`,x:bx,y:BASE-60-z*.6,s:15,l:.6,vy:-40});if(combo>=5&&combo%5===0)say(`♻️ ${combo} 콤보!`,1);return;}
   if(o.k==='bat')energy=Math.min(100,energy+30);
   if(o.k==='boost')E.boost=Math.max(E.boost,3*A.boostMul);
@@ -681,11 +765,12 @@ function raceGame(o){return new Promise(resolve=>{
   if(A.skill==='care'){E.shield=Math.max(E.shield,6);say('💗 돌봄 보호막!',1.3);}};
  const draw=spd=>{x.save();if(shake>0)x.translate((Math.random()-.5)*8,(Math.random()-.5)*4);
   const sun=sunT>0,sky=x.createLinearGradient(0,0,0,HZ);sky.addColorStop(0,sun?'#3f6fd0':'#2b3a7a');sky.addColorStop(1,sun?'#ffe7a0':'#8fc1ff');x.fillStyle=sky;x.fillRect(0,0,W,HZ);
-  x.fillStyle=sun?'#fff3b0':'#ffe08a';x.beginPath();x.arc(250-(bgX*.2%40),46,sun?26:18,0,7);x.fill();
+  x.fillStyle=sun?'#fff3b0':'#ffe08a';x.beginPath();x.arc(W-90-(bgX*.2%40),44,sun?26:18,0,7);x.fill();
   /* 배경: 연구소 건물 · 풍력 발전기 · 숲 */
-  for(let i=-1;i<9;i++){const bx=((i*46-bgX*.6)%(46*9)+46*9)%(46*9)-46,bh=26+((i*37)%5)*9;x.fillStyle='#4a5a8a';x.fillRect(bx,HZ-bh,38,bh);x.fillStyle='#ffe08a';for(let w=0;w<3;w++)x.fillRect(bx+6+w*11,HZ-bh+8,5,5);
+  for(let i=-1;i<16;i++){const bx=((i*46-bgX*.6)%(46*16)+46*16)%(46*16)-46,bh=26+((i*37)%5)*9;x.fillStyle='#4a5a8a';x.fillRect(bx,HZ-bh,38,bh);x.fillStyle='#ffe08a';for(let w=0;w<3;w++)x.fillRect(bx+6+w*11,HZ-bh+8,5,5);
    if(i%3===0){const tx=bx+19,ty=HZ-bh-26;x.strokeStyle='#e8eef8';x.lineWidth=2;x.beginPath();x.moveTo(tx,HZ-bh);x.lineTo(tx,ty);x.stroke();const a=t*4+i;for(let b=0;b<3;b++){const g=a+b*2.094;x.beginPath();x.moveTo(tx,ty);x.lineTo(tx+Math.cos(g)*13,ty+Math.sin(g)*13);x.stroke();}}}
-  x.fillStyle='#2f7a3c';for(let i=-1;i<9;i++){const hx=((i*52-bgX)%(52*9)+52*9)%(52*9)-52;x.beginPath();x.moveTo(hx,HZ);x.lineTo(hx+14,HZ-26);x.lineTo(hx+28,HZ);x.fill();}
+  x.fillStyle='#2f7a3c';for(let i=-1;i<15;i++){const hx=((i*52-bgX)%(52*15)+52*15)%(52*15)-52;x.beginPath();x.moveTo(hx,HZ);x.lineTo(hx+14,HZ-26);x.lineTo(hx+28,HZ);x.fill();}
+  for(let i=-1;i<8;i++){const sx=((i*96-bgX*1.4)%(96*8)+96*8)%(96*8)-96;x.fillStyle='#1f3f8a';x.fillRect(sx,HZ-10,30,9);x.fillStyle='#4a90d9';x.fillRect(sx+2,HZ-9,26,6);x.fillStyle='#ddd';x.fillRect(sx+14,HZ-2,2,4);}
   const N=14;for(let i=-3;i<N;i++){const d0=i/N,d1=(i+1)/N,y0=yOf(d0),y1=yOf(d1),odd=((Math.floor(i+phase*N)%2)+2)%2===0;
    x.fillStyle=odd?'#5aa84f':'#4f9a46';x.fillRect(0,y1,W,y0-y1+1);
    x.fillStyle=odd?'#e86a5a':'#fff';x.beginPath();x.moveTo(xOf(-1.12,d0),y0);x.lineTo(xOf(-1,d0),y0);x.lineTo(xOf(-1,d1),y1);x.lineTo(xOf(-1.12,d1),y1);x.fill();
@@ -693,7 +778,7 @@ function raceGame(o){return new Promise(resolve=>{
    x.fillStyle=sun?(odd?'#6b6a58':'#625f50'):(bonusT>0?(odd?'#4f6a5a':'#486152'):(odd?'#545a68':'#4d5361'));x.beginPath();x.moveTo(xOf(-1,d0),y0);x.lineTo(xOf(1,d0),y0);x.lineTo(xOf(1,d1),y1);x.lineTo(xOf(-1,d1),y1);x.fill();
    if(odd){x.fillStyle='#ffd84a';for(const L of [-.31,.31]){x.beginPath();x.moveTo(xOf(L-.022,d0),y0);x.lineTo(xOf(L+.022,d0),y0);x.lineTo(xOf(L+.022,d1),y1);x.lineTo(xOf(L-.022,d1),y1);x.fill();}}}
   if(fin){const y0=yOf(fin.d),y1=yOf(Math.min(1,fin.d+.03));for(let k=0;k<10;k++){x.fillStyle=k%2?'#111':'#fff';const a=-1+k*.2;x.beginPath();x.moveTo(xOf(a,fin.d),y0);x.lineTo(xOf(a+.2,fin.d),y0);x.lineTo(xOf(a+.2,fin.d+.03),y1);x.lineTo(xOf(a,fin.d+.03),y1);x.fill();}}
-  if(spd>1.1){x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=2;for(let i=0;i<8;i++){const sx=i<4?6+i*9:W-6-(i-4)*9,sy=HZ+((t*1100+i*97)%(H-HZ));x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+(i<4?-5:5),sy+30);x.stroke();}}
+  if(spd>1.1){x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=2;for(let i=0;i<8;i++){const sx=i<4?14+i*16:W-14-(i-4)*16,sy=HZ+((t*1100+i*97)%(H-HZ));x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+(i<4?-5:5),sy+30);x.stroke();}}
   x.textAlign='center';x.textBaseline='middle';
   [...O].sort((a,b)=>b.d-a.d).forEach(o=>{if(o.d>1.02)return;const k=kOf(o.d),y=yOf(o.d),xx=xOf(o.X,o.d),sz=8+42*k;
    if(o.k==='oil'){x.fillStyle='rgba(20,20,30,.65)';x.beginPath();x.ellipse(xx,y,sz*.8,sz*.3,0,0,7);x.fill();}
@@ -715,7 +800,7 @@ function raceGame(o){return new Promise(resolve=>{
    x.restore();}
   if(stun>0){x.font='18px serif';x.fillText('💫',bx+26,BASE-48-z*.6);}
   P.forEach(p=>{x.globalAlpha=Math.max(0,Math.min(1,p.l*1.6));if(/^[+0-9]/.test(p.e)){x.font=`bold ${p.s}px sans-serif`;x.fillStyle='#ffd84a';x.fillText(p.e,p.x,p.y);}else drawEmo(x,p.e,p.x,p.y,p.s*1.2);x.globalAlpha=1;});
-  if(banner&&banner.t>0){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(10,HZ-36,W-20,30);x.fillStyle=banner.col;x.font='bold 14px sans-serif';x.fillText(banner.txt.slice(0,34),W/2,HZ-21);}
+  if(banner&&banner.t>0){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(W/2-230,HZ-36,460,30);x.fillStyle=banner.col;x.font='bold 15px sans-serif';x.fillText(banner.txt.slice(0,44),W/2,HZ-21);}
   if(flash>0){x.fillStyle=`rgba(255,60,60,${flash*1.2})`;x.fillRect(0,0,W,H);}
   if(energy<=0){x.fillStyle='#fff';x.font='bold 15px sans-serif';x.fillText('⚡ 에너지 부족! 🔋를 먹어요',W/2,HZ+14);}
   if(finT>0){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,W,H);x.fillStyle='#ffd84a';x.font=`bold ${Math.round(40+20*Math.min(1,finT*2))}px sans-serif`;x.fillText('🏁 FINISH!',W/2,H/2-20);}
@@ -723,7 +808,7 @@ function raceGame(o){return new Promise(resolve=>{
   x.restore();};
  const hud=()=>{const q=s=>m.querySelector(s);const rt=q('.rt');if(rt)rt.textContent=DUR?Math.max(0,Math.ceil(DUR-t)):Math.floor(t);q('.rr').textContent=got;q('.rs').textContent=Math.round(score);
   const eb=q('.ebar i');eb.style.width=energy+'%';eb.style.background=energy<25?'#e86a5a':'#5fd36a';
-  const ef=Object.entries({boost:'🚀',mag:'🧲',shield:'🛡️',save:'💡',scan:'♻️'}).filter(([k])=>E[k]>0).map(([k,e])=>`<em>${e}${k==='shield'?'':E[k].toFixed(1)}</em>`).join('')+(combo>=2?`<em>🔥${combo}</em>`:'')+(sunT>0?'<em>☀️</em>':'');q('.efx').innerHTML=ef;
+  const ef=Object.entries({boost:'🚀',mag:'🧲',shield:'🛡️',save:'💡',scan:'♻️'}).filter(([k])=>E[k]>0).map(([k,e])=>`<em>${e}${k==='shield'?'':E[k].toFixed(1)}</em>`).join('')+(combo>=2?`<em>🔥${combo}</em>`:'')+(sunT>0?'<em>☀️</em>':'')+(MS?`<em>🎯${MS.icon} ${MS.got}/${MS.need} · ${Math.ceil(MS.t)}초</em>`:'');q('.efx').innerHTML=ef;
   const tb=q('.tskill');if(tb){tb.classList.toggle('cool',cdT>0);tb.querySelector('.cdr').style.setProperty('--p',cdT>0?(1-cdT/cdMax):1);tb.querySelector('small').textContent=cdT>0?`${Math.ceil(cdT)}초`:sk.n;}};
  const step=now=>{if(done)return;if(cv&&!document.body.contains(cv)&&!evBusy){finish(true);return;}
   const dt=Math.min(.05,(now-last)/1000);last=now;let spd=1;
@@ -732,6 +817,7 @@ function raceGame(o){return new Promise(resolve=>{
    if(finT>0){finT+=dt;P.forEach(p=>{p.l-=dt;p.y+=p.vy*dt;});draw(0);if(finT>1.6){finish();return;}requestAnimationFrame(step);return;}
    t+=dt;inv=Math.max(0,inv-dt);stun=Math.max(0,stun-dt);shake=Math.max(0,shake-dt);flash=Math.max(0,flash-dt);cdT=Math.max(0,cdT-dt);glueT=Math.max(0,glueT-dt);comboT-=dt;if(comboT<=0)combo=0;squash=Math.max(0,squash-dt*1.5);
    for(const k in E)E[k]=Math.max(0,E[k]-dt);if(banner)banner.t-=dt;
+   if(MS){MS.t-=dt;if(MS.got>=MS.need){say(`✔ 미션 성공! ${MS.ev.t} 해결!`,2.4,'#7dffb0');score+=40;MS=null;}else if(MS.t<=0){say('⌛ 미션 실패… 에너지 -10. 다음엔 부품도 생각해 봐요',2.4,'#ffb4a0');energy=Math.max(0,energy-10);MS=null;}}
    sunNext-=dt;if(sunNext<=0&&sunT<=0){sunT=5;sunNext=15+Math.random()*6;say(A.solar?'☀️ 햇빛 구간! 태양광으로 충전 중':'☀️ 햇빛 구간!',1.6);}sunT=Math.max(0,sunT-dt);
    bonusNext-=dt;if(bonusNext<=0&&bonusT<=0){bonusT=3;bonusNext=20+Math.random()*8;say('♻️ 재활용 보너스 구간!',1.4,'#7dffb0');}bonusT=Math.max(0,bonusT-dt);
    const [ix]=inVec();const dir=ix;tilt+=(dir-tilt)*Math.min(1,dt*8);
@@ -1053,7 +1139,7 @@ function drawHaz(x,z,t){if(z.k==='aim'){x.save();x.strokeStyle=`rgba(255,80,80,$
  x.restore();
  if(warn&&z.k!=='rows'){x.fillStyle='#fff';x.font='bold 13px sans-serif';x.textAlign='center';x.fillText('⚠ '+Math.ceil(z.warn*10)/10,z.k==='v'?z.x:z.k==='h'?AW/2:z.x,z.k==='h'?z.y+4:z.k==='v'?AH/2:z.y+4);}}
 function phaseBanner(t1,t2){return new Promise(r=>{const o=document.createElement('div');o.className='pbanner';o.innerHTML=`<div><b>${t1}</b>${t2?`<span>${t2}</span>`:''}</div>`;document.body.appendChild(o);setTimeout(()=>{o.remove();r();},1600);});}
-function arenaRun(m,cfg){return new Promise(res=>{
+function arenaRun(m,cfg){return new Promise(res=>{const DUR=()=>typeof cfg.dur==='function'?cfg.dur():cfg.dur;
  const cv=m.querySelector('canvas'),dpr=LOWQ?1:Math.min(2,window.devicePixelRatio||1);cv.width=AW*dpr;cv.height=AH*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);
  const st=cfg.st,A={B:[],Z:[],P:[],hx:AW/2,hy:AH*.7,e:1,f:1,warn:1.25,t:-(cfg.cd||.9)};
  if(location.hash==='#dev'){window.__A=A;window.__ST=st;}
@@ -1074,7 +1160,7 @@ function arenaRun(m,cfg){return new Promise(res=>{
   const dt=Math.min(.05,(now-last)/1000);last=now;if(IN.pauseQ){IN.pauseQ=false;setPause(!paused);}
   if(!paused&&!dead){A.t+=dt;inv=Math.max(0,inv-dt);A.e=cfg.ease(A.t);A.f=cfg.freq?cfg.freq(A.t):A.e;A.warn=cfg.warn();
    const [mx,my]=inVec(),v=128*dt;A.hx+=mx*v;A.hy+=my*v;A.hx=Math.max(8,Math.min(AW-8,A.hx));A.hy=Math.max(8,Math.min(AH-8,A.hy));
-   if(A.t>0&&(!cfg.dur||A.t<cfg.dur-.9)){const want=cfg.patterns(A.t);const k=want.join();if(k!==curKey){curKey=k;spawners=want.map(p=>PAT[p](A));}spawners.forEach(f=>f(dt));}
+   if(A.t>0&&(!DUR()||A.t<DUR()-.9)){const want=cfg.patterns(A.t);const k=want.join();if(k!==curKey){curKey=k;spawners=want.map(p=>PAT[p](A));}spawners.forEach(f=>f(dt));}
    /* 투사체: 얼음은 중력 없이 속도 벡터로 움직이고, 벽에 닿으면 반사 + 분열(최대 2번, 최대 24개) */
    const nb=[];let iceN=A.B.filter(b=>b.ice).length;
    for(const b of A.B){b.x+=b.vx*dt;b.y+=b.vy*dt;
@@ -1098,10 +1184,10 @@ function arenaRun(m,cfg){return new Promise(res=>{
     if(z.k==='aim'){z.fire();A.Z.splice(i,1);continue;}
     z.act-=dt;if(inHaz(z,A.hx,A.hy))hurt();if(z.act<=0)A.Z.splice(i,1);}
    A.P.forEach(p=>{p.life-=dt;p.y-=20*dt;});A.P=A.P.filter(p=>p.life>0);
-   if(hpI)hpI.style.width=(st.me/st.max*100)+'%';if(hpT)hpT.textContent=st.max<=8?'❤️'.repeat(st.me)+'🖤'.repeat(Math.max(0,st.max-st.me)):st.me+'/'+st.max;if(bar&&cfg.dur)bar.style.width=Math.max(0,Math.min(100,100-A.t/cfg.dur*100))+'%';
+   if(hpI)hpI.style.width=(st.me/st.max*100)+'%';if(hpT)hpT.textContent=st.max<=8?'❤️'.repeat(st.me)+'🖤'.repeat(Math.max(0,st.max-st.me)):st.me+'/'+st.max;if(bar&&DUR())bar.style.width=Math.max(0,Math.min(100,100-A.t/DUR()*100))+'%';
    if(cfg.onTick)cfg.onTick(A.t,A);
    if(st.me<=0){dead=true;Promise.resolve(cfg.onDead()).then(r=>{if(r==='end'){dead=false;end('dead');return;}st.me=st.max;A.B=[];A.Z=[];A.t=-.9;inv=1;A.hx=AW/2;A.hy=AH*.7;dead=false;last=performance.now();});}
-   if(cfg.dur&&A.t>=cfg.dur){end('done');return;}}
+   if(DUR()&&A.t>=DUR()){end('done');return;}}
   x.fillStyle='#000';x.fillRect(0,0,AW,AH);
   A.Z.forEach(z=>drawHaz(x,z,A.t));
   x.strokeStyle='#fff';x.lineWidth=3;x.strokeRect(2,2,AW-4,AH-4);
@@ -1121,18 +1207,18 @@ function dodge(st,pats,ease,o={}){
  st.pat=pats.filter(p=>p!=='heals').map(p=>PATN[p]).join(' + ');
  const m=screen(utHTML(st,'dodge'));const info=m.querySelector('.utinfo');
  if(info)info.innerHTML='<b>피하기!</b> ❤️를 움직여요 · 🟥 붉게 깜빡이는 곳은 곧 터져요';
- const bt=m.querySelector('.bt'),dur=(o.dur||7.5)*bdiff().len;
+ const bt=m.querySelector('.bt'),dur=()=>(o.dur||7.5)*bdiff().len;
  return arenaRun(m,{st,dur,cd:o.cd?2.1:.9,patterns:()=>pats,
   ease:()=>ease*bdiff().spd*(bhelp().slow?.75:1),freq:()=>ease*bdiff().freq*(bhelp().sparse?.7:1)*(bhelp().slow?.85:1),
   warn:()=>bdiff().warn,inv:()=>bdiff().inv,dmg:()=>1,
-  onTick:t=>{if(bt)bt.textContent=Math.max(0,dur-Math.max(0,t)).toFixed(1);},
+  onTick:t=>{if(bt)bt.textContent=Math.max(0,dur()-Math.max(0,t)).toFixed(1);},
   onHurt:()=>{if((S.utHits=(S.utHits||0)+1)<=8)change('earth',-1);},
   onDead:async()=>{st.fails=(st.fails||0)+1;
    if(st.fails<2){await popup(`<div class="big">💔</div><h3>앗, 하트가 다 떨어졌어요!</h3><p>괜찮아요. 하트를 채우고 <b>이 공격부터</b> 다시 피해요.</p>`,['다시 도전']);}
    else{const c=await popup(`<div class="big">🤝</div><h3>도움을 골라 볼까요?</h3><p>여러 번 어려웠다면 도움을 받아도 괜찮아요. 엔딩과 학습 기록에는 아무 불이익이 없어요.</p>`,['같은 난이도로 다시','❤️ 하트 2칸 추가','🐢 공격 속도 줄이기','🌫️ 탄막 줄이기','😊 쉬움으로 바꾸기','📖 이 공격 설명 보기']);
     const H=bhelp();if(c===1)H.hp=2;if(c===2)H.slow=true;if(c===3)H.sparse=true;if(c===4)S.bossDiff='easy';
     if(c===5)await popup(`<h3>📖 ${st.pat}</h3><div style="text-align:left;font-size:15px"><p>🛍️ 쓰레기 비: 위에서 떨어져요. 옆으로 살짝 비켜요.</p><p>🔩 조준 나사: 붉은 점선이 먼저 보이고 그 방향으로 날아와요. 점선을 보면 옆으로!</p><p>⭕ 원형·➖ 직선 폭발: 붉게 깜빡이는 곳 밖으로 나가요.</p><p>✖ 교차 레이저: 십자나 X 모양 사이의 빈 곳으로!</p><p>🧊 해일: 초록 ✔ 안전지대 줄로 옮겨요. 얼음은 튕기며 쪼개져요.</p><p>💡 하트 한가운데만 맞아요. 맞으면 잠깐 무적이에요.</p></div>`,['알겠어요']);
-    if(c>=1&&c<=4){st.max=bdiff().hp+(H.hp||0);toast('🤝 도움을 켰어요',1000);}save();}
+    if(c>=1&&c<=4){st.max=bdiff().hp+(H.hp||0)+(S.robot.fn==='care'?1:0);toast('🤝 도움을 켰어요',1000);}save();}
    st.me=st.max;return 'retry';}});
 }
 /* 보너스: 무한 탄막 피하기 (본편 진행·인벤토리와 따로 저장) */
@@ -1208,6 +1294,55 @@ async function bag(){
  const i=await choose('🎒 가방 <small>물건을 누르면 자세히 볼 수 있어요. 다른 방에서 쓸모가 있을지도 몰라요!</small>',S.inv.map(k=>`${itemIcon(k)}<br><b>${ITEMS[k].n}</b>`).concat(['🔙 닫기']),{keep:true,grid:true});
  if(i<S.inv.length){const k=S.inv[i];await popup(`${itemIcon(k,56)}<h3>${ITEMS[k].n}</h3><p>${ITEMS[k].d}</p>`);}closeLayer();}
 const CHART_LINES=['광물 성분표 – 그린봇 연구소 자료','재활용 플라스틱 몸체: 새로 캐야 하는 광물이 거의 없어요.','반짝이는 새 금속 몸체: 새로 캐야 하는 광물이 아주 많아요.','대나무 + 다시 쓴 금속: 새 광물이 조금만 필요해요.','배터리에는 리튬과 코발트가 들어가요. 큰 배터리일수록 더 많이 필요해요.'];
+/* ===== 그린봇 포장 연구소: 안전하게 + 포장 쓰레기는 적게 (보호 성능·환경 부담은 게임 속 가상 수치) ===== */
+const PACK_BOX=[{id:'s',n:'작은 상자',w:3,h:3,env:2,d:'로봇이 겨우 들어가요'},{id:'m',n:'적당한 상자',w:4,h:4,env:3,d:'로봇 둘레에 한 칸씩 여유'},{id:'l',n:'큰 상자',w:6,h:6,env:6,d:'공간이 아주 넉넉해요'}];
+const PACK_MAT=[{id:'paper',e:'📰',n:'재생 종이',p:2,env:1,q:10,c:'#d9c79a'},{id:'foam',e:'🧊',n:'스티로폼',p:3,env:3,q:8,c:'#f4f7fb'},{id:'bub',e:'🫧',n:'비닐 완충재',p:2.5,env:2.5,q:8,c:'#bfe6ff'},{id:'reuse',e:'♻️',n:'재사용 완충재',p:3,env:.5,q:4,c:'#9be3b0'}];
+function packEval(box,G){const W=box.w,H=box.h,rx=Math.floor((W-2)/2),ry=Math.floor((H-2)/2),isBot=(x,y)=>x>=rx&&x<rx+2&&y>=ry&&y<ry+2;
+ let ring=0,rp=0,outer=0,filled=0,env=box.env,used=0;
+ for(let y=ry-1;y<=ry+2;y++)for(let x=rx-1;x<=rx+2;x++){if(isBot(x,y))continue;ring++;if(x<0||y<0||x>=W||y>=H){rp+=.6;continue;}const m=G[y*W+x];rp+=m?PACK_MAT.find(t=>t.id===m).p:0;}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){if(isBot(x,y))continue;const m=G[y*W+x];if(m){used++;env+=PACK_MAT.find(t=>t.id===m).env;}const inRing=Math.abs(x-(rx+.5))<=1.5&&Math.abs(y-(ry+.5))<=1.5;if(!inRing){outer++;if(m)filled++;}}
+ const voidR=outer?(outer-filled)/outer:0,safety=Math.round(Math.min(100,rp/ring/3*100*(1-.5*voidR)*(W<4?.75:1))),envLoad=Math.round(Math.min(100,env/36*100));
+ const g=safety<60?'C':(safety>=75&&envLoad<=40)?'S':(envLoad<=55)?'A':'B';return{safety,envLoad,used,g,rx,ry};}
+async function packGame(o={}){let fails=0,result=null;
+ while(true){
+  const bi=await new Promise(res=>{const m=screen(`<div class="qbox pack"><div class="q">📦 그린봇 포장 연구소 <small>미션: 그린봇을 <b>안전하게</b> 배송하면서 <b>포장 쓰레기는 최소로!</b> 먼저 상자를 골라요.</small></div>
+   <div class="pboxes">${PACK_BOX.map((b,i)=>`<button class="pbox2" data-b="${i}"><span style="--w:${b.w};--h:${b.h}" class="pbvis"></span><b>${b.n}</b><small>${b.w}×${b.h}칸 · ${b.d}</small></button>`).join('')}</div>
+   <p class="center" style="font-size:13px;opacity:.75">보호 성능과 환경 부담은 게임 속 가상 수치예요.</p></div>`);m.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>res(+b.dataset.b));});
+  const box=PACK_BOX[bi],G=Array(box.w*box.h).fill(null),left={};PACK_MAT.forEach(t=>left[t.id]=t.q);let sel='reuse',showHint=fails>=2;
+  const r0=packEval(box,G);
+  const done=await new Promise(res=>{const m=screen(`<div class="qbox pack"><div class="q">📦 ${box.n}에 포장하기 <small>재료를 고르고 칸을 눌러요(끌어다 놓아도 돼요). 같은 칸을 다시 누르면 빼요.</small></div>
+   <div class="pk2"><div class="pgrid" style="grid-template-columns:repeat(${box.w},1fr)"></div>
+   <div class="pside"><div class="pmats"></div><div class="pgauge"></div>${showHint?'<p class="fx">💡 추천: <b>적당한 상자</b>에서 로봇 바로 둘레 12칸만 채워요. ♻️ 재사용 완충재를 먼저 쓰고, 모자라면 📰 재생 종이!</p>':''}
+   <div class="row"><button class="btn ghost small" data-clear>↺ 다 빼기</button><span style="flex:1"></span><button class="btn next" data-done>포장 완료 📦</button></div></div></div></div>`);
+   const grid=m.querySelector('.pgrid'),mats=m.querySelector('.pmats'),gauge=m.querySelector('.pgauge');
+   const draw=()=>{const ev=packEval(box,G);
+    grid.innerHTML=G.map((c,i)=>{const x=i%box.w,y=Math.floor(i/box.w),bot=x>=ev.rx&&x<ev.rx+2&&y>=ev.ry&&y<ev.ry+2;const t=c&&PACK_MAT.find(q=>q.id===c);const ring=!bot&&Math.abs(x-(ev.rx+.5))<=1.5&&Math.abs(y-(ev.ry+.5))<=1.5;
+     return bot?`<div class="pc pbot">${x===ev.rx&&y===ev.ry?`<div class="pbotimg">${botImg(40)}</div>`:''}</div>`:`<button class="pc ${showHint&&ring&&!c?'phint':''}" data-c="${i}" style="${t?`background:${t.c}`:''}">${t?t.e:''}</button>`;}).join('');
+    mats.innerHTML=PACK_MAT.map(t=>`<button class="pmat ${sel===t.id?'on':''}" data-m="${t.id}" ${left[t.id]<=0?'disabled':''}><span>${t.e}</span><b>${t.n}</b><small>보호 ${'●'.repeat(Math.round(t.p))} · 부담 ${t.env<=1?'낮음':t.env<=2.5?'보통':'높음'} · 남음 <i>${left[t.id]}</i></small></button>`).join('');
+    gauge.innerHTML=`<div><span>🛡️ 포장 안전성</span><i class="gb"><i style="width:${ev.safety}%;background:${ev.safety>=75?'#5fd36a':ev.safety>=60?'#ffd84a':'#e86a5a'}"></i></i><b>${ev.safety}</b></div><div><span>🌍 환경 부담</span><i class="gb"><i style="width:${ev.envLoad}%;background:${ev.envLoad<=40?'#5fd36a':ev.envLoad<=55?'#ffd84a':'#e86a5a'}"></i></i><b>${ev.envLoad}</b></div><div><span>📦 포장재 사용</span><b>${ev.used}칸</b></div>`;
+    grid.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>place(+b.dataset.c));
+    mats.querySelectorAll('[data-m]').forEach(b=>{b.onclick=()=>{sel=b.dataset.m;draw();};
+     b.onpointerdown=e=>{const id=b.dataset.m;if(left[id]<=0)return;let gh=null;const mv=ev2=>{if(!gh){gh=document.createElement('div');gh.className='dragghost';gh.textContent=PACK_MAT.find(t=>t.id===id).e;document.body.appendChild(gh);}gh.style.left=ev2.clientX+'px';gh.style.top=ev2.clientY+'px';};
+      const up=ev2=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cx);if(gh){gh.remove();const el=document.elementFromPoint(ev2.clientX,ev2.clientY);const c=el&&el.closest&&el.closest('[data-c]');if(c){sel=id;place(+c.dataset.c,true);}}};
+      const cx=()=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',cx);if(gh)gh.remove();};
+      window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',cx);};});};
+   const place=(i,forcePut)=>{const cur=G[i];if(cur&&(!forcePut||cur===sel)){left[cur]++;G[i]=null;draw();return;}if(cur){left[cur]++;G[i]=null;}if(left[sel]<=0){toast('그 재료는 다 썼어요!',900);draw();return;}G[i]=sel;left[sel]--;SFX.item();draw();};
+   m.querySelector('[data-clear]').onclick=()=>{G.forEach((c,i)=>{if(c){left[c]++;G[i]=null;}});draw();};
+   m.querySelector('[data-done]').onclick=()=>res(1);draw();});
+  const ev=packEval(box,G);
+  /* 배송 테스트 애니메이션 (약 3.5초) */
+  await new Promise(res=>{const m=screen(`<div class="qbox pack center"><div class="q">🚚 배송 안전성 테스트</div><div class="ptest"><div class="ptbox">📦</div></div><p class="ptmsg">⬇️ 낙하 테스트…</p></div>`);
+   const bx=m.querySelector('.ptbox'),msg=m.querySelector('.ptmsg');bx.classList.add('drop');
+   setTimeout(()=>{msg.textContent='〰️ 운송 중 흔들림 테스트…';bx.classList.remove('drop');bx.classList.add('shake2');},1200);
+   setTimeout(()=>{msg.textContent='📭 상자를 열어요…';bx.classList.remove('shake2');bx.textContent=ev.safety>=60?'😊':'🤕';bx.classList.add('open');},2400);
+   setTimeout(res,3500);});
+  const tip=ev.g==='S'?'안전하고 포장 쓰레기도 적은 최고의 포장이에요!':ev.g==='A'?'안전해요! 재사용 완충재나 재생 종이를 더 쓰면 환경 부담을 줄일 수 있어요.':ev.g==='B'?'안전하지만 포장재를 너무 많이 썼어요. 상자를 알맞은 크기로 고르고 빈칸만 채워 봐요.':'로봇이 상자 안에서 부딪혀 다쳤어요. 망가지면 고치거나 새로 만들어야 해서 오히려 자원이 더 들어요. 로봇 바로 둘레를 꼭 채워요!';
+  if(ev.g==='C'||ev.g==='B')fails++;
+  result=ev;
+  const c=await popup(`<div class="big">${{S:'🏆',A:'🥈',B:'📦',C:'🤕'}[ev.g]}</div><h3>${ev.g}등급 · ${box.n}</h3><p>🛡️ 안전성 ${ev.safety} · 🌍 환경 부담 ${ev.envLoad} · 포장재 ${ev.used}칸</p><p>${tip}</p><p style="font-size:13px;opacity:.75">게임 속 가상 수치예요.</p>`,[o.arcade?'끝내기':'📋 배송 기록 확인하기','↺ 다시 포장하기']);
+  if(c===1)continue;
+  return result;}}
+
 function boxGame(){return new Promise(res=>{let left=3;
  const m=screen(`<div class="qbox"><div class="q">📦 포장재 수거함 <small>상자를 눌러 하나씩 옆으로 치워 봐요. 맨 아래에 무언가 깔려 있어요!</small></div><div class="boxes"><button class="paper" disabled>📋</button>${[0,1,2].map(k=>`<button class="pbox b${k}" data-k="${k}" aria-label="상자">📦</button>`).join('')}</div></div>`);
  m.querySelectorAll('.pbox').forEach(b=>b.onclick=()=>{if(b.classList.contains('gone'))return;b.classList.add('gone');left--;
@@ -1229,7 +1364,7 @@ const ROOM1={id:'r1',icon:'📦',title:'재료 창고',sub:'로봇이 무엇으�
    award(t);if(!S.read.includes('assy'))S.read.push('assy');
    await say(doc('조립 설명서','📘')(),['설명서 맨 아래에 빨간 주의 문구가 있어요.','⚠️ 접착제로 꽉 붙이면 부품을 떼어 낼 수 없어서 고치거나 재활용하기 어려워요. 나사로 조여요!'],'<div class="paperv">📘<b>조립 설명서</b></div>');
    change('earth',-5);await toast('🌍 이 과정에서 지구가 힘들어해요 <span class="down">-5</span>',1200);}},
- {id:'ship',icon:'📦',name:'수출 상자',type:'game',d:-5,run:async()=>{await boxGame();await say(doc('배송 기록','📋')(),ROOM1.hot[3].lines,'<div class="paperv">📋<b>배송 기록</b></div>');if(!S.read.includes('ship'))S.read.push('ship');change('earth',-5);await giveItem('ship');},lines:['수거함 속 택배 상자에 배송 기록이 붙어 있어요.','“광산 → 부품 공장 → 조립 공장을 거쳐 완성된 로봇. 운송 항구에서 출발.”','“배와 비행기, 트럭을 갈아타며 먼 나라까지 이동. 멀리 갈수록 연료를 많이 태워 온실가스가 더 나온다.”','“로봇이 다치지 않게 상자, 스티로폼, 비닐로 꽁꽁 포장함. 포장 쓰레기가 산더미처럼 생긴다.”']},
+ {id:'ship',icon:'📦',name:'수출 상자',type:'game',d:-5,run:async()=>{const pr=await packGame();if(!S.packG){S.packG=pr.g;if(pr.g==='S'||pr.g==='A')toast('🌍 포장을 줄인 덕분에 지구가 조금 숨을 돌려요 +2',1400);if(pr.g==='S'||pr.g==='A')change('earth',2);}await say(doc('배송 기록','📋')(),ROOM1.hot[3].lines,'<div class="paperv">📋<b>배송 기록</b></div>');if(!S.read.includes('ship'))S.read.push('ship');change('earth',-5);await giveItem('ship');},lines:['수거함 속 택배 상자에 배송 기록이 붙어 있어요.','“광산 → 부품 공장 → 조립 공장을 거쳐 완성된 로봇. 운송 항구에서 출발.”','“배와 비행기, 트럭을 갈아타며 먼 나라까지 이동. 멀리 갈수록 연료를 많이 태워 온실가스가 더 나온다.”','“로봇이 다치지 않게 상자, 스티로폼, 비닐로 꽁꽁 포장함. 포장 쓰레기가 산더미처럼 생긴다.”']},
  {id:'dig',icon:'⛏️',name:'광물 채굴기',type:'game',run:async()=>{await mineGame();await giveItem('key');}},
  {id:'drawer',icon:'🗄️',name:'책상 서랍',type:'game',lines:CHART_LINES,run:async()=>{
    if(!S.inv.includes('key')){await popup('<img src="images/drawer.png" style="width:min(260px,55vw);display:block;margin:0 auto;filter:grayscale(.35)" alt=""><p>🔒 서랍이 단단히 잠겨 있어요.</p>');await say(DOCW(),['서랍이 잠겨 있어요. 작은 열쇠가 있으면 열 수 있을 것 같아요.','광석 표본 쪽을 조사해 보면 어떨까요?']);throw 'skip';}
@@ -1366,22 +1501,17 @@ const ROOM4={id:'r4',icon:'🔧',title:'조립실',sub:'부품을 골라 그린�
  intro:['네 번째 방은 조립실이에요! 드디어 그린봇을 만들 차례예요.','부품 선반에서 부품을 끌어다 로봇에 조립하고, 시험 주행 트랙에서 테스트해 보세요.','시험 주행 중에는 돌발 상황이 생겨요. 부품 설명을 꼼꼼히 읽고 골라야 통과할 수 있어요!'],
  hot:[{id:'parts',icon:'🧰',name:'부품 선반',type:'game',run:()=>assembleGame()},
   {id:'wall',icon:'🔧',name:'공구 벽',lines:['공구 벽에 낡은 번호표가 붙어 있어요.','“부품 번호표 (앞면) – 🔩 나사: 1번 · ⚙️ 톱니바퀴: 2번”','뒷면은 찢어져서 어딘가로 사라졌어요.']},
-  {id:'cab',icon:'🗄️',name:'부품 서랍장',lines:['부품 서랍장 손잡이에 찢어진 종이가 끼어 있어요.','“부품 번호표 (뒷면) – 🔋 배터리: 3번 · 💡 전구: 4번”','공구 벽의 앞면과 합치면 번호표가 완성돼요!']},
-  {id:'drive',icon:'🏁',name:'시험 주행 트랙',type:'game',run:async()=>{if(!S.robot.build){await popup('<p>먼저 부품 선반에서 부품을 골라 주세요!</p>');throw 'skip';}await testDrive();}}],
+  {id:'cab',icon:'🗄️',name:'부품 서랍장',lines:['부품 서랍장 손잡이에 찢어진 종이가 끼어 있어요.','“부품 번호표 (뒷면) – 🔋 배터리: 3번 · 💡 전구: 4번”','공구 벽의 앞면과 합치면 번호표가 완성돼요!']}],
  outro:['멋진 그린봇이 완성되었어요!','이제 마지막 방, 탈출구만 남았어요. 그런데… 무언가 이상한 소리가 들려요.']};
 ROOM4.lock=async()=>{
  const R=S.robot,v=()=>`<div class="bigicon">${botImg(100)}</div>`;
- await lockIntro(2,'조립실');
+ await lockIntro(1,'조립실');
  await riddle({title:'자물쇠 ① 부품 번호 자물쇠',sub:'등록 장치에 부품 그림이 순서대로 새겨져 있어요.',visual:'🔋 🔩 💡 ⚙️',q:'부품마다 번호가 있대요. 번호를 차례로 넣으면? (숫자 4개)',num:true,ans:['3142'],opts:['3142','1342','3412','2143'],
-  hint:'방 안 어딘가에 부품 번호표가 있어요. 🔧 공구 벽과 🗄️ 부품 서랍장을 살펴보고, 앞면과 뒷면을 합쳐 봐요. (📒 단서 수첩에서도 다시 볼 수 있어요)',good:'철컥! 이제 그린봇을 등록해요.'});
- await popup('<div class="big">🎫</div><p>자물쇠 ② ‘그린봇 등록 장치’예요. 그린봇을 등록해야 문이 열려요!</p>',['등록하기']);
- if(true){R.head=await choose('🤖 그린봇의 얼굴을 골라요',HEAD_N.map((n,i)=>`${botImgWith(HEAD_C[i],R.ant||0,80,null,null,i)}${n}`),{keep:true,grid:true});R.color=HEAD_C[R.head];save();
-  R.ant=await choose('✨ 등에 꽂을 장식을 골라요',BACC_N.map((n,i)=>`${botImgWith(R.color,i,80,null,null,R.head)}${n}`),{keep:true,grid:true});save();}
- else{R.color=COLORS[await choose('🎨 그린봇의 색을 골라요',COLORS.map(([c,n])=>`${botImgWith(c,R.ant,80)}${n}`),{keep:true,grid:true})][0];
- R.ant=await choose('✨ 머리 장식을 골라요',ANT_N.map((n,i)=>`${botImgWith(R.color,i,80)}${n}`),{keep:true,grid:true});save();}
+  hint:'방 안 어딘가에 부품 번호표가 있어요. 🔧 공구 벽과 🗄️ 부품 서랍장을 살펴보고, 앞면과 뒷면을 합쳐 봐요. (📒 단서 수첩에서도 다시 볼 수 있어요)',good:'철컥! 자물쇠가 풀렸어요.'});
+ await popup('<div class="big">📋</div><p>문이 열리기 전에 그린봇 설계 기록을 남겨요. (외형 꾸미기는 출전 준비실에서 할 수 있어요!)</p>',['기록하기']);
  R.name=await writeBox('📛 그린봇의 이름을 지어 주세요.',2,'예) 초록이, 바다지킴',{single:true,max:8,visual:v()});
  S.reason1=await writeBox(`✍️ ${esc(R.name)}를 왜 이렇게 만들었나요?`,20,'예) 고장 나도 부품만 바꿀 수 있게 나사로 조립했어요. 왜냐하면...',{visual:v(),sub:'재료, 에너지, 조립 방식, 특수 기능 중 하나 이상을 넣어 까닭을 써요.'});save();
- await buttons(`<div class="qbox"><div class="q">🎉 그린봇 등록 완료!</div>${specHTML()}</div>`,['문 열기 🔓']);
+ await buttons(`<div class="qbox"><div class="q">🎉 그린봇 설계 완료!</div>${specHTML()}</div>`,['문 열기 🔓']);
 };
 const specHTML=()=>{const R=S.robot;return `<div class="spec">${botImg(100)}<div><p><b>이름</b> ${esc(R.name||'그린봇')}</p><p><b>임무</b> ${esc(R.mission||'-')}</p><p><b>재료</b> ${esc(R.mat||'-')}</p><p><b>에너지</b> ${esc(R.energy||'-')}</p><p><b>조립</b> ${esc(R.build||'-')}</p>${R.fn?`<p><b>특수 기능</b> ${esc((FN.find(f=>f.id===R.fn)||{}).n||'-')}</p>`:''}${R.mat?statHTML(R):''}${S.reason1?`<p><b>만든 까닭</b> ${esc(S.reason1)}</p>`:''}</div></div>`;};
 const PRACT=[
@@ -1556,7 +1686,7 @@ async function dodgeBattle(){
   <div><h4>🛡️ 피하는 법</h4><p>❤️ 하트 한가운데에 닿을 때만 다쳐요. 맞으면 잠깐 무적(깜빡깜빡)!<br>날아오는 쓰레기와 🔩 조준 공격을 피해요.<br><b style="color:#ff6b6b">🟥 붉은 구역</b>은 깜빡인 뒤 터져요. 밖으로 피해요!</p></div>
   <div><h4>🏆 이기는 법</h4><p><b>1단계</b> 분리·재활용·수리·절전 행동 4번<br><b>2단계</b> 피하기를 버티고 지식 공격 4번<br>괴물 체력 0이면 승리!</p></div></div>
   <p class="center" style="font-size:15px">하트가 다 떨어져도 <b>그 공격부터</b> 바로 다시 도전해요. 두 번 이상 어려우면 도움을 고를 수 있어요.<br>⌨️ 방향키·WASD 또는 📱 화면 왼쪽 아래 조이스틱 · 일시정지는 ESC 또는 ⏸</p>
-  <p class="center"><b>난이도를 골라 대결을 시작해요</b> (어떤 난이도도 엔딩까지 갈 수 있어요)</p></div>`,['😊 쉬움 (하트 5칸)','⚔️ 보통 (하트 4칸)','🔥 어려움 (하트 3칸)']);
+  <p class="center"><b>난이도를 골라 대결을 시작해요</b> (어떤 난이도도 엔딩까지 갈 수 있어요)</p></div>`,S.bossEasy?['😊 대결 시작 (선생님 설정: 쉬움)']:['😊 쉬움 (하트 5칸)','⚔️ 보통 (하트 4칸)','🔥 어려움 (하트 3칸)']);
  S.bossDiff=['easy','normal','hard'][dsel]||'normal';save();
  const maxHP=bdiff().hp+(bhelp().hp||0)+(S.robot.fn==='care'?1:0);const st={boss:100,me:maxHP,max:maxHP,line:BOSS_LINES[0],phase:1};
  {const m=bossStage(st,'<div class="rcd big3"></div>');await countdown(m.querySelector('.rcd'),3);}
@@ -1602,7 +1732,7 @@ async function bossSeq(){
 }
 async function p1intro(){
  drawRoom(ROOM1);
- if(!S.name){await popup('<div class="credit">🌱 <b>민석쌤과 함께하는</b> 그린봇 연구소</div><img src="images/title.jpg" style="width:100%;max-height:62vh;object-fit:contain;border-radius:12px" alt="그린봇 연구소 – 지구를 지속되게"><div class="credit2">5학년 도덕 · 지구를 지속되게 &nbsp;|&nbsp; 만든 사람: 민석쌤</div>',['🔦 탈출 시작!']);
+ if(!S.name){await titleScreen();
   await say(DOCW(),['치직… 들리나요? 저는 그린봇 연구소의 초록 박사예요!','오늘은 신입 연구원이 첫 출근하는 날인데, 갑자기 정전이 나서 연구소 문이 모두 잠겨 버렸어요.','방 안의 물건을 눌러 기록을 읽으면 자물쇠 비밀번호를 알아낼 수 있어요.','다섯 개의 방을 통과해서 탈출하고, 지구를 지킬 그린봇을 완성해 주세요!','먼저, 연구원 이름을 알려 줄래요?']);
   S.name=await writeBox('연구원 이름을 써 주세요.',1,'예) 김민지',{single:true,max:8});closeLayer();save();
  }
@@ -1626,9 +1756,9 @@ async function shop(){
 async function p1end(){
  p1badges();
  while(true){
-  const i=await buttons(`<div class="qbox"><div class="q center">🎉 연구소 탈출 성공!</div>${card1HTML()}<div class="closing">🤖 ${esc(S.robot.name||'그린봇')}는 지구를 지키는 든든한 도우미예요.<br>하지만 <b>지구를 지키는 주인공은 바로 우리</b>예요. 오늘 고른 ‘${esc(S.practice||'나의 실천')}’, 꼭 해 봐요!</div></div>`,['🛍️ 꾸미기 상점','🎮 보너스 게임','📒 연구 노트']);
+  const i=await buttons(`<div class="qbox"><div class="q center">🎉 연구소 탈출 성공!</div>${card1HTML()}<div class="closing">🤖 ${esc(S.robot.name||'그린봇')}는 지구를 지키는 든든한 도우미예요.<br>하지만 <b>지구를 지키는 주인공은 바로 우리</b>예요. 오늘 고른 ‘${esc(S.practice||'나의 실천')}’, 꼭 해 봐요!</div></div>`,['🛍️ 꾸미기 상점','🕹️ 그린봇 아케이드','📒 연구 노트']);
   if(i===0)await shop();
-  if(i===1){const b=await choose('🎮 보너스 게임을 골라요',['🧹 로봇 부품 분리수거','♾️ 무한 탄막 피하기 (최고 기록 도전)','🏎️ 무한 레이싱 (내 그린봇으로)','🔙 돌아가기'],{keep:true});if(b===0)await catchGame();if(b===1)await endlessDodge();if(b===2)await endlessRace();}
+  if(i===1)await arcade();
   if(i===2)await buttons(`<div class="qbox"><div class="q">📒 연구 노트</div><p><b>로봇이 태어나는 길</b> 광산 → 부품 공장 → 조립 공장 → 운송 항구. 모든 과정에서 지구에 부담이 생겨요.</p>${ST2.map(p=>`<div class="clue"><span>${p.card}</span><b>${p.title}</b>${p.desc}</div>`).join('')}<p><b>그린봇 연구소의 원칙</b></p><ul>${PR.map(p=>`<li><b>${p.n}</b> (${['만드는 사람','쓰는 사람','둘 다'][p.who]}) – ${p.d}</li>`).join('')}</ul>${specHTML()}</div>`,['돌아가기']);
  }
 }
@@ -1643,17 +1773,87 @@ Object.assign(ROOM2,{intro:['두 번째 방은 관제실이에요. CCTV 네 개�
 Object.assign(ROOM3,{intro:['세 번째 방은 원칙 보관실이에요. 환경 문제를 해결할 원칙 카드를 되찾아요.'],
  hint:['게시판을 읽고 → 원칙 카드 서랍에서 짝 맞추기 → 사건 기록부 순서로 해요.','게시판에 ‘만드는 사람’과 ‘쓰는 사람’이 지킬 원칙이 나뉘어 있어요. 자물쇠는 이걸 물어봐요.'],
  outro:['만드는 사람은 지구를 덜 아프게 만들고, 쓰는 사람은 아껴 써야 해요. 이제 그린봇을 만들어요!']});
-Object.assign(ROOM4,{intro:['네 번째 방은 조립실이에요! 부품을 골라 나만의 그린봇을 만들고, 시험 주행 레이스에 도전해요.'],
- hint:['부품 선반에서 네 가지 부품을 달고, 시험 주행 트랙에서 레이스를 해요. 공구 벽과 부품 서랍장도 살펴봐요.','문 자물쇠는 부품 번호예요. 공구 벽(앞면)과 부품 서랍장(뒷면)의 번호표를 합쳐 봐요.'],
- outro:['멋진 그린봇이 완성됐어요! 마지막 방, 탈출구로 가요.']});
+Object.assign(ROOM4,{intro:['네 번째 방은 조립실이에요! 부품을 골라 지구를 생각한 그린봇을 설계해요. 문을 열면 출전 준비실에서 레이스가 기다려요.'],
+ hint:['부품 선반에서 네 가지 부품을 달아요. 공구 벽과 부품 서랍장도 살펴봐요.','문 자물쇠는 부품 번호예요. 공구 벽(앞면)과 부품 서랍장(뒷면)의 번호표를 합쳐 봐요.'],
+ outro:['멋진 그린봇이 완성됐어요! 이제 출전 준비실에서 시험 주행 레이스를 해요.']});
 Object.assign(ROOM5,{intro:['출구 앞을 「쓰레기 산 괴물」이 막고 있어요! 버려진 쓰레기와 로봇이 뭉친 괴물이에요.','괴물을 눌러 대결을 시작해요.'],
  hint:['쓰레기 산 괴물을 눌러 대결을 시작해요.','대결 전 안내 화면을 잘 읽어요. 붉은 구역이 나타나면 1초 안에 밖으로 피해요!'],
  outro:['해냈어요! 출구가 활짝 열렸어요. 탈출 성공!']});
 const ANSWERS=[['① 재료 창고','회로: ☀️ → 🔋 → 🧠 → ⚙️ / 순서: 광산 → 부품 공장 → 조립 공장 → 운송 항구 / 광물: 리튬·코발트·구리 / 설명서: 재료 → 뼈대 → 배터리 → 회로 → 덮개(나사) → 점검'],
  ['② 관제실','거울 암호: 전원 끄기 / 넌센스: 불고기 / 글자 카드: 지구지킴'],
  ['③ 원칙 보관실','숫자: 190000 / 분류: 절전·고쳐 쓰기 = 만드는 사람, 꼭 필요할 때만 = 쓰는 사람, 다시 쓰는 포장 = 둘 다 / 마지막: 둘 다'],
- ['④ 조립실','부품 번호: 3142 / 시험 주행 통과 부품: 재활용 또는 대나무 몸체, 태양광 또는 작은 배터리, 나사 조립'],
+ ['④ 조립실','부품 번호: 3142 (자물쇠는 1개) / 이후 출전 준비실 → 레이스'],
  ['⑤ 탈출구','지식 공격 정답은 모두 “지구를 아끼는 쪽” 보기. 어려우면 체력이 0일 때 🐢 쉽게 선택']];
+/* ===== GREENBOT ARCADE: 본편과 완전히 분리된 보너스 게임센터 ===== */
+let ARCADE=false;const AKEY='greenbot-mini-arcade';
+const arcLoad=()=>{try{return Object.assign({best:{},plays:{},chBest:{},robot:null,badges:[]},JSON.parse(localStorage.getItem(AKEY)||'{}'));}catch(e){return{best:{},plays:{},chBest:{},robot:null,badges:[]};}};
+const arcSave=a=>{try{localStorage.setItem(AKEY,JSON.stringify(a));}catch(e){}};
+const ASSY_PIECES=['📦 <b>재료 준비</b> – 재활용 플라스틱과 금속 덮개를 모아요','🦴 <b>뼈대 세우기</b> – 로봇 몸의 뼈대를 세워요','🔋 <b>배터리 넣기</b> – 몸통 안에 배터리를 넣어요','🧠 <b>회로 연결</b> – 넣어 둔 배터리와 칩을 전선으로 이어요','🔩 <b>덮개 닫기</b> – 안쪽 부품을 다 넣었으면 덮개를 나사로 조여요','✅ <b>점검</b> – 전원을 켜고 잘 움직이는지 확인해요'];
+function arcRobot(){const a=arcLoad();const base=JSON.parse(JSON.stringify(S.robot||{}));const r=a.robot?Object.assign(base,a.robot):base;if(!r.mat)Object.assign(r,{mat:MAT[0].n,energy:ENE[0].n,build:BLD[0].n,fn:'fix'});if(!r.name)r.name='그린봇';r.equip=r.equip||[];return r;}
+/* 아케이드 게임은 본편 S의 복사본(샌드박스)에서 돌아가고, 저장은 막혀요. 끝나면 원래 S로 되돌려요. */
+async function sandbox(fn){const keep=S;S=JSON.parse(JSON.stringify(keep));S.robot=arcRobot();ARCADE=true;const st0=S.stars;let out;
+ try{out=await fn();}finally{const earned=S.stars-st0;S=keep;ARCADE=false;ROOM=null;closeLayer();hud();out={v:out,earned};}return out;}
+const SITU_PAIRS=()=>({L:SITU,R:PR.map(p=>`<b>📜 ${p.n}</b><small>${p.d}</small>`)});
+const ARC_GAMES=[
+ {id:'mine',p:1,ty:'액션',e:'⛏️',n:'광물 채굴',how:'바위를 눌러 광물을 캐요',tm:'30초',run:()=>mineGame()},
+ {id:'circuit',p:1,ty:'퍼즐',e:'⚡',n:'회로 연결',how:'전기가 흐르는 순서대로 눌러요',tm:'30초',run:()=>circuitGame().then(t=>{award(t);})},
+ {id:'pack',p:1,ty:'전략',e:'📦',n:'친환경 포장 연구소',how:'안전하게, 포장 쓰레기는 적게!',tm:'90초',run:()=>packGame({arcade:true}).then(r=>{award({S:1,A:2,B:3,C:4}[r.g]);})},
+ {id:'order',p:1,ty:'퍼즐',e:'📘',n:'조립 설명서 복원',how:'조각을 끌어 순서를 맞춰요',tm:'45초',run:()=>orderPuzzle('📘 조립 설명서 복원','올바른 조립 순서로 맞춰요.',ASSY_PIECES).then(t=>{award(t);})},
+ {id:'find',p:1,ty:'관찰',e:'🔍',n:'숨은 그림 찾기',how:'CCTV 화면에서 문제를 찾아요',tm:'45초',run:()=>findGame(SCENES[ST2[Math.floor(Math.random()*ST2.length)].id])},
+ {id:'memory',p:1,ty:'기억력',e:'🃏',n:'원칙 카드 기억력',how:'같은 짝을 찾아요',tm:'60초',run:()=>memoryGame(ST2.map((p,k)=>({a:[p.card,p.title],b:[PR[k].n,PR[k].d]})))},
+ {id:'match',p:1,ty:'판단',e:'📖',n:'원칙 카드 매칭',how:'사건에 맞는 원칙을 이어요',tm:'60초',run:async()=>{const P=SITU_PAIRS();const miss=await matchGame('📖 원칙 카드 매칭','왼쪽 사건과 맞는 원칙 카드를 이어요.',P.L,P.R,(i,j)=>i===j);award(1+(miss||0));}},
+ {id:'catch',p:1,ty:'액션',e:'🧹',n:'로봇 부품 분리수거',how:'떨어지는 부품을 알맞게 받아요',tm:'30초',run:()=>catchGame()},
+ {id:'sort',p:1,ty:'판단',e:'♻️',n:'쓰레기 분리하기',how:'알맞은 통에 넣어요',tm:'30초',run:()=>bossAction('sort')},
+ {id:'recycle',p:1,ty:'퍼즐',e:'🔁',n:'부품 재활용 매칭',how:'버려진 부품과 새 모습을 이어요',tm:'40초',run:()=>bossAction('recycle')},
+ {id:'repair',p:1,ty:'판단',e:'🔧',n:'고장 로봇 고치기',how:'증상에 맞는 부품을 골라요',tm:'40초',run:()=>bossAction('repair')},
+ {id:'save',p:1,ty:'액션',e:'💡',n:'에너지 절약',how:'낭비되는 전기를 꺼요',tm:'30초',run:()=>bossAction('save')},
+ {id:'build',p:1,ty:'전략',e:'🧰',n:'로봇 조립 체험',how:'부품을 골라 능력치를 비교해요',tm:'60초',run:async()=>{await assembleGame();const a=arcLoad();a.robot=JSON.parse(JSON.stringify(S.robot));arcSave(a);}},
+ {id:'race',p:1,ty:'액션',e:'🏎️',n:'그린봇 레이싱',how:'점프·스킬로 완주해요',tm:'30~60초',run:async(ch)=>{const R=arcRobot();const diff=ch?'easy':await racePrep(R,{arcade:true,back:true});if(!diff)return 'back';const a=arcLoad();a.robot=R;arcSave(a);
+   const r=await raceGame({diff,arcade:true,robot:R});const sc=r.score;award(sc>=300?1:sc>=150?2:3);return sc;}},
+ {id:'dodge',p:1,ty:'액션',e:'❤️',n:'보스 탄막 20초',how:'20초 동안 하트를 지켜요',tm:'20초',run:async()=>{const st={me:5,max:5};const m=screen(`<div class="qbox endless"><div class="ehud">❤️ 20초 동안 버텨요!</div><div class="utbox"><canvas></canvas></div><div class="uthp"><span class="hpb me"><i style="width:100%"></i></span><b class="mehp"></b></div><div class="ctlbar">${useJoy()?'<div class="joy"></div>':'<div class="kbhint">⌨️ 방향키 / WASD</div>'}<div class="tbtns"><button class="tbtn tpause">⏸</button></div></div></div>`);
+   const r=await arenaRun(m,{st,dur:20,cd:2.1,patterns:t=>t<7?['rain','aimed']:t<14?['circles','rain']:['lines','spiral'],ease:()=>1,freq:()=>.9,warn:()=>1.4,inv:()=>1.5,dmg:()=>1,onDead:()=>'end'});award(r.reason==='done'?(r.hits<=1?1:2):3);}},
+ {id:'yg1',p:2,ty:'액션',e:'🎈',n:'함께 놀이 풍선',how:'친구와 함께하는 놀이만 터뜨려요',tm:'30초',run:()=>yg1()},
+ {id:'yg2',p:2,ty:'판단',e:'🔒',n:'정보 지킴이',how:'개인 정보만 지켜요',tm:'30초',run:()=>yg2()},
+ {id:'yg3',p:2,ty:'판단',e:'🎓',n:'새 일 찾기 상담소',how:'잘하는 점에 맞는 일을 이어요',tm:'60초',run:()=>yg3()},
+ {id:'yg4',p:2,ty:'전략',e:'🚌',n:'로봇 버스 노선 잇기',how:'손님 5명을 태우는 길을 만들어요',tm:'60초',run:()=>yg4()},
+ {id:'yg5',p:2,ty:'판단',e:'🔧',n:'로봇 수리 공장',how:'고장 증상에 맞는 부품을 골라요',tm:'40초',run:()=>yg5()},
+ {id:'endlessDodge',p:1,ty:'무한',e:'♾️',n:'무한 탄막 피하기',how:'최대한 오래 버텨요',tm:'무제한',inf:1,run:()=>endlessDodge()},
+ {id:'endlessRace',p:1,ty:'무한',e:'🛣️',n:'무한 레이싱',how:'에너지가 다 할 때까지 달려요',tm:'무제한',inf:1,run:()=>endlessRace()}];
+const arcUnlocked=(g,all)=>all||S.stage>=6||(g.p===2&&S.part===2);
+let ARC_ALL=false;
+async function arcPlay(g,ch){const a=arcLoad();const x=document.createElement('button');x.id='arcx';x.className='btn ghost small';x.textContent='🚪 그만하고 아케이드로';
+ x.onclick=()=>{if(confirm('이 게임을 그만두고 아케이드로 돌아갈까요? (본편 기록은 그대로예요)')){try{sessionStorage.setItem('gb-arc-reopen',ARC_ALL?'all':'1');}catch(e){}location.reload();}};document.body.appendChild(x);
+ let r;try{r=await sandbox(()=>g.run(ch));}finally{x.remove();}
+ if(r.v==='back')return null;const stars=g.inf?0:Math.max(1,Math.min(3,r.earned||2));
+ a.plays[g.id]=(a.plays[g.id]||0)+1;if(!g.inf)a.best[g.id]=Math.max(a.best[g.id]||0,stars);arcSave(a);return stars;}
+async function arcade(o={}){const all=!!o.all;ARC_ALL=all;let tab='free';
+ while(true){const a=arcLoad();const list=ARC_GAMES.filter(g=>tab==='inf'?g.inf:!g.inf);
+  const r=await new Promise(res=>{const m=screen(`<div class="qbox arc"><div class="q center">🕹️ GREENBOT ARCADE — 그린봇 아케이드<small>여기서 하는 게임은 본편 기록·별·로봇에 영향을 주지 않아요.</small></div>
+   <div class="atabs center">${[['free','🎮 자유 플레이'],['ch','🎲 랜덤 챌린지'],['inf','♾️ 무한 도전']].map(([k,n])=>`<button class="${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>
+   ${tab==='ch'?`<div class="chs">${[[3,'⚡ 빠른 도전','미니게임 3종 · 약 2분'],[5,'🎯 일반 도전','미니게임 5종 · 약 4분'],[10,'👑 마스터 도전','미니게임 10종 · 약 8분']].map(([n,t,d])=>`<button class="chb" data-ch="${n}"><b>${t}</b><small>${d}</small><small>최고 ${a.chBest[n]||0}점</small></button>`).join('')}</div>`
+   :`<div class="agrid">${list.map(g=>{const ok=arcUnlocked(g,all),b=a.best[g.id]||0;return `<button class="acard ${ok?'':'lock'}" data-g="${g.id}" ${ok?'':'disabled'}><span class="ae">${ok?g.e:'🔒'}</span><b>${g.n}</b><small>${g.how}</small><small>⏱ ${g.tm} · ${g.ty}${g.p===2?' · 2부':''}</small><small class="ast">${g.inf?'기록 도전':'★'.repeat(b)+'☆'.repeat(3-b)} · ${a.plays[g.id]||0}회</small></button>`;}).join('')}</div>`}
+   <div class="row" style="justify-content:center"><button class="btn ghost" data-x>🔙 아케이드 나가기</button></div></div>`);
+   m.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>res({tab:b.dataset.tab}));m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>res({g:b.dataset.g}));
+   m.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>res({ch:+b.dataset.ch}));m.querySelector('[data-x]').onclick=()=>res({x:1});});
+  if(r.x)return;if(r.tab){tab=r.tab;continue;}
+  if(r.ch){await arcChallenge(r.ch,all);continue;}
+  const g=ARC_GAMES.find(q=>q.id===r.g);
+  while(true){const st=await arcPlay(g,false);if(st==null)break;if(g.inf)break;
+   const c=await popup(`<div class="big">${g.e}</div><h3>${g.n}</h3><p style="font-size:30px">${'★'.repeat(st)}${'☆'.repeat(3-st)}</p><p>최고 ${'★'.repeat(arcLoad().best[g.id]||0)}</p>`,['↺ 다시 도전','🎮 다른 게임','🕹️ 아케이드로']);
+   if(c!==0)break;}}}
+async function arcChallenge(n,all){const pool=shuffle(ARC_GAMES.filter(g=>!g.inf&&g.id!=='build'&&arcUnlocked(g,all)));
+ const types={},pick=[];for(const g of pool){if(pick.length>=n)break;if((types[g.ty]||0)<Math.ceil(n/3)){pick.push(g);types[g.ty]=(types[g.ty]||0)+1;}}
+ for(const g of pool){if(pick.length>=n)break;if(!pick.includes(g))pick.push(g);}
+ const res=[];
+ for(let i=0;i<pick.length;i++){const g=pick[i];
+  await new Promise(async ok=>{const m=screen(`<div class="qbox center chcard"><div class="q">🎲 랜덤 챌린지 ${i+1} / ${pick.length}</div><div class="big">${g.e}</div><h2>${g.n}</h2><p>${g.how}</p><div class="rcd big3"></div></div>`);await countdown(m.querySelector('.rcd'),3);ok();});
+  const st=await arcPlay(g,true);res.push({g,st:st||0});}
+ const stars=res.reduce((s,r)=>s+r.st,0),score=stars*100+res.filter(r=>r.st>=2).length*50,a=arcLoad(),best=a.chBest[n]||0;if(score>best){a.chBest[n]=score;arcSave(a);}
+ await popup(`<div class="big">${score>best?'🏆':'🎲'}</div><h3>랜덤 챌린지 결과 (${n}종)</h3><p>성공 ${res.filter(r=>r.st>=2).length} / ${n} · ⭐ ${stars} · <b>${score}점</b>${score>best?' 🎉 최고 기록!':` (최고 ${best}점)`}</p><div style="text-align:left;font-size:14px">${res.map(r=>`<p>${r.g.e} ${r.g.n} – ${'★'.repeat(r.st)}${'☆'.repeat(3-r.st)}</p>`).join('')}</div>`,['확인']);}
+
+function titleScreen(){return new Promise(res=>{const o=document.createElement('div');o.className='titlefs';
+ o.innerHTML=`<img class="tbg" src="images/title.jpg" alt=""><img class="tmain" src="images/title.jpg" alt="그린봇 연구소 – 지구를 지속되게"><div class="tcap"><div class="credit">🌱 <b>민석쌤과 함께하는</b> 그린봇 연구소</div><div class="credit2">5학년 도덕 · 지구를 지속되게 &nbsp;|&nbsp; 만든 사람: 민석쌤</div><button class="btn next tgo">🔦 탈출 시작!</button></div>`;
+ document.body.appendChild(o);o.querySelector('.tgo').onclick=()=>{o.remove();res(0);};});}
 async function runPart1(){
  [ROOM1,ROOM2,ROOM3,ROOM4,ROOM5].forEach(R=>{const P=ROOM_POS[R.id];if(ROOM_IMG[R.id]&&P)R.hot.forEach(h=>{if(P[h.id]&&P[h.id].name)h.name=P[h.id].name;});});
  if(S.stage===0){ROOM=ROOM1;await p1intro();ROOM=null;next();}
@@ -1661,6 +1861,7 @@ async function runPart1(){
  if(S.stage===2){await runRoom(ROOM2);next();}
  if(S.stage===3){await runRoom(ROOM3);next();}
  if(S.stage===4){await runRoom(ROOM4);next();}
+ if(S.stage===5&&!S.raced){ROOM=null;closeLayer();await testDrive();S.raced=true;save();}
  if(S.stage===5){if(S.bsub>=5||S.sub>=2)ROOM5.hot[0].art='';await runRoom(ROOM5);next();}
  if(S.stage===6){await p1end();}
 }
@@ -2159,6 +2360,8 @@ $('#logo').addEventListener('click',async()=>{
  o.innerHTML=`<div class="pop"><h3>👩‍🏫 교사 메뉴</h3><p style="font-size:16px">현재: ${S.part}부 · ${STEPS[S.part][S.stage]||''} · 별 ${S.stars}</p><div class="menu">
  <button class="btn ghost" data-a="timer">⏳ 미니게임 시간제한: ${S.noTimer?'끔':'켬'} → 바꾸기</button>
  <button class="btn" data-a="jump">🎯 특정 단계 바로 실행</button>
+ <button class="btn ghost" data-a="arc">🕹️ 아케이드 (모든 게임 테스트)</button>
+ <button class="btn ghost" data-a="reasy">🏁 레이싱 간소화(쉬움 고정): ${S.raceEasy?'켬':'끔'} → 바꾸기</button>
  <button class="btn ghost" data-a="ans">🔑 정답표 보기</button>
  <button class="btn ghost" data-a="joy">🕹️ 화면 조이스틱 (레이싱·보스전): ${useJoy()?'켬':'끔'} → 바꾸기</button>
  <button class="btn ghost" data-a="solve">✅ 지금 방 물건 모두 해결 처리 (자물쇠는 학생이)</button>
@@ -2167,9 +2370,11 @@ $('#logo').addEventListener('click',async()=>{
  document.body.appendChild(o);
  o.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{const a=b.dataset.a;o.remove();if(a==='x')return;
   if(a==='mode'){S.mode=S.mode==='40'?'80':'40';save();await toast(`수업 모드: ${S.mode}분`,1000);return;}
+  if(a==='arc'){try{sessionStorage.setItem('gb-arc-reopen','all');}catch(e){}hush();location.reload();return;}
+  if(a==='reasy'){S.raceEasy=!S.raceEasy;save();await toast(`레이싱 간소화 ${S.raceEasy?'켬':'끔'}`,1000);return;}
   if(a==='joy'){setJoy(!useJoy());await toast(`화면 조이스틱 ${useJoy()?'켬':'끔'}`,1000);return;}
   if(a==='ans'){await popup(`<h3>🔑 정답표 (교사용)</h3><div style="text-align:left;font-size:15px">${ANSWERS.map(([r,t])=>`<p><b>${r}</b><br>${t}</p>`).join('')}</div>`,['닫기']);return;}
-  if(a==='easy'){S.bossEasy=!S.bossEasy;save();await toast(`보스전 쉬운 모드 ${S.bossEasy?'켬':'끔'}`,1000);return;}
+  if(a==='easy'){S.bossEasy=!S.bossEasy;if(S.bossEasy)S.bossDiff='easy';save();await toast(`보스전 쉬운 모드 ${S.bossEasy?'켬':'끔'}`,1000);return;}
   if(a==='solve'){const RM=[null,ROOM1,ROOM2,ROOM3,ROOM4,ROOM5][S.stage];if(!RM||S.stage===5){await popup('<p>방 1~4에서만 쓸 수 있어요.</p>');return;}
    const it={1:['ship','key','chart'],2:['power'],3:['cards']}[S.stage]||[];it.forEach(k=>{if(!S.inv.includes(k))S.inv.push(k);});
    if(S.stage===2)S.clues=ST2.map(p=>p.id);
@@ -2193,7 +2398,10 @@ function startGame(){runPart1().catch(e=>{console.error("GBERR",e&&e.stack||e);
  try{document.querySelectorAll('.overlay').forEach(o=>o.remove());if(typeof closeLayer==='function')closeLayer();}catch(_){}
  if(RETRY<3){RETRY++;S=load();setTimeout(startGame,300);return;}
  $('#main').innerHTML=`<div class="qbox"><p>잠깐 문제가 생겼어요. 아래 버튼을 누르면 하던 곳부터 이어서 해요.</p><button class="btn next" onclick="location.reload()">이어서 하기 ↻</button><small style="display:block;opacity:.5;margin-top:8px">${esc(e&&e.message||e)}</small></div>`;});}
-(async()=>{const t=Date.now();while(!partsReady()&&Date.now()-t<2500)await sleep(80);startGame();})();
+(async()=>{const t=Date.now();while(!partsReady()&&Date.now()-t<2500)await sleep(80);
+ let ro=null;try{ro=sessionStorage.getItem('gb-arc-reopen');sessionStorage.removeItem('gb-arc-reopen');}catch(e){}
+ if(ro){try{await arcade({all:ro==='all'});}catch(e){console.error('GBERR',e);}}
+ startGame();})();
 }
 </script>
 </body>

@@ -423,6 +423,11 @@ body.racing{overflow:hidden}body.racing #top{display:none}
 .acard{display:grid;justify-items:center;gap:3px;background:#252b5c;border:3px solid #4a5398;border-radius:14px;color:#fff;padding:10px 8px;font:inherit;cursor:pointer;text-align:center}.acard:hover{border-color:var(--gold)}.acard .ae{font-size:36px}.acard small{font-size:12px;opacity:.85}.acard .ast{color:#ffd84a;opacity:1}.acard.lock{opacity:.45;cursor:not-allowed}
 .chs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.chb{display:grid;gap:4px;background:#252b5c;border:3px solid #4a5398;border-radius:14px;color:#fff;padding:16px;font:inherit;cursor:pointer}.chb b{font-size:20px}.chb:hover{border-color:var(--gold)}
 @media(max-width:700px){.chs{grid-template-columns:1fr}}
+.titlefs{position:fixed;inset:0;z-index:60;background:#05070f;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.titlefs .tbg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(18px) brightness(.55)}
+.titlefs .tmain{position:relative;width:100%;height:100%;object-fit:contain}
+.titlefs .tcap{position:absolute;left:0;right:0;bottom:0;padding:18px 16px max(22px,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:6px;background:linear-gradient(transparent,rgba(5,7,15,.88) 45%)}
+.titlefs .credit{font-size:clamp(22px,3.4vw,38px);margin:0}.titlefs .tgo{font-size:clamp(20px,2.6vw,30px);padding:14px 34px;margin-top:6px;animation:pulseb 1.4s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -672,16 +677,16 @@ async function testDrive(){
  award(1+fixesAll);change('earth',18);
 }
 async function endlessRace(){
- while(true){const bb=rBest().endless||0;const c=await popup(`<div class="bigicon">${botImg(80)}</div><h3>🏎️ 무한 레이싱</h3><p>시간 제한 없이 달려요! 점점 빨라져요.<br>⚡ 에너지가 0이 되면 끝나요. 🔋를 꼭 챙겨요.</p><p style="font-size:15px">내 부품 능력과 스킬이 그대로 적용돼요 · 🏆 최고 ${bb}점</p>`,['출발!','🔙 돌아가기']);if(c!==0)return;
+ while(true){const bb=rBest().endless||0;const c=await popup(`<div class="bigicon">${botImg(80)}</div><h3>🏎️ 무한 레이싱</h3><p>시간 제한 없이 달려요! 점점 빨라져요.<br>❤️ 하트 3개 · 장애물에 부딪히면 하나씩 줄어요. 🧰 수리 키트로 1개 회복!<br>하트가 다 떨어지거나 ⚡ 에너지가 0이 되면 게임 오버예요.</p><p style="font-size:15px">내 부품 능력과 스킬이 그대로 적용돼요 · 🏆 최고 ${bb}점</p>`,['출발!','🔙 돌아가기']);if(c!==0)return;
   const r=await raceGame({endless:true,diff:'endless'});if(r.quit&&r.t<0.5)return;
   const nb=r.score>bb;if(nb)rSetBest('endless',r.score);
-  const c2=await popup(`<div class="big">${nb?'🏆':'🏁'}</div><h3>${nb?'새 최고 기록!':'레이스 끝!'}</h3><p>⏱ ${r.t.toFixed(1)}초 · ⭐ ${r.score}점 · ♻️ ${r.got}개 · 최고 콤보 ${r.combo}<br>최고 기록 ${Math.max(bb,r.score)}점</p>`,['↺ 다시 달리기','🚪 나가기']);if(c2!==0)return;}}
+  const c2=await popup(`<div class="big">${nb?'🏆':'🏁'}</div><h3>${nb?'🏆 새 최고 기록!':r.over?'💔 게임 오버!':r.noEnergy?'⚡ 에너지 바닥! 게임 오버':'레이스 끝!'}</h3><p>⏱ ${r.t.toFixed(1)}초 · ⭐ ${r.score}점 · ♻️ ${r.got}개 · 최고 콤보 ${r.combo}<br>최고 기록 ${Math.max(bb,r.score)}점</p>`,['↺ 다시 달리기','🚪 나가기']);if(c2!==0)return;}}
 function raceGame(o){return new Promise(resolve=>{
  const R=o.robot||S.robot,D=RDIFF[o.diff]||RDIFF.easy,DUR=D.dur,W=640,H=360,HZ=128,BASE=H-34,LANES=[-.62,0,.62];let fs=null;
  const EVT=o.EV?[.24,.52,.78].map(f=>f*DUR):[];
  let A=raceAbil(R),sk=SKILLS[A.skill],cdMax=sk.cd*D.cd;
  let cv,x,m,cdEl,bot=o.robot?botImgObjFor(R):botImageObj(),px=0,pv=0,z=0,vz=0,squash=0,t=0,last=performance.now(),got=0,score=0,combo=0,maxCombo=0,comboT=0,energy=100,hits=0,stun=0,inv=0,O=[],rowA=0,phase=0,paused=true,done=false,evi=0,fixes=0,shake=0,flash=0,tilt=0,bgX=0,fin=null,finT=0,P=[],cdT=0,glueT=0,prevFree=1,sunT=0,sunNext=12,bonusT=0,bonusNext=20,banner=null,resetJoy=()=>{};
- const E={boost:0,mag:0,shield:0,save:0,scan:0};let MS=null;
+ const E={boost:0,mag:0,shield:0,save:0,scan:0};let MS=null;const ENDL=!!o.endless,HPMAX=3;let hp=HPMAX,over=false;
  if(location.hash==='#dev')window.__RG={get z(){return z;},get hits(){return hits;},get got(){return got;},get t(){return t;},get E(){return E;},get energy(){return energy;},get cdT(){return cdT;},get px(){return px;},clear:()=>{O=[];rowA=-999;},add:o=>O.push(o),setPx:v=>{px=v;pv=0;},get A(){return A;}};
  const kOf=d=>{const s=1/(1+7*d);return(s-1/8)/(7/8);},yOf=d=>HZ+(BASE-HZ)*kOf(d),hwOf=d=>16+236*kOf(d),xOf=(X,d)=>W/2+X*hwOf(d);
  const say=(txt,sec=1.6,col='#ffd84a')=>{banner={txt,t:sec,col};};
@@ -690,7 +695,7 @@ function raceGame(o){return new Promise(resolve=>{
  gameInput(true);
  const mount=()=>{const jy=useJoy();
   if(!fs){fs=document.createElement('div');fs.id='racefs';document.body.appendChild(fs);document.body.classList.add('racing');}fs.style.display='';
-  fs.innerHTML=(`<div class="race3"><div class="rhud"><span>⏱ <b class="rt">${DUR?Math.ceil(DUR-t):Math.floor(t)}</b>초</span><span>⭐ <b class="rs">${score}</b></span><span>♻️ <b class="rr">${got}</b></span><span class="rel">⚡<i class="ebar"><i style="width:${energy}%"></i></i></span><span class="efx"></span><span class="rdiff">${D.n}</span></div>
+  fs.innerHTML=(`<div class="race3"><div class="rhud"><span>⏱ <b class="rt">${DUR?Math.ceil(DUR-t):Math.floor(t)}</b>초</span><span>⭐ <b class="rs">${score}</b></span><span>♻️ <b class="rr">${got}</b></span>${ENDL?`<span class="rhp">${'❤️'.repeat(hp)}${'🖤'.repeat(HPMAX-hp)}</span>`:''}<span class="rel">⚡<i class="ebar"><i style="width:${energy}%"></i></i></span><span class="efx"></span><span class="rdiff">${D.n}</span></div>
   <div class="rwrap"><canvas class="rc"></canvas><div class="rcd"></div></div>
   <div class="ctlbar">${jy?'<div class="joy"></div>':'<div class="kbhint">⌨️ ←→/AD 이동 · ↑/W/스페이스 점프 · X 스킬 · ESC</div>'}<div class="tbtns"><button class="tbtn tjump" aria-label="점프">⤒<small>점프</small></button><button class="tbtn tskill" aria-label="스킬"><span>${sk.e}</span><i class="cdr"></i><small>${sk.n}</small></button><button class="tbtn tpause" aria-label="일시정지">⏸</button>${o.endless||o.arcade?'<button class="tbtn texit" aria-label="나가기">🚪</button>':''}${document.fullscreenEnabled?'<button class="tbtn tfs" aria-label="전체 화면">⛶</button>':''}</div></div></div>`);m=fs;
   cv=m.querySelector('canvas');const dd=LOWQ?1:Math.min(1.5,window.devicePixelRatio||1);cv.width=W*dd;cv.height=H*dd;x=cv.getContext('2d');x.scale(dd,dd);cdEl=m.querySelector('.rcd');
@@ -720,7 +725,7 @@ function raceGame(o){return new Promise(resolve=>{
   if(fs)fs.style.display='none';await op[c][1]();
   mount();await countdown(cdEl,2);evBusy=false;setP(false);};
  const cleanup=()=>{done=true;document.removeEventListener('visibilitychange',vis);gameInput(false);resetJoy();if(fs){fs.remove();fs=null;}document.body.classList.remove('racing');try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}};
- const finish=quit=>{if(done)return;cleanup();resolve({got,hits,fixes,score:Math.round(score),combo:maxCombo,t,quit:!!quit});};
+ const finish=quit=>{if(done)return;cleanup();resolve({got,hits,fixes,score:Math.round(score),combo:maxCombo,t,quit:!!quit,over,noEnergy:energy<=0});};
  /* 한 줄(row)씩 만들어요: 세 차선이 동시에 높은 장애물로 막히지 않게, 바로 앞 줄의 빈 차선에서 갈 수 있는 곳을 남겨요 */
  const SPW={easy:[30,35,20,10,5],normal:[40,25,15,10,10],hard:[45,20,10,10,15],endless:[40,25,15,10,10]}[o.diff]||[40,25,15,10,10];
  const wpick=()=>{let r=Math.random()*SPW.reduce((a,b)=>a+b,0);for(let i=0;i<SPW.length;i++){if((r-=SPW[i])<0)return i;}return 0;};
@@ -745,13 +750,13 @@ function raceGame(o){return new Promise(resolve=>{
   if(o.k==='boost')E.boost=Math.max(E.boost,3*A.boostMul);
   if(o.k==='shield')E.shield=Math.max(E.shield,8);
   if(o.k==='mag')E.mag=Math.max(E.mag,6);
-  if(o.k==='kit'){stun=0;energy=Math.min(100,energy+20);}
+  if(o.k==='kit'){stun=0;energy=Math.min(100,energy+20);if(ENDL&&hp<HPMAX){hp++;say('🧰 하트 1개 회복!',1.2,'#7dffb0');}}
   if(o.k==='chg')cdT=0;
   say(`${ITEM[o.k]} ${ITN[o.k]}`,1.1,'#7dd3ff');for(let k=0;k<4;k++)P.push({e:'✨',x:bx+(Math.random()-.5)*40,y:BASE-40-z*.6,s:14,l:.5,vy:-50});};
  const hit=o=>{const bx=W/2+px*hwOf(0);
   if(E.shield>0){E.shield=0;say('🛡️ 보호막이 막아 줬어요!',1.2,'#7dd3ff');inv=.6;return;}
   if(A.glue&&glueT<=0){glueT=10;say('🧴 꽉 붙은 몸체로 버텼어요!',1.2);inv=.6;stun=.2;return;}
-  SFX.hit();hits++;combo=0;stun=.95*A.hitRes*A.recover;inv=stun+.5;energy=Math.max(0,energy-12*A.hitRes);shake=.3;flash=.25;
+  SFX.hit();hits++;combo=0;if(ENDL){hp--;say(hp>0?`💔 하트 ${hp}개 남았어요!`:'💥 게임 오버!',1.4,'#ff8a8a');if(hp<=0)over=true;}stun=.95*A.hitRes*A.recover;inv=stun+.5;energy=Math.max(0,energy-12*A.hitRes);shake=.3;flash=.25;
   for(let k=0;k<5;k++)P.push({e:'💥',x:bx+(Math.random()-.5)*50,y:BASE-30+(Math.random()-.5)*30,s:18,l:.5,vy:-30});};
  const useSkill=()=>{if(cdT>0){SFX.bad();say(`${sk.e} 충전 중… ${Math.ceil(cdT)}초`,.8,'#aaa');return;}cdT=cdMax;SFX.skill();
   if(A.skill==='fix'){let n=0;O=O.filter(o=>{if((LOW[o.k]||HIGH[o.k])&&o.d<.75){n++;P.push({e:'💥',x:xOf(o.X,o.d),y:yOf(o.d)-10,s:20,l:.5,vy:-20});return false;}return true;});say(`🔧 렌치! 장애물 ${n}개를 부쉈어요`,1.3);}
@@ -801,7 +806,7 @@ function raceGame(o){return new Promise(resolve=>{
   if(finT>0){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,W,H);x.fillStyle='#ffd84a';x.font=`bold ${Math.round(40+20*Math.min(1,finT*2))}px sans-serif`;x.fillText('🏁 FINISH!',W/2,H/2-20);}
   if(paused&&!evBusy&&!(cdEl&&cdEl.classList.contains('on'))&&!done){x.fillStyle='rgba(0,0,0,.6)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.font='bold 22px sans-serif';x.fillText('⏸ 일시정지',W/2,H/2-8);x.font='14px sans-serif';x.fillText('ESC · ⏸ 버튼 · 화면을 눌러 계속',W/2,H/2+18);}
   x.restore();};
- const hud=()=>{const q=s=>m.querySelector(s);const rt=q('.rt');if(rt)rt.textContent=DUR?Math.max(0,Math.ceil(DUR-t)):Math.floor(t);q('.rr').textContent=got;q('.rs').textContent=Math.round(score);
+ const hud=()=>{const q=s=>m.querySelector(s);const rt=q('.rt');if(rt)rt.textContent=DUR?Math.max(0,Math.ceil(DUR-t)):Math.floor(t);q('.rr').textContent=got;q('.rs').textContent=Math.round(score);const hpEl=q('.rhp');if(hpEl)hpEl.textContent='❤️'.repeat(Math.max(0,hp))+'🖤'.repeat(HPMAX-Math.max(0,hp));
   const eb=q('.ebar i');eb.style.width=energy+'%';eb.style.background=energy<25?'#e86a5a':'#5fd36a';
   const ef=Object.entries({boost:'🚀',mag:'🧲',shield:'🛡️',save:'💡',scan:'♻️'}).filter(([k])=>E[k]>0).map(([k,e])=>`<em>${e}${k==='shield'?'':E[k].toFixed(1)}</em>`).join('')+(combo>=2?`<em>🔥${combo}</em>`:'')+(sunT>0?'<em>☀️</em>':'')+(MS?`<em>🎯${MS.icon} ${MS.got}/${MS.need} · ${Math.ceil(MS.t)}초</em>`:'');q('.efx').innerHTML=ef;
   const tb=q('.tskill');if(tb){tb.classList.toggle('cool',cdT>0);tb.querySelector('.cdr').style.setProperty('--p',cdT>0?(1-cdT/cdMax):1);tb.querySelector('small').textContent=cdT>0?`${Math.ceil(cdT)}초`:sk.n;}};
@@ -836,7 +841,7 @@ function raceGame(o){return new Promise(resolve=>{
     if(LOW[o.k]){if(z<24){hit(o);return false;}return true;}
     if(HIGH[o.k]){hit(o);return false;}return true;});
    P.forEach(p=>{p.l-=dt;p.y+=p.vy*dt;});P=P.filter(p=>p.l>0);
-   if(!DUR&&energy<=0&&t>5){hud();draw(spd);finish();return;}
+   if(ENDL&&(over||(energy<=0&&t>5))){hud();draw(spd);finish();return;}
    hud();
    if(evi<EVT.length&&t>=EVT[evi]){const e=o.EV[evi++];runEv(e);}
    if(fin&&fin.d<=0&&finT===0){finT=.001;SFX.go();for(let k=0;k<14;k++)P.push({e:['🎉','✨','🎊'][k%3],x:Math.random()*W,y:HZ+Math.random()*120,s:22,l:1.2,vy:-50});}}
@@ -1727,7 +1732,7 @@ async function bossSeq(){
 }
 async function p1intro(){
  drawRoom(ROOM1);
- if(!S.name){await popup('<div class="credit">🌱 <b>민석쌤과 함께하는</b> 그린봇 연구소</div><img src="images/title.jpg" style="width:100%;max-height:62vh;object-fit:contain;border-radius:12px" alt="그린봇 연구소 – 지구를 지속되게"><div class="credit2">5학년 도덕 · 지구를 지속되게 &nbsp;|&nbsp; 만든 사람: 민석쌤</div>',['🔦 탈출 시작!']);
+ if(!S.name){await titleScreen();
   await say(DOCW(),['치직… 들리나요? 저는 그린봇 연구소의 초록 박사예요!','오늘은 신입 연구원이 첫 출근하는 날인데, 갑자기 정전이 나서 연구소 문이 모두 잠겨 버렸어요.','방 안의 물건을 눌러 기록을 읽으면 자물쇠 비밀번호를 알아낼 수 있어요.','다섯 개의 방을 통과해서 탈출하고, 지구를 지킬 그린봇을 완성해 주세요!','먼저, 연구원 이름을 알려 줄래요?']);
   S.name=await writeBox('연구원 이름을 써 주세요.',1,'예) 김민지',{single:true,max:8});closeLayer();save();
  }
@@ -1846,6 +1851,9 @@ async function arcChallenge(n,all){const pool=shuffle(ARC_GAMES.filter(g=>!g.inf
  const stars=res.reduce((s,r)=>s+r.st,0),score=stars*100+res.filter(r=>r.st>=2).length*50,a=arcLoad(),best=a.chBest[n]||0;if(score>best){a.chBest[n]=score;arcSave(a);}
  await popup(`<div class="big">${score>best?'🏆':'🎲'}</div><h3>랜덤 챌린지 결과 (${n}종)</h3><p>성공 ${res.filter(r=>r.st>=2).length} / ${n} · ⭐ ${stars} · <b>${score}점</b>${score>best?' 🎉 최고 기록!':` (최고 ${best}점)`}</p><div style="text-align:left;font-size:14px">${res.map(r=>`<p>${r.g.e} ${r.g.n} – ${'★'.repeat(r.st)}${'☆'.repeat(3-r.st)}</p>`).join('')}</div>`,['확인']);}
 
+function titleScreen(){return new Promise(res=>{const o=document.createElement('div');o.className='titlefs';
+ o.innerHTML=`<img class="tbg" src="images/title.jpg" alt=""><img class="tmain" src="images/title.jpg" alt="그린봇 연구소 – 지구를 지속되게"><div class="tcap"><div class="credit">🌱 <b>민석쌤과 함께하는</b> 그린봇 연구소</div><div class="credit2">5학년 도덕 · 지구를 지속되게 &nbsp;|&nbsp; 만든 사람: 민석쌤</div><button class="btn next tgo">🔦 탈출 시작!</button></div>`;
+ document.body.appendChild(o);o.querySelector('.tgo').onclick=()=>{o.remove();res(0);};});}
 async function runPart1(){
  [ROOM1,ROOM2,ROOM3,ROOM4,ROOM5].forEach(R=>{const P=ROOM_POS[R.id];if(ROOM_IMG[R.id]&&P)R.hot.forEach(h=>{if(P[h.id]&&P[h.id].name)h.name=P[h.id].name;});});
  if(S.stage===0){ROOM=ROOM1;await p1intro();ROOM=null;next();}
